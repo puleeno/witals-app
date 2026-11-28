@@ -4,7 +4,7 @@
                 <h1 class="title-news-detail" style="text-align:left"> {{ $i['name'] ?? $name ?? '' }}</h1>
                 <div class="c20"></div>
 
-                <div class="intro-detail" >{{ $i['intro'] ?? $intro ?? '' }}</div>
+                <div class="intro-detail" >{!! $i['intro'] ?? $intro ?? '' !!}</div>
                 <div class="c10"></div>
 
 
@@ -19,7 +19,7 @@
 		<div class="c10"></div>
 
 		<div class="content-detail tocContent">
-			{{ $i['content'] ?? $content ?? '' }}
+			{!! $i['content'] ?? $content ?? '' !!}
 		</div>
 
 

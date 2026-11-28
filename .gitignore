@@ -9,3 +9,4 @@ composer.lock
 *.log
 composer.lock
 node_modules
+storage/framework/views/*

@@ -21,6 +21,16 @@
                     <div class="longPageTOC TOCShowHide">Xem nhanh</div>
                     <div class="longPageNavigation"></div>
                 </div>
+                <script>
+                    $(function () {
+                        $(".tocContent").LongPageNavigation({longPageNavigationPosition: "longPageNavigation"});
+                        $(".TOCShowHide").click(function () {
+                            $(this).toggleClass('collapsed');
+                            $(".longPageNavigation").slideToggle();
+                        });
+                    });
+
+                </script>
                 <div class="tocContent"></div>
 
                 <div class="newslist-wrapper">
