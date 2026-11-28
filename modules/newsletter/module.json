@@ -14,18 +14,27 @@
             "Modules\\Newsletter\\": "src/"
         }
     },
-    "provides": ["newsletter.data"],
+    "provides": [
+        "newsletter.data"
+    ],
     "admin": {
         "data_type": "Marketing",
         "group_icon": "📣",
         "group": "Marketing",
-        "group_icon": "📣",
-        "nav": { "label": "Newsletter", "url": "/dashboard/newsletter", "icon": "✉️" },
+        "nav": {
+            "label": "Newsletter",
+            "url": "/dashboard/newsletter",
+            "icon": "✉️"
+        },
         "crud": {
             "table": "newsletter",
             "title": "Đăng ký nhận tin",
             "title_field": "email",
-            "list_fields": ["email", "phone", "created_at"]
+            "list_fields": [
+                "email",
+                "phone",
+                "created_at"
+            ]
         }
     }
 }

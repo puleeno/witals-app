@@ -14,11 +14,17 @@
             "Modules\\BannerSlider\\": "src/"
         }
     },
-    "provides": ["banner-slider.admin"],
+    "provides": [
+        "banner-slider.admin"
+    ],
     "admin": {
         "data_type": "Nội dung",
         "group": "Nội dung",
-        "group_icon": "🖼️",
-        "nav": { "label": "Banner Slider", "url": "/dashboard/banner-slider", "icon": "🖼️" }
+        "group_icon": "📄",
+        "nav": {
+            "label": "Banner Slider",
+            "url": "/dashboard/banner-slider",
+            "icon": "🖼️"
+        }
     }
 }

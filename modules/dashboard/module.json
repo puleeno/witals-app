@@ -17,5 +17,15 @@
     },
     "provides": [
         "dashboard.context"
-    ]
+    ],
+    "admin": {
+        "group": "Bán Hàng",
+        "group_icon": "🛒",
+        "nav": {
+            "label": "Đơn hàng",
+            "url": "/dashboard/orders",
+            "icon": "🧾",
+            "badge": "pending_orders"
+        }
+    }
 }

@@ -184,6 +184,7 @@ abstract class AdminController
                 $active = ($current === $data['url'] || str_starts_with($current, $data['url'] . '?')) ? ' active' : '';
                 $html .= "<a href=\"{$data['url']}\" class=\"admin-nav-item{$active}\">";
                 $html .= "  <span class='nav-icon'>{$data['icon']}</span> <span class='nav-label'>{$data['label']}</span>";
+                $html .= $this->navBadge($data['badge'] ?? null);
                 $html .= "</a>";
                 continue;
             }
@@ -194,15 +195,18 @@ abstract class AdminController
             }
 
             $hasActiveChild = false;
+            $groupBadge = 0;
             foreach ($data['children'] as $child) {
                 if ($current === $child['url'] || str_starts_with($current, $child['url'] . '?')) {
                     $hasActiveChild = true;
-                    break;
+                }
+                if (isset($child['badge'])) {
+                    $groupBadge += $this->resolveBadge((string) $child['badge']);
                 }
             }
 
             // Default to open 'Kinh doanh' if no other submenu is active
-            $shouldOpen = $hasActiveChild || (!$anySubmenuActive && $groupLabel === 'Kinh doanh');
+            $shouldOpen = $hasActiveChild || (!$anySubmenuActive && $groupLabel === 'Bán Hàng');
             $openClass = $shouldOpen ? ' is-open' : '';
             $activeParentClass = $hasActiveChild ? ' active-parent' : '';
             
@@ -210,6 +214,9 @@ abstract class AdminController
             $html .= "  <div class=\"admin-nav-item has-children{$activeParentClass}\" data-toggle=\"submenu\">";
             $html .= "      <span class='nav-icon'>{$data['icon']}</span>";
             $html .= "      <span class='nav-label'>{$groupLabel}</span>";
+            if ($groupBadge > 0) {
+                $html .= "  <span class='admin-nav-badge'>" . $groupBadge . "</span>";
+            }
             $html .= "      <span class='nav-chevron'><svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg></span>";
             $html .= "  </div>";
             $html .= "  <div class=\"admin-submenu\">";
@@ -218,6 +225,7 @@ abstract class AdminController
                 $childActive = ($current === $child['url'] || str_starts_with($current, $child['url'] . '?')) ? ' active' : '';
                 $html .= "      <a href=\"{$child['url']}\" class=\"admin-submenu-item{$childActive}\">";
                 $html .= "          <span class='sub-icon'>{$child['icon']}</span> <span class='sub-label'>{$child['label']}</span>";
+                $html .= $this->navBadge($child['badge'] ?? null);
                 $html .= "      </a>";
             }
             
@@ -227,6 +235,37 @@ abstract class AdminController
         
         $html .= '</div>';
         return $html;
+    }
+
+    /**
+     * Render a count badge for a nav item, or '' when none/zero.
+     */
+    private function navBadge(?string $token): string
+    {
+        if ($token === null || $token === '') {
+            return '';
+        }
+        $count = $this->resolveBadge($token);
+        if ($count <= 0) {
+            return '';
+        }
+
+        return "<span class='admin-nav-badge'>" . $count . '</span>';
+    }
+
+    private function resolveBadge(string $token): int
+    {
+        try {
+            switch ($token) {
+                case 'pending_orders':
+                    $rows = $this->db()->select()->from('orders')
+                        ->where('status', 0)->fetchAll();
+                    return count($rows);
+            }
+        } catch (\Throwable) {
+        }
+
+        return 0;
     }
 
     // =========================================================================
@@ -440,6 +479,7 @@ HTML;
         .admin-submenu-item:hover { background: rgba(0,0,0,0.04); color: var(--ant-text); }
         .admin-submenu-item.active { color: var(--ant-primary); background: #e6f4ff; font-weight: 600; }
         .sub-icon { width: 18px; text-align: center; opacity: .8; }
+        .admin-nav-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #ff4d4f; color: #fff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
         .sidebar-footer { padding: 16px; border-top: 1px solid var(--ant-border-secondary); }
         .nav-user-profile { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--ant-radius); background: var(--ant-bg); }
         .nav-user-profile .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; background: var(--ant-primary); flex-shrink: 0; }

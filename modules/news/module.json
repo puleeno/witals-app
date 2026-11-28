@@ -14,20 +14,40 @@
             "Modules\\News\\": "src/"
         }
     },
-    "provides": ["news.data"],
+    "provides": [
+        "news.data"
+    ],
     "admin": {
         "data_type": "Tin tức",
-        "group_icon": "📰",
+        "group_icon": "📄",
         "group": "Nội dung",
-        "group_icon": "📰",
-        "nav": { "label": "Tin tức", "url": "/dashboard/news", "icon": "📰" },
+        "nav": {
+            "label": "Tin tức",
+            "url": "/dashboard/news",
+            "icon": "📰"
+        },
         "crud": {
             "table": "news",
             "pk": "id_news",
             "title": "Tin tức",
             "title_field": "name",
-            "list_fields": ["name", "url", "active", "ngay_dang"],
-            "form_fields": ["name", "title", "url", "active", "intro", "content", "keywords", "description", "image"]
+            "list_fields": [
+                "name",
+                "url",
+                "active",
+                "ngay_dang"
+            ],
+            "form_fields": [
+                "name",
+                "title",
+                "url",
+                "active",
+                "intro",
+                "content",
+                "keywords",
+                "description",
+                "image"
+            ]
         }
     }
 }

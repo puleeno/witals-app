@@ -80,8 +80,13 @@ class AdminNavRegistry
                 'url'   => (string) $nav['url'],
                 'icon'  => (string) ($nav['icon'] ?? '📦'),
             ];
+            if (isset($nav['badge']) && is_string($nav['badge']) && $nav['badge'] !== '') {
+                $item['badge'] = $nav['badge'];
+            }
 
-            $group = isset($admin['data_type']) ? (string) $admin['data_type'] : (isset($admin['group']) ? (string) $admin['group'] : '');
+            $group = isset($admin['group']) && $admin['group'] !== ''
+                ? (string) $admin['group']
+                : (isset($admin['data_type']) ? (string) $admin['data_type'] : '');
             if ($group === '') {
                 $this->topLevel[] = $item;
                 continue;
@@ -109,9 +114,17 @@ class AdminNavRegistry
             ['label' => 'Bảng điều khiển', 'url' => '/dashboard', 'icon' => '📊'],
         ];
 
-        // Merge module groups (declared via module.json admin.group).
-        foreach ($this->groups as $label => $group) {
-            $base[$label] = $group;
+        // Preferred functional-group order; unknown groups fall back by label.
+        $order = ['Bán Hàng' => 0, 'Nội dung' => 1, 'Marketing' => 2, 'Liên hệ' => 3];
+        $labels = array_keys($this->groups);
+        usort($labels, static function ($a, $b) use ($order) {
+            $pa = $order[$a] ?? 99;
+            $pb = $order[$b] ?? 99;
+            return $pa === $pb ? strcasecmp($a, $b) : $pa <=> $pb;
+        });
+
+        foreach ($labels as $label) {
+            $base[$label] = $this->groups[$label];
         }
 
         // Top-level module links: insert right after the dashboard link.

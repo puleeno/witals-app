@@ -26,6 +26,21 @@ class DashboardController extends AdminController
         return Response::html($this->adminPage('Bảng điều khiển', $content));
     }
 
+    /**
+     * Danh sách đơn hàng (trang riêng).
+     */
+    public function orders(Request $request): Response
+    {
+        $content = '<div class="admin-card">'
+            . '<h2 style="margin:0 0 12px">Đơn hàng</h2>'
+            . $this->renderOrdersTable($this->recentOrders(200))
+            . '</div>';
+
+        return Response::html($this->adminPage('Đơn hàng', $content, [
+            'breadcrumbs' => ['Bảng điều khiển' => '/dashboard', 'Đơn hàng' => ''],
+        ]));
+    }
+
     private function renderShell(): string
     {
         $cards = '';
