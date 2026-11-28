@@ -20,23 +20,49 @@ class FlashsaleController extends AbstractController
 
     public function index(Request $request): Response
     {
+        $pr = $this->csv((string) ($request->input('pr') ?? ''));
+        $sz = $this->csv((string) ($request->input('sz') ?? ''));
+
         $items = [];
         try {
             $rows = $this->dbal->database()
                 ->select()->from($this->table('product'))
                 ->where('active', 1)
                 ->orderBy('thu_tu', 'ASC')
-                ->limit(200)
+                ->limit(500)
                 ->fetchAll();
             foreach ($rows as $r) {
-                if ((float) ($r['pricekm'] ?? 0) > 0) {
-                    $items[] = $r;
+                $price = (float) ($r['pricekm'] ?? 0);
+                if ($price <= 0) {
+                    continue;
                 }
+                if ($pr !== [] && !$this->matchPrice($price, $pr)) {
+                    continue;
+                }
+                if ($sz !== [] && !$this->matchSize((string) ($r['kichthuoc'] ?? $r['size'] ?? ''), $sz)) {
+                    continue;
+                }
+                $items[] = $r;
             }
             $items = array_slice($items, 0, 30);
         } catch (\Throwable) {
             $items = [];
         }
+
+        $perPage = 12;
+        $pages = max(1, (int) ceil(count($items) / $perPage));
+        $current = max(1, (int) ($request->input('page') ?? 1));
+        if ($current > $pages) {
+            $current = $pages;
+        }
+        $q = [];
+        if ($pr !== []) { $q['pr'] = implode(',', $pr); }
+        if ($sz !== []) { $q['sz'] = implode(',', $sz); }
+        $pager = [
+            'current' => $current, 'pages' => $pages, 'perPage' => $perPage,
+            'total' => count($items), 'base' => '/flashsale', 'query' => $q,
+        ];
+        $items = array_slice($items, ($current - 1) * $perPage, $perPage);
 
         $menu = [];
         try {
@@ -68,9 +94,73 @@ class FlashsaleController extends AbstractController
             'menu'       => $menu,
             'cat'        => $cat,
             'cat_title'  => 'FlashSale',
+            'pager'      => $pager,
             'page_title' => 'FlashSale',
             'site_name'  => 'FlashSale',
         ]));
+    }
+
+    /** @return array<int, string> */
+    private function csv(string $raw): array
+    {
+        $out = [];
+        foreach (explode(',', $raw) as $p) {
+            $p = trim($p);
+            if ($p !== '' && $p !== '0') {
+                $out[] = $p;
+            }
+        }
+
+        return $out;
+    }
+
+    /** @param array<int, string> $pr */
+    private function matchPrice(float $price, array $pr): bool
+    {
+        $ranges = [
+            '1' => [0, 100000],
+            '2' => [100000, 500000],
+            '4' => [500000, 1000000],
+            '5' => [1000000, 3000000],
+            '7' => [3000000, 5000000],
+            '8' => [5000000, INF],
+        ];
+        foreach ($pr as $k) {
+            if (!isset($ranges[$k])) {
+                continue;
+            }
+            [$min, $max] = $ranges[$k];
+            if ($price >= $min && $price < $max) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** @param array<int, string> $sz */
+    private function matchSize(string $size, array $sz): bool
+    {
+        $size = mb_strtolower($size);
+        if ($size === '') {
+            return true;
+        }
+        $tokens = [
+            '7' => ['10cm-20cm', '10-20', '10cm'],
+            '5' => ['20cm-50cm', '20-50', '20cm'],
+            '4' => ['50cm-100cm', '50-100', '50cm'],
+            '2' => ['100cm-200cm', '100-200', '100cm'],
+            '1' => ['>200cm', '200cm', '200-', 'trên 200'],
+        ];
+        foreach ($sz as $k) {
+            foreach ($tokens[$k] ?? [] as $t) {
+                if (mb_strpos($size, $t) !== false) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     private function table(string $logical): string

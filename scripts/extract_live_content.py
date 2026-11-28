@@ -379,7 +379,7 @@ def jsonld(html: str) -> list[dict]:
     out = []
     for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html or "", re.S):
         try:
-            data = json.loads(m.group(1))
+            data = json.loads(m.group(1), strict=False)
         except Exception:
             continue
         if isinstance(data, dict):
@@ -812,7 +812,7 @@ def main() -> int:
         if path in FOOTER_COLS:
             vitri.append("boxmenufooter")
         if is_home:
-            vitri += ["slideshow", "logosite"]
+            vitri += ["slideshow"]
         content = ""
         intro = ""
         if dtype == "info":
@@ -892,10 +892,22 @@ def main() -> int:
 
     # ---- logos -----------------------------------------------------------
     home_id = id_by_cat.get("/", 0)
+    # Legacy keeps the header logo in its own :logosite: category — if it
+    # shared the :slideshow: category, the logo would render as a slide too.
+    logo_cat_id = len(order) + 1
+    cat_rows.append({
+        "id": logo_cat_id, "name": "Logo site", "parent": 0, "thu_tu": 999,
+        "url": "", "dtype": "info", "vitri": ":logosite:", "footercol": 0,
+        "content": "", "intro": "", "desc": "", "kw": "",
+        "title": "Logo site", "imageadv": "",
+    })
+    # Names / links / order mirror the live homepage markup exactly:
+    #   header logo alt="LogoSite", slides alt="SlideHome02" then "SlideHome01"
+    #   (legacy lists the slideshow ORDER BY thu_tu DESC), href="" target="".
     logo_rows = [
-        [1, home_id, "Logo Xanhvina", "/uploaded/logo/logo.png", "/", 0, 1, "", "", "", 0],
-        [2, home_id, "Banner 01", "/uploaded/logo/banner-01.jpg", "/", 1, 1, "", "", "", 0],
-        [3, home_id, "Banner 02", "/uploaded/logo/banner-02.jpg", "/", 2, 1, "", "", "", 0],
+        [1, logo_cat_id, "LogoSite", "/uploaded/logo/logo.png", "/", 0, 1, "", "", "", 0],
+        [2, home_id, "SlideHome01", "/uploaded/logo/banner-01.jpg", "", 1, 1, "", "", "", 0],
+        [3, home_id, "SlideHome02", "/uploaded/logo/banner-02.jpg", "", 2, 1, "", "", "", 0],
     ]
     sql.insert("logo", [
         "id_logo", "id_category", "name", "image", "link", "thu_tu", "active",

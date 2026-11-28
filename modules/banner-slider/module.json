@@ -1,0 +1,24 @@
+{
+    "name": "banner-slider",
+    "version": "1.0.0",
+    "description": "Banner slider trang chủ — CRUD slide trên table logo (category slideshow) như legacy, render Swiper.",
+    "type": "data",
+    "priority": 5,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\BannerSlider\\Providers\\BannerSliderServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\BannerSlider\\": "src/"
+        }
+    },
+    "provides": ["banner-slider.admin"],
+    "admin": {
+        "data_type": "Nội dung",
+        "group": "Nội dung",
+        "group_icon": "🖼️",
+        "nav": { "label": "Banner Slider", "url": "/dashboard/banner-slider", "icon": "🖼️" }
+    }
+}

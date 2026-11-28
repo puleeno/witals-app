@@ -25,6 +25,7 @@ class SlideshowSection implements SectionInterface
         }
         $db = $this->app->make(DatabaseProviderInterface::class)->database();
 
+        // Banner slider dùng table logo (category slideshow) như legacy.
         $cat = null;
         try {
             $rows = $db->select()->from('category')

@@ -19,11 +19,11 @@
 
         <link href="/favicon.png" rel="shortcut icon" />
 
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/font.css?v=20261127b"/>
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/style.css?v=20261127b"/>
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/grid.css?v=20261127b"/>
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/widget-call-left.css?v=20261127b"/>
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/fontawesome-5.12.1/css/all.min.css?v=20261127b"/>
+        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/font.css?v=20261128a"/>
+        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/style.css?v=20261128a"/>
+        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/grid.css?v=20261128a"/>
+        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/widget-call-left.css?v=20261128a"/>
+        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/fontawesome-5.12.1/css/all.min.css?v=20261128a"/>
         <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css"/>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
@@ -31,7 +31,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/js/swiper.min.js"></script>
         <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/css/swiper.css"/>
 
-        <script src="{{ $dir_path ?? '' }}/js/script.js?v=20261127b"></script>
+        <script src="{{ $dir_path ?? '' }}/js/script.js?v=20261128a"></script>
 
 		{!! $toppage ?? '' !!}
 

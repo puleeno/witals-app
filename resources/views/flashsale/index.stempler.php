@@ -166,7 +166,37 @@ $(".filter-check").click(function(){
                     @endforeach
                 </div>
                 <div class="c20"></div>
-                <div class="text-center"><a href="#" class="btn-seeall" id="loadMoreProduct">Xem thêm sản phẩm</a></div>
+                @if(($pager['pages'] ?? 0) > 1)
+                <div class="paging pagination">
+                    @php
+                        $qs = $pager['query'] ?? [];
+                        $mk = function (int $p) use ($pager, $qs) {
+                            $q = $qs;
+                            if ($p > 1) { $q['page'] = $p; } else { unset($q['page']); }
+                            return $pager['base'] . ($q ? '?' . http_build_query($q) : '');
+                        };
+                        $cur = (int)($pager['current'] ?? 1);
+                        $pages = (int)($pager['pages'] ?? 1);
+                    @endphp
+                    @if($cur > 1)
+                        <a href="{{ $mk($cur - 1) }}" class="page"><i class="fa fa-angle-left"></i></a>
+                    @else
+                        <a href="#" class="page disabled"><i class="fa fa-angle-left"></i></a>
+                    @endif
+                    @for($p = 1; $p <= $pages; $p++)
+                        @if($p === $cur)
+                            <a class="clicked pagination-item__clicked">&nbsp;<span>{{ $p }}</span>&nbsp;</a>
+                        @else
+                            <a href="{{ $mk($p) }}" class="page pagination-item">&nbsp;<span>{{ $p }}</span>&nbsp;</a>
+                        @endif
+                    @endfor
+                    @if($cur < $pages)
+                        <a href="{{ $mk($cur + 1) }}" class="page"><i class="fa fa-angle-right"></i></a>
+                    @else
+                        <a href="#" class="page disabled"><i class="fa fa-angle-right"></i></a>
+                    @endif
+                </div>
+                @endif
             </div>
         </div>
     </div>

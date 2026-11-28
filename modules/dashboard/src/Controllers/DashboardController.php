@@ -10,11 +10,7 @@ use Witals\Framework\Http\Request;
 use Witals\Framework\Http\Response;
 
 /**
- * Dashboard controller — renders the admin SPA shell.
- *
- * The heavy lifting (chrome, nav, design-system CSS) lives in AdminController so
- * every module admin screen shares the same layout. The body is intentionally
- * minimal: the SPA (SolidJS) mounts into #admin-app and hydrates from /api/*.
+ * Dashboard controller — renders the admin shell with live stats + recent orders.
  */
 class DashboardController extends AdminController
 {
@@ -43,16 +39,21 @@ class DashboardController extends AdminController
             );
         }
 
+        $ordersTable = $this->renderOrdersTable($this->recentOrders(20));
+
         return <<<HTML
         <div class="admin-dashboard-grid">
             {$cards}
         </div>
-        <div id="admin-app" data-api-base="/api"></div>
+        <div class="admin-card" style="margin-top:24px">
+            <h2 style="margin:0 0 12px">Đơn hàng gần đây</h2>
+            {$ordersTable}
+        </div>
         HTML;
     }
 
     /**
-     * Headless JSON endpoint consumed by the SolidJS SPA.
+     * Headless JSON endpoint (kept for the SPA).
      */
     public function stats(Request $request): Response
     {
@@ -60,15 +61,125 @@ class DashboardController extends AdminController
     }
 
     /**
+     * Chi tiết đơn hàng.
+     */
+    public function order(Request $request, string $id): Response
+    {
+        $row = $this->findOrder((int) $id);
+        if ($row === null) {
+            return Response::html($this->adminPage('Không tìm thấy', '<p>Đơn hàng không tồn tại.</p>'), 404);
+        }
+
+        $content = '<div class="admin-card">'
+            . '<p><a class="admin-btn" href="/dashboard">← Quay lại</a></p>'
+            . '<h2>Đơn hàng #' . (int) $row['id_order'] . '</h2>'
+            . '<p><strong>Khách:</strong> ' . htmlspecialchars((string) ($row['name'] ?? '')) . '</p>'
+            . '<p><strong>Điện thoại:</strong> ' . htmlspecialchars((string) ($row['phone'] ?? '')) . '</p>'
+            . '<p><strong>Email:</strong> ' . htmlspecialchars((string) ($row['email'] ?? '')) . '</p>'
+            . '<p><strong>Địa chỉ:</strong> ' . htmlspecialchars((string) ($row['address'] ?? '')) . '</p>'
+            . '<p><strong>Tổng tiền:</strong> ' . number_format((float) ($row['total'] ?? 0), 0, ',', '.') . ' ₫</p>'
+            . '<p><strong>Ngày đặt:</strong> ' . (!empty($row['createdate']) ? date('d/m/Y H:i', (int) $row['createdate']) : '') . '</p>'
+            . '<div style="margin-top:16px">' . (string) ($row['content'] ?? '') . '</div>'
+            . '</div>';
+
+        return Response::html($this->adminPage('Chi tiết đơn hàng', $content, [
+            'breadcrumbs' => ['Bảng điều khiển' => '/dashboard', 'Đơn hàng #' . (int) $row['id_order'] => ''],
+        ]));
+    }
+
+    /**
      * @return array<int, array{label: string, value: string, icon: string}>
      */
     private function statCards(): array
     {
+        $orderCount = 0;
+        $customerCount = 0;
+        $revenue = 0.0;
+        try {
+            $orders = $this->db()->select()->from('orders')->fetchAll();
+            $orderCount = count($orders);
+            $phones = [];
+            foreach ($orders as $o) {
+                $p = trim((string) ($o['phone'] ?? ''));
+                if ($p !== '') {
+                    $phones[$p] = true;
+                }
+                $revenue += (float) ($o['total'] ?? 0);
+            }
+            $customerCount = count($phones);
+        } catch (\Throwable) {
+        }
+
+        $seoCount = 0;
+        try {
+            $seoCount = count($this->db()->select()->from('seo_meta')->fetchAll());
+        } catch (\Throwable) {
+        }
+
         return [
-            ['label' => 'Đơn hàng',   'value' => '0',  'icon' => '🛒'],
-            ['label' => 'Khách hàng', 'value' => '0',  'icon' => '👥'],
-            ['label' => 'Doanh thu',  'value' => '₫0', 'icon' => '💰'],
-            ['label' => 'Trang SEO',  'value' => '0',  'icon' => '🔍'],
+            ['label' => 'Đơn hàng',   'value' => (string) $orderCount,    'icon' => '🛒'],
+            ['label' => 'Khách hàng', 'value' => (string) $customerCount, 'icon' => '👥'],
+            ['label' => 'Doanh thu',  'value' => number_format($revenue, 0, ',', '.') . ' ₫', 'icon' => '💰'],
+            ['label' => 'Trang SEO',  'value' => (string) $seoCount,      'icon' => '🔍'],
         ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function recentOrders(int $limit): array
+    {
+        try {
+            return $this->db()->select()->from('orders')
+                ->orderBy('id_order', 'DESC')
+                ->limit($limit)
+                ->fetchAll();
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
+    private function findOrder(int $id): ?array
+    {
+        try {
+            $rows = $this->db()->select()->from('orders')
+                ->where('id_order', $id)->limit(1)->fetchAll();
+
+            return $rows[0] ?? null;
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $rows
+     */
+    private function renderOrdersTable(array $rows): string
+    {
+        if ($rows === []) {
+            return '<p>Chưa có đơn hàng nào.</p>';
+        }
+
+        $body = '';
+        foreach ($rows as $r) {
+            $id = (int) ($r['id_order'] ?? 0);
+            $status = (int) ($r['status'] ?? 0);
+            $badge = $status === 1
+                ? '<span class="badge badge-success">Đã xử lý</span>'
+                : '<span class="badge badge-muted">Mới</span>';
+            $body .= '<tr>'
+                . '<td>' . $id . '</td>'
+                . '<td>' . (!empty($r['createdate']) ? date('d/m/Y H:i', (int) $r['createdate']) : '') . '</td>'
+                . '<td>' . htmlspecialchars((string) ($r['name'] ?? '')) . '</td>'
+                . '<td>' . htmlspecialchars((string) ($r['phone'] ?? '')) . '</td>'
+                . '<td>' . number_format((float) ($r['total'] ?? 0), 0, ',', '.') . ' ₫</td>'
+                . '<td>' . $badge . '</td>'
+                . '<td><a class="admin-btn admin-btn-primary" href="/dashboard/orders/' . $id . '">Xem</a></td>'
+                . '</tr>';
+        }
+
+        return '<table class="admin-table"><thead><tr>'
+            . '<th>#</th><th>Ngày đặt</th><th>Khách hàng</th><th>Điện thoại</th><th>Tổng tiền</th><th>Trạng thái</th><th></th>'
+            . '</tr></thead><tbody>' . $body . '</tbody></table>';
     }
 }

@@ -38,6 +38,9 @@ class DashboardServiceProvider extends ServiceProvider
         $router->get('/dashboard', [DashboardController::class, 'index']);
         $router->get('/dashboard/', [DashboardController::class, 'index']);
 
+        // Order detail.
+        $router->get('/dashboard/orders/{id}', [DashboardController::class, 'order']);
+
         // Headless JSON API consumed by the SolidJS SPA.
         $router->get('/api/dashboard/stats', [DashboardController::class, 'stats']);
     }

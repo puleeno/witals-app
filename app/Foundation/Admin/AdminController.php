@@ -63,6 +63,15 @@ abstract class AdminController
         // Configure assets for Admin (using advanced AssetManager)
         $this->assets->setContext('admin');
 
+        // Per-page assets. They MUST be enqueued after setContext(), because
+        // switching context clears the queue.
+        foreach (($options['css'] ?? []) as $assetId => $assetPath) {
+            $this->assets->enqueueCss((string) $assetId, (string) $assetPath);
+        }
+        foreach (($options['js'] ?? []) as $assetId => $assetPath) {
+            $this->assets->enqueueJs((string) $assetId, (string) $assetPath, [], ['defer' => true]);
+        }
+
         return <<<HTML
         <!DOCTYPE html>
         <html lang="en">

@@ -21,6 +21,8 @@ class ProductController extends AbstractController
     public function index(Request $request): Response
     {
         $cat = (string) ($request->input('cat') ?? '');
+        $pr = $this->csv((string) ($request->input('pr') ?? ''));
+        $sz = $this->csv((string) ($request->input('sz') ?? ''));
         $items = [];
         try {
             $db = $this->dbal->database();
@@ -28,10 +30,30 @@ class ProductController extends AbstractController
             if ($cat !== '' && ctype_digit($cat)) {
                 $q = $q->where('id_category', (int) $cat);
             }
-            $items = $q->orderBy('thu_tu', 'ASC')->limit(30)->fetchAll();
+            $rows = $q->orderBy('thu_tu', 'ASC')->limit(500)->fetchAll();
+            foreach ($rows as $r) {
+                $pricekm = (float) ($r['pricekm'] ?? 0);
+                $price = $pricekm > 0 ? $pricekm : (float) ($r['price'] ?? 0);
+                if ($pr !== [] && !$this->matchPrice($price, $pr)) {
+                    continue;
+                }
+                if ($sz !== [] && !$this->matchSize((string) ($r['kichthuoc'] ?? $r['size'] ?? ''), $sz)) {
+                    continue;
+                }
+                $items[] = $r;
+            }
+            $items = array_slice($items, 0, 30);
         } catch (\Throwable) {
             $items = [];
         }
+
+        $pager = $this->makePager($request, count($items), '/san-pham', array_merge(
+            $cat !== '' ? ['cat' => $cat] : [],
+            $pr !== [] ? ['pr' => implode(',', $pr)] : [],
+            $sz !== [] ? ['sz' => implode(',', $sz)] : []
+        ));
+        $perPage = $pager['perPage'];
+        $items = array_slice($items, ($pager['current'] - 1) * $perPage, $perPage);
 
         $menu = [];
         try {
@@ -49,6 +71,8 @@ class ProductController extends AbstractController
             'items'      => $items,
             'menu'       => $menu,
             'cat'        => null,
+            'crumbPath'  => $this->crumbPath(null),
+            'pager'      => $pager,
             'page_title' => 'Sản phẩm',
         ]));
     }
@@ -68,6 +92,12 @@ class ProductController extends AbstractController
                 $item = $rows[0] ?? null;
                 if ($item === null) {
                     $crows = $db->select()->from($this->table('category'))->where('url', $slug)->limit(1)->fetchAll();
+                    if ($crows === []) {
+                        $crows = $db->select()->from($this->table('category'))->where('url', rtrim($slug, '/') . '/')->limit(1)->fetchAll();
+                    }
+                    if ($crows === []) {
+                        $crows = $db->select()->from($this->table('category'))->where('url', rtrim($slug, '/'))->limit(1)->fetchAll();
+                    }
                     $category = $crows[0] ?? null;
                 }
             }
@@ -76,16 +106,30 @@ class ProductController extends AbstractController
         }
 
         if ($category !== null) {
+            $pr = $this->csv((string) ($request->input('pr') ?? ''));
+            $sz = $this->csv((string) ($request->input('sz') ?? ''));
             $items = [];
             $menu = [];
             try {
                 $db = $this->dbal->database();
-                $items = $db->select()->from($this->table('product'))
+                $rows = $db->select()->from($this->table('product'))
                     ->where('active', 1)
                     ->where('id_category', (int) ($category['id_category'] ?? 0))
                     ->orderBy('thu_tu', 'ASC')
-                    ->limit(30)
+                    ->limit(500)
                     ->fetchAll();
+                foreach ($rows as $r) {
+                    $pricekm = (float) ($r['pricekm'] ?? 0);
+                $price = $pricekm > 0 ? $pricekm : (float) ($r['price'] ?? 0);
+                    if ($pr !== [] && !$this->matchPrice($price, $pr)) {
+                        continue;
+                    }
+                    if ($sz !== [] && !$this->matchSize((string) ($r['kichthuoc'] ?? $r['size'] ?? ''), $sz)) {
+                        continue;
+                    }
+                    $items[] = $r;
+                }
+                $items = array_slice($items, 0, 30);
                 $menu = $db->select()->from($this->table('category'))
                     ->where('active', 1)
                     ->where('data_type', 'product')
@@ -96,11 +140,21 @@ class ProductController extends AbstractController
                 $items = [];
             }
 
+            $base = '/san-pham/' . rawurlencode($id);
+            $q = [];
+            if ($pr !== []) { $q['pr'] = implode(',', $pr); }
+            if ($sz !== []) { $q['sz'] = implode(',', $sz); }
+            $pager = $this->makePager($request, count($items), $base, $q);
+            $perPage = $pager['perPage'];
+            $items = array_slice($items, ($pager['current'] - 1) * $perPage, $perPage);
+
             return Response::html($this->render('product/index', [
                 'items'      => $items,
                 'menu'       => $menu,
                 'cat'        => $category,
+                'crumbPath'  => $this->crumbPath($category),
                 'cat_title'  => (string) ($category['name'] ?? ''),
+                'pager'      => $pager,
                 'page_title' => (string) ($category['name'] ?? 'Danh mục'),
             ]));
         }
@@ -170,6 +224,54 @@ class ProductController extends AbstractController
         return $this->path('products', '/san-pham');
     }
 
+    /**
+     * Breadcrumb category chain (như Get_Main_Cat_Name_path legacy).
+     * Trả về HTML: <a href="/san-pham/">Sản phẩm</a> <i ...></i> <a ...>...</a>
+     */
+    private function crumbPath(?array $category): string
+    {
+        $db = $this->dbal->database();
+        $base = $this->productBase();
+        $chain = [];
+        $seen = [];
+        $cur = $category;
+        while ($cur !== null && isset($cur['id_category'])) {
+            $id = (int) $cur['id_category'];
+            if ($id <= 0 || isset($seen[$id])) {
+                break;
+            }
+            $seen[$id] = true;
+            $url = (string) ($cur['url'] ?? '');
+            $name = strip_tags((string) ($cur['name'] ?? ''));
+            $chain[] = ['url' => $url, 'name' => $name];
+            $pid = (int) ($cur['parentid'] ?? 0);
+            if ($pid <= 0) {
+                break;
+            }
+            try {
+                $rows = $db->select()->from($this->table('category'))
+                    ->where('id_category', $pid)->limit(1)->fetchAll();
+                $cur = $rows[0] ?? null;
+            } catch (\Throwable) {
+                break;
+            }
+        }
+        $chain = array_reverse($chain);
+        if ($chain === []) {
+            return '<a href="' . $base . '/">Sản phẩm</a>';
+        }
+        $sep = ' <i class="fa fa-angle-right"></i> ';
+        $parts = [];
+        foreach ($chain as $c) {
+            $href = '/' . ltrim($c['url'], '/');
+            if ($href === '/') {
+                $href = $base . '/';
+            }
+            $parts[] = '<a href="' . htmlspecialchars($href, ENT_QUOTES) . '">' . htmlspecialchars($c['name'], ENT_QUOTES) . '</a>';
+        }
+        return implode($sep, $parts);
+    }
+
     private function addcartBase(): string
     {
         return $this->path('addcart', '/addcart');
@@ -187,6 +289,95 @@ class ProductController extends AbstractController
         }
 
         return $default;
+    }
+
+    /** @return array<int, string> */
+    private function csv(string $raw): array
+    {
+        $out = [];
+        foreach (explode(',', $raw) as $p) {
+            $p = trim($p);
+            if ($p !== '' && $p !== '0') {
+                $out[] = $p;
+            }
+        }
+
+        return $out;
+    }
+
+    /** @param array<int, string> $pr */
+    private function matchPrice(float $price, array $pr): bool
+    {
+        if ($price <= 0) {
+            return false;
+        }
+        $ranges = [
+            '1' => [0, 100000],
+            '2' => [100000, 500000],
+            '4' => [500000, 1000000],
+            '5' => [1000000, 3000000],
+            '7' => [3000000, 5000000],
+            '8' => [5000000, INF],
+        ];
+        foreach ($pr as $k) {
+            if (!isset($ranges[$k])) {
+                continue;
+            }
+            [$min, $max] = $ranges[$k];
+            if ($price >= $min && $price < $max) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** @param array<int, string> $sz */
+    private function matchSize(string $size, array $sz): bool
+    {
+        $size = mb_strtolower($size);
+        if ($size === '') {
+            return true;
+        }
+        $tokens = [
+            '7' => ['10cm-20cm', '10-20', '10cm'],
+            '5' => ['20cm-50cm', '20-50', '20cm'],
+            '4' => ['50cm-100cm', '50-100', '50cm'],
+            '2' => ['100cm-200cm', '100-200', '100cm'],
+            '1' => ['>200cm', '200cm', '200-', 'trên 200'],
+        ];
+        foreach ($sz as $k) {
+            foreach ($tokens[$k] ?? [] as $t) {
+                if (mb_strpos($size, $t) !== false) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param array<string, mixed> $query
+     * @return array{current:int,pages:int,perPage:int,total:int,base:string,query:array}
+     */
+    private function makePager(Request $request, int $total, string $base, array $query = []): array
+    {
+        $perPage = 12;
+        $pages = max(1, (int) ceil($total / $perPage));
+        $current = max(1, (int) ($request->input('page') ?? 1));
+        if ($current > $pages) {
+            $current = $pages;
+        }
+
+        return [
+            'current' => $current,
+            'pages'   => $pages,
+            'perPage' => $perPage,
+            'total'   => $total,
+            'base'    => $base,
+            'query'   => $query,
+        ];
     }
 
     private function table(string $logical): string
