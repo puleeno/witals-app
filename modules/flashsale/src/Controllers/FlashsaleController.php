@@ -63,7 +63,7 @@ class FlashsaleController extends AbstractController
             $cat = null;
         }
 
-        return Response::html($this->render('product/index', [
+        return Response::html($this->render('flashsale/index', [
             'items'      => $items,
             'menu'       => $menu,
             'cat'        => $cat,

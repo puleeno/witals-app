@@ -571,7 +571,7 @@
 
 <script>
     $(function () {
-        $('.countcart').html('{{ (string)($quantity ?? '') }}');
+        $('.countcart').html('{{ $quantity ?? 0 }}');
         // Đồng bộ badge từ nguồn cart Thật (ecommerce_cart), tránh JS cũ ghi đè.
         $.getJSON('/api/cart/count', function (r) {
             if (r && typeof r.count !== 'undefined') {
