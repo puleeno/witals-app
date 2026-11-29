@@ -9,7 +9,7 @@
             <div class="cell-3-4 tab-cell-1-1">
                 <h1 class="title-page">{{ $cat['name'] ?? '' }}</h1>
                 <div class="c10"></div>
-                <div class="cat-content">{!! $cat['content'] ?? '' !!}</div>
+                <div class="cat-content">{!! \App\Foundation\Support\Markdown::render((string)($cat['content'] ?? '')) !!}</div>
                 <div class="c10"></div>
 
                 @if($children)
@@ -20,7 +20,7 @@
                                 <div class="c5"></div>
                                 <h2 class="service-name"><a href="/{{ trim((string)($c['url'] ?? ''), '/') }}">{{ $c['name'] ?? '' }}</a></h2>
                                 <div class="c10"></div>
-                                {!! $c['intro'] ?? '' !!}
+                                {!! \App\Foundation\Support\Markdown::render((string)($c['intro'] ?? '')) !!}
                             </div>
                         @endforeach
                     </div>

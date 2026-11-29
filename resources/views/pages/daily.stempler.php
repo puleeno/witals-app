@@ -11,7 +11,7 @@
 
 <div class="c5"></div>
 <div class="c10"></div>
-<div class="cat-content">{!! $cat['intro'] ?? '' !!}</div>
+<div class="cat-content">{!! \App\Foundation\Support\Markdown::render((string)($cat['intro'] ?? '')) !!}</div>
 <div class="c10"></div>
 
 <div class="c20"></div>

@@ -29,3 +29,13 @@ $router->get('/info', static function () {
         'debug' => (bool) config('app.debug', false),
     ]);
 });
+
+$router->post('/api/markdown/preview', static function (\Witals\Framework\Http\Request $request) {
+    $json = $request->getJson();
+    $body = is_array($json) ? ($json['markdown'] ?? '') : '';
+    if (!is_string($body)) {
+        $body = (string) file_get_contents('php://input');
+    }
+
+    return Response::json(['html' => \App\Foundation\Support\Markdown::render($body)]);
+});

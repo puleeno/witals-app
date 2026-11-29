@@ -6,6 +6,6 @@
     <div class="c20"></div>
     <h1 class="title-page">{{ $cat['name'] ?? '' }}</h1>
     <div class="c10"></div>
-    <div class="cat-content">{!! $cat['content'] ?? '' !!}</div>
+    <div class="cat-content">{!! \App\Foundation\Support\Markdown::render((string)($cat['content'] ?? '')) !!}</div>
     <div class="c20"></div>
 </div>

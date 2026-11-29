@@ -10,13 +10,13 @@
 
             <h1 class="page-name">{{ $cat['name'] ?? '' }}</h1>
             <div class="c15"></div>
-            <div class="content-detail">{!! $cat['content'] ?? '' !!}</div>
+            <div class="content-detail">{!! \App\Foundation\Support\Markdown::render((string)($cat['content'] ?? '')) !!}</div>
             <div class="c20"></div>
 
             @if($info)
                 <h2 class="page-name">{{ $info['name'] }}</h2>
                 <div class="c15"></div>
-                <div class="content-detail">{!! $info['content'] ?? '' !!}</div>
+                <div class="content-detail">{!! \App\Foundation\Support\Markdown::render((string)($info['content'] ?? '')) !!}</div>
                 <div class="c20"></div>
                 <div class="line-gray"></div>
                 <Div class="c20"></Div>

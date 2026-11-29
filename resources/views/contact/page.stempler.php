@@ -15,7 +15,7 @@
                 <div class="cell-1-2 mobile-cell-1-1 tab-cell-1-1 margin-bottom-20">
                 	<div class="frm-contact">
 
-					{!! $cat['content'] ?? '' !!}
+					{!! \App\Foundation\Support\Markdown::render((string)($cat['content'] ?? '')) !!}
 					<div class="c10"></div>
 
 
@@ -80,7 +80,7 @@
                 </div>
                 </div>
                 <div class="cell-1-2 mobile-cell-1-1 tab-cell-1-1">
-                	{!! $cat['content'] ?? '' !!}
+                	{!! \App\Foundation\Support\Markdown::render((string)($cat['content'] ?? '')) !!}
                 </div>
             </div>
             <div class="c30"></div>

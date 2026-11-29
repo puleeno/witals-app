@@ -136,16 +136,20 @@ class ModuleCrudController extends AdminController
             if ($allowed !== null && !in_array($name, $allowed, true)) {
                 continue;
             }
-            $value = htmlspecialchars((string) ($row[$name] ?? ''), ENT_QUOTES);
+            $rawValue = (string) ($row[$name] ?? '');
+            $value = htmlspecialchars($rawValue, ENT_QUOTES);
             $type = $col['type'];
-            $input = match ($type) {
-                'text', 'textarea', 'longtext', 'mediumtext' =>
+            $isLongText = in_array($type, ['longtext', 'mediumtext'], true)
+                || in_array($name, ['content', 'intro', 'description', 'body'], true);
+            $input = match (true) {
+                $isLongText => $this->markdownEditor($name, $rawValue),
+                $type === 'text' || $type === 'textarea' =>
                     '<textarea name="' . $name . '" class="admin-input" rows="3">' . $value . '</textarea>',
-                'boolean', 'bool' =>
+                $type === 'boolean' || $type === 'bool' =>
                     '<select name="' . $name . '" class="admin-input"><option value="0"' . ($value === '1' ? '' : ' selected') . '>Không</option><option value="1"' . ($value === '1' ? ' selected' : '') . '>Có</option></select>',
-                'integer', 'biginteger', 'tinyint', 'smallint', 'decimal', 'float' =>
+                $type === 'integer' || $type === 'biginteger' || $type === 'tinyint' || $type === 'smallint' || $type === 'decimal' || $type === 'float' =>
                     '<input type="number" name="' . $name . '" value="' . $value . '" class="admin-input">',
-                'datetime', 'date', 'timestamp' =>
+                $type === 'datetime' || $type === 'date' || $type === 'timestamp' =>
                     '<input type="datetime-local" name="' . $name . '" value="' . $value . '" class="admin-input">',
                 default =>
                     '<input type="text" name="' . $name . '" value="' . $value . '" class="admin-input">',
@@ -162,6 +166,71 @@ class ModuleCrudController extends AdminController
         return Response::html($this->adminPage($def['title'], $content, [
             'breadcrumbs' => ['Dashboard' => '/dashboard', $def['title'] => '/dashboard/' . $module],
         ]));
+    }
+
+    /**
+     * Milkdown (Crepe) WYSIWYG editor — markdown by default, loads HTML.
+     * A hidden textarea (same field name) is synced with the editor's
+     * markdown on change/submit. Existing HTML content is converted to
+     * markdown (Turndown) before loading. Display renders markdown via
+     * Markdown::render (HTML also passes through).
+     */
+    private function markdownEditor(string $name, string $value): string
+    {
+        static $assets = false;
+        $inject = '';
+        if (!$assets) {
+            $assets = true;
+            $inject = self::markdownAssets();
+        }
+
+        $safeName = htmlspecialchars($name, ENT_QUOTES);
+
+        return $inject
+            . '<div class="md-editor" data-md-editor>'
+            . '<div class="md-toolbar">'
+            . '<button type="button" data-cmd="bold" title="Đậm"><b>B</b></button>'
+            . '<button type="button" data-cmd="italic" title="Nghiêng"><i>I</i></button>'
+            . '<button type="button" data-cmd="underline" title="Gạch chân"><u>U</u></button>'
+            . '<button type="button" data-cmd="strikeThrough" title="Gạch ngang"><s>S</s></button>'
+            . '<span class="md-sep"></span>'
+            . '<button type="button" data-cmd="formatBlock" data-val="h2" title="Tiêu đề">H</button>'
+            . '<button type="button" data-cmd="formatBlock" data-val="p" title="Đoạn văn">&#182;</button>'
+            . '<button type="button" data-cmd="formatBlock" data-val="blockquote" title="Trích dẫn">&#8220;</button>'
+            . '<span class="md-sep"></span>'
+            . '<button type="button" data-cmd="insertUnorderedList" title="Danh sách &#8226;">&#8226;</button>'
+            . '<button type="button" data-cmd="insertOrderedList" title="Danh sách 1.">1.</button>'
+            . '<span class="md-sep"></span>'
+            . '<button type="button" data-cmd="createLink" title="Liên kết">&#128279;</button>'
+            . '<button type="button" data-cmd="removeFormat" title="Xoá định dạng">&#9003;</button>'
+            . '<button type="button" data-cmd="undo" title="Hoàn tác">&#8630;</button>'
+            . '<button type="button" data-cmd="redo" title="Làm lại">&#8635;</button>'
+            . '<span class="md-hint">Markdown</span>'
+            . '</div>'
+            . '<div class="md-milkdown"></div>'
+            . '<textarea name="' . $safeName . '" class="md-sync md-source" rows="12">' . htmlspecialchars($value, ENT_QUOTES) . '</textarea>'
+            . '</div>';
+    }
+
+    private static function markdownAssets(): string
+    {
+        return <<<'HTML'
+<link rel="stylesheet" href="/js/milkdown-editor.css?v=20261129c"/>
+<style>
+.md-editor{border:1px solid var(--ant-border-secondary,#e5e7eb);border-radius:8px;overflow:hidden;background:#fff}
+.md-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:7px 8px;background:linear-gradient(180deg,#ffffff,#f7f9fc);border-bottom:1px solid var(--ant-border-secondary,#e5e7eb);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.md-toolbar button{border:1px solid var(--ant-border-secondary,#e5e7eb);background:#fff;border-radius:6px;min-width:32px;height:32px;padding:0 8px;cursor:pointer;font-size:13px;font-weight:600;line-height:1;color:var(--ant-text,#1f2937);display:inline-flex;align-items:center;justify-content:center;transition:all .15s;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.md-toolbar button:hover{background:#e6f4ff;color:var(--ant-primary,#1677ff);border-color:#91caff;box-shadow:0 1px 3px rgba(22,119,255,.2)}
+.md-toolbar button:active{background:#bae0ff;transform:translateY(1px)}
+.md-toolbar .md-sep{width:1px;height:22px;background:var(--ant-border-secondary,#e5e7eb);margin:0 4px}
+.md-toolbar .md-hint{margin-left:auto;font-size:12px;color:#9ca3af;padding:0 8px;font-weight:500}
+.md-milkdown{min-height:200px}
+.md-milkdown .ProseMirror{outline:none;min-height:200px;padding:12px 14px}
+.md-source{display:block;width:100%;min-height:200px;border:none;outline:none;padding:12px 14px;font-family:var(--font-mono,monospace);font-size:13.5px;box-sizing:border-box}
+.md-editor.md-enhanced .md-source{display:none}
+</style>
+<script src="/js/milkdown-editor.js?v=20261129c" defer></script>
+HTML;
     }
 
     // ---------------------------------------------------------------------

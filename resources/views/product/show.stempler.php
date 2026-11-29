@@ -245,7 +245,7 @@
                 <div class="flex-container">
                     <div class="cell-3-4 tab-cell-1-1">
                         <div class="text0h" style="text-align: justify">
-                            <div class="product-content tocContent"><div class="content-pro">{!! $content ?? '' !!}</div>
+                            <div class="product-content tocContent"><div class="content-pro">{!! \App\Foundation\Support\Markdown::render((string)($content ?? '')) !!}</div>
 
 <div class="c20">&nbsp;</div>
 </div>
