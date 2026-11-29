@@ -276,8 +276,11 @@ def is_page(path: str) -> bool:
 # --------------------------------------------------------------------------
 # 1. collect pages
 # --------------------------------------------------------------------------
-def collect():
-    paths = sorted(p for p in local_paths() if p and is_page(p))
+def collect() -> tuple[list[str], list[str]]:
+    # The sitemap yields "" for the homepage; normalize it to "/" so the home
+    # category (and with it the :slideshow: / footer parsing) is collected.
+    raw = {"/" if p in ("", "/") else p for p in local_paths()}
+    paths = sorted(p for p in raw if is_page(p))
     cats = sorted(p for p in paths if p.endswith("/"))
     items = sorted(p for p in paths if not p.endswith("/"))
     return cats, items
@@ -835,6 +838,16 @@ def main() -> int:
             "imageadv": "/uploaded/ico/flash-sale-icon.png" if path == "/flashsale/" else "",
         })
 
+    # The site logo lives in its own :logosite: category (legacy separates it
+    # from :slideshow:, otherwise the header logo would render as a slide too).
+    logo_cat_id = len(order) + 1
+    cat_rows.append({
+        "id": logo_cat_id, "name": "Logo site", "parent": 0, "thu_tu": 999,
+        "url": "", "dtype": "info", "vitri": ":logosite:", "footercol": 0,
+        "content": "", "intro": "", "desc": "", "kw": "",
+        "title": "Logo site", "imageadv": "",
+    })
+
     # ---- write SQL -------------------------------------------------------
     sql = Sql()
     sql.truncate(
@@ -892,18 +905,10 @@ def main() -> int:
 
     # ---- logos -----------------------------------------------------------
     home_id = id_by_cat.get("/", 0)
-    # Legacy keeps the header logo in its own :logosite: category — if it
-    # shared the :slideshow: category, the logo would render as a slide too.
-    logo_cat_id = len(order) + 1
-    cat_rows.append({
-        "id": logo_cat_id, "name": "Logo site", "parent": 0, "thu_tu": 999,
-        "url": "", "dtype": "info", "vitri": ":logosite:", "footercol": 0,
-        "content": "", "intro": "", "desc": "", "kw": "",
-        "title": "Logo site", "imageadv": "",
-    })
     # Names / links / order mirror the live homepage markup exactly:
     #   header logo alt="LogoSite", slides alt="SlideHome02" then "SlideHome01"
     #   (legacy lists the slideshow ORDER BY thu_tu DESC), href="" target="".
+    #   logo_cat_id (declared above) holds the :logosite: category.
     logo_rows = [
         [1, logo_cat_id, "LogoSite", "/uploaded/logo/logo.png", "/", 0, 1, "", "", "", 0],
         [2, home_id, "SlideHome01", "/uploaded/logo/banner-01.jpg", "", 1, 1, "", "", "", 0],
@@ -976,7 +981,7 @@ def main() -> int:
         search_rows.append([
             sid_s, name, unsign(name), intro, unsign(intro), content,
             unsign(content), int(time.time()), unsign(name)[:500], "", 1,
-            unsign(name)[:500], "", url, cat, id_item, id_value, table, image,
+            "", url, cat, id_item, id_value, table, image,
         ])
 
     for p in products:
@@ -1000,7 +1005,7 @@ def main() -> int:
     sql.insert("search_content", [
         "id_search", "name", "name_unsign", "intro", "intro_unsign", "content",
         "content_unsign", "ngay_dang", "keywords", "tags", "active",
-        "name_unsign2", "lang", "url", "id_category", "id_item",
+        "lang", "url", "id_category", "id_item",
         "id_item_value", "table_name", "image",
     ], search_rows)
 
