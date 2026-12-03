@@ -137,8 +137,10 @@ class SiteContext
     }
 
     /**
-     * Build a clean, semantic nav (new design system) from the category tree.
-     * Logic (vitri LIKE '%:menubar:%', parentid children) reused from legacy.
+     * Build the header menu byte-exactly like the legacy site (same markup,
+     * indentation, tabs and blank lines as live-mirror): top-level items from
+     * vitri LIKE '%:menubar:%', 2 submenu levels, `active` on the current
+     * branch (levels 1-2 only, as in legacy).
      */
     private function buildMenubar(): string
     {
@@ -154,8 +156,11 @@ class SiteContext
             return '';
         }
 
-        $out = '<ul class="nav  hide-on-tab hide-on-mobile">';
-        foreach ($items as $rs) {
+        $chain = $this->branchChain();
+
+        $out = "<ul class=\"nav  hide-on-tab hide-on-mobile\">\n\n\n";
+        $last = count($items) - 1;
+        foreach ($items as $i => $rs) {
             if ((int) ($rs['id_category'] ?? 0) <= 0) {
                 continue;
             }
@@ -163,48 +168,57 @@ class SiteContext
             $imageadv = trim((string) ($rs['imageadv'] ?? ''));
             $link = $this->menuLink((string) ($rs['url'] ?? ''));
             $target = (int) ($rs['target'] ?? 0) === 1 ? " target='_blank'" : '';
+            $active = in_array($idc, $chain, true) ? 'active ' : ' ';
 
             $submenu = $this->menuChildren($idc);
-            $hasSub = '';
-            if (count($submenu) > 0) {
-                $hasSub = $this->renderSubMenu($submenu);
-            }
+            $hasSub = count($submenu) > 0 ? $this->renderSubMenu($submenu, $chain) : '';
 
             $img = $imageadv !== ''
-                ? '<img class="flas-sales" src="' . htmlspecialchars($imageadv, ENT_QUOTES) . '" width="100%">'
+                ? '<img class="flas-sales" src="' . htmlspecialchars($imageadv, ENT_QUOTES) . '"  width="100%">'
                 : '';
-            $style = '';
-            $out .= '<li class=" " style="' . htmlspecialchars($style, ENT_QUOTES) . '">  <a href="' . htmlspecialchars($link, ENT_QUOTES) . '"' . $target . ' class="">' . $img . ' ' . htmlspecialchars(strip_tags((string) $rs['name']), ENT_QUOTES) . '  </a>'
-                . $hasSub . '</li>';
+
+            $out .= '    <li class="' . $active . '" style=" " >  <a href="' . htmlspecialchars($link, ENT_QUOTES) . '"' . $target . '  class="">' . $img . ' ' . htmlspecialchars(strip_tags((string) $rs['name']), ENT_QUOTES) . '</a>' . "\n"
+                . "\t\t\n\t\t\n\t\t\n\t\t\n"
+                . $hasSub
+                . "\n\n\n\n"
+                . '    </li>' . "\n";
+            if ($i !== $last) {
+                $out .= "\n";
+            }
         }
-        $out .= '</ul>';
+        $out .= "\t\n\t\n</ul> " . str_repeat("\n", 24);
 
         return $out;
     }
 
-    /** @param array<int, array<string, mixed>> $submenu */
-    private function renderSubMenu(array $submenu): string
+    /**
+     * @param array<int, array<string, mixed>> $submenu
+     * @param array<int, int> $chain current category id + ancestors
+     */
+    private function renderSubMenu(array $submenu, array $chain): string
     {
-        $out = '<ul class="">';
+        $out = "        <ul class=\"\">\n";
         foreach ($submenu as $rs1) {
             if ((int) ($rs1['id_category'] ?? 0) <= 0) {
                 continue;
             }
+            $idc1 = (int) $rs1['id_category'];
             $t1 = (int) ($rs1['target'] ?? 0) === 1 ? " target='_blank'" : '';
-            $out .= '<li class=""><a href="' . htmlspecialchars($this->menuLink((string) $rs1['url']), ENT_QUOTES) . '"' . $t1 . '>' . htmlspecialchars(strip_tags((string) $rs1['name']), ENT_QUOTES) . '</a>';
-            $sub2 = $this->menuChildren((int) $rs1['id_category']);
+            $cls = in_array($idc1, $chain, true) ? 'active' : '';
+            $out .= '            <li class="' . $cls . '"><a href="' . htmlspecialchars($this->menuLink((string) $rs1['url']), ENT_QUOTES) . '"' . $t1 . ' >' . htmlspecialchars(strip_tags((string) $rs1['name']), ENT_QUOTES) . '</a>' . "\n";
+            $sub2 = $this->menuChildren($idc1);
             if (count($sub2) > 0) {
-                $out .= '<ul>';
+                $out .= "                <ul>\n";
                 foreach ($sub2 as $rs2) {
                     $t2 = (int) ($rs2['target'] ?? 0) === 1 ? " target='_blank'" : '';
-                    $out .= '<li class=""><a href="' . htmlspecialchars($this->menuLink((string) $rs2['url']), ENT_QUOTES) . '"' . $t2 . '>' . htmlspecialchars((string) $rs2['name'], ENT_QUOTES) . '</a></li>';
+                    $out .= '                    <li class=""><a href="' . htmlspecialchars($this->menuLink((string) $rs2['url']), ENT_QUOTES) . '"' . $t2 . ' >' . htmlspecialchars(strip_tags((string) $rs2['name']), ENT_QUOTES) . '</a> </li>' . "\n";
                 }
-                $out .= '</ul>';
+                $out .= "                </ul>\n";
             }
-            $out .= '</li>';
+            $out .= "            </li>\n";
         }
 
-        return $out . '</ul>';
+        return $out . "        </ul>\n";
     }
 
     private function menuLink(string $url): string
@@ -213,7 +227,51 @@ class SiteContext
             return $url;
         }
 
-        return '/' . $url;
+        return '/' . ltrim($url, '/');
+    }
+
+    /**
+     * Current category id derived from the request path (first segment),
+     * plus its ancestors — used for the menu `active` state.
+     *
+     * @return array<int, int>
+     */
+    private function branchChain(): array
+    {
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
+        $path = parse_url($uri, PHP_URL_PATH);
+        $seg = explode('/', trim(is_string($path) ? $path : '', '/'))[0] ?? '';
+        if ($seg === '') {
+            return [];
+        }
+        try {
+            $rows = $this->dbal->database()
+                ->select()->from('category')
+                ->where('url', '/' . $seg . '/')
+                ->limit(1)
+                ->fetchAll();
+        } catch (\Throwable) {
+            return [];
+        }
+        $id = (int) ($rows[0]['id_category'] ?? 0);
+
+        $chain = [];
+        $guard = 0;
+        while ($id > 0 && $guard++ < 10 && !in_array($id, $chain, true)) {
+            $chain[] = $id;
+            try {
+                $rows = $this->dbal->database()
+                    ->select()->from('category')
+                    ->where('id_category', $id)
+                    ->limit(1)
+                    ->fetchAll();
+            } catch (\Throwable) {
+                break;
+            }
+            $id = (int) ($rows[0]['parentid'] ?? 0);
+        }
+
+        return $chain;
     }
 
     /**

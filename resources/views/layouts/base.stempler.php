@@ -93,11 +93,8 @@
                 <div class="grid">
                     <div class="menubar">
                         {!! $menubar ?? '' !!}
-                        <div class="c"></div>
                     </div>
-
                 </div>
-                <div class="c"></div>
             </header>
 
             <div class="header-mobile hide-on-pc ">
@@ -141,8 +138,8 @@
             </script>
 
             <div class="content" style="background:#FFF">
+{!! $slideshow ?? '' !!}
 
-            {!! $slideshow ?? '' !!}
 {!! $content ?? '' !!}
 <!-- footer -->
 </div><!-- /.content -->

@@ -15,6 +15,16 @@ use Witals\Framework\Console\Kernel;
 require_once __DIR__ . '/vendor/autoload.php';
 
 // ──────────────────────────────────────────────
+// 0. Load .env (same as bootstrap/app.php)
+//
+// Without this the CLI has no DB_* credentials and every schema/db command
+// fails silently with "Access denied for user 'root'".
+// ──────────────────────────────────────────────
+if (is_file(__DIR__ . '/.env')) {
+    \Dotenv\Dotenv::createImmutable(__DIR__)->safeLoad();
+}
+
+// ──────────────────────────────────────────────
 // 1. Bootstrap application
 // ──────────────────────────────────────────────
 $app = new Application(__DIR__);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Foundation\Admin;
 
 use App\Foundation\Application;
+use App\Foundation\Database\ModuleSchemaManager;
 use Cycle\Database\DatabaseProviderInterface;
 use Witals\Framework\Http\Request;
 use Witals\Framework\Http\Response;
@@ -295,7 +296,8 @@ HTML;
     // ---------------------------------------------------------------------
 
     /**
-     * Resolve module definition from module.json + schema.json.
+     * Resolve module definition from module.json + schema (schema.php or
+     * legacy schema.json).
      *
      * @return array{table:string,title:string,list_fields:array,columns:array}|null
      */
@@ -315,17 +317,7 @@ HTML;
         $override = $this->app->config('database.tables.' . $logical);
         $table = is_string($override) && $override !== '' ? $override : $logical;
 
-        $columns = [];
-        $schemaFile = $this->app->basePath('modules/' . $module . '/schema.json');
-        if (is_file($schemaFile)) {
-            $schema = json_decode((string) file_get_contents($schemaFile), true);
-            foreach ($schema['tables'] ?? [] as $t) {
-                if (($t['name'] ?? '') === $logical) {
-                    $columns = $t['columns'] ?? [];
-                    break;
-                }
-            }
-        }
+        $columns = $this->declaredColumns($module, $logical);
 
         $listFields = $crud['list_fields'] ?? array_slice(array_column($columns, 'name'), 0, 4);
 
@@ -337,6 +329,59 @@ HTML;
             'form_fields' => $crud['form_fields'] ?? null,
             'columns'     => $columns,
         ];
+    }
+
+    /**
+     * Column list for the CRUD form: prefers the PHP schema declaration
+     * (schema.php), falls back to the legacy schema.json.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function declaredColumns(string $module, string $logical): array
+    {
+        try {
+            $schema = $this->app->make(ModuleSchemaManager::class)
+                ->loadSchema($this->app->basePath('modules/' . $module));
+
+            if ($schema !== null && isset($schema->tables[$logical])) {
+                $columns = [];
+
+                foreach ($schema->tables[$logical]->columns as $column) {
+                    $columns[] = [
+                        'name' => $column->name,
+                        'type' => self::formType($column->type),
+                    ];
+                }
+
+                return $columns;
+            }
+        } catch (\Throwable) {
+            // fall through to schema.json
+        }
+
+        $schemaFile = $this->app->basePath('modules/' . $module . '/schema.json');
+        if (is_file($schemaFile)) {
+            $data = json_decode((string) file_get_contents($schemaFile), true);
+            foreach ($data['tables'] ?? [] as $t) {
+                if (($t['name'] ?? '') === $logical) {
+                    return $t['columns'] ?? [];
+                }
+            }
+        }
+
+        return [];
+    }
+
+    /** Map a ColumnDefinition type to the type the form renderer understands. */
+    private static function formType(string $type): string
+    {
+        return match ($type) {
+            'int', 'bigint', 'smallint', 'mediumint' => 'integer',
+            'bool' => 'boolean',
+            'text', 'longtext', 'mediumtext', 'tinytext' => 'text',
+            'datetime', 'timestamp' => 'datetime',
+            default => $type,
+        };
     }
 
     /** @return array<int, array<string, mixed>> */

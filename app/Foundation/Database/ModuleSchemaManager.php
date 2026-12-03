@@ -4,112 +4,95 @@ declare(strict_types=1);
 
 namespace App\Foundation\Database;
 
+use App\Foundation\Application;
+use App\Foundation\Schema\MigrationRepository;
+use App\Foundation\Schema\MigrationRunner;
+use App\Foundation\Schema\MySqlSchemaCompiler;
+use App\Foundation\Schema\SchemaDefinition;
+use App\Foundation\Schema\SchemaDiff;
+use App\Foundation\Schema\SchemaInspector;
+use App\Foundation\Schema\SchemaLoader;
+use App\Foundation\Schema\SchemaOperation;
+use App\Foundation\Schema\SchemaRegistry;
 use Cycle\Database\DatabaseProviderInterface;
-use Cycle\Database\Schema\AbstractTable;
-use Cycle\Database\Schema\AbstractColumn;
 use Psr\Log\LoggerInterface;
 
 /**
- * Module Schema Manager
+ * Orchestrates each module's declared database structure.
  *
- * Reads schema.json files from each module and synchronises database tables
- * using Cycle DBAL's AbstractTable API. Inspired by Joomla's declarative
- * installer manifest approach — no raw SQL scripts needed.
+ * Declared by `modules/<name>/schema.php` (PHP DSL) or the legacy
+ * `schema.json`; both are normalised into a SchemaDefinition.
  *
- * PERFORMANCE: A schema registry table (optilarity_schema_registry) tracks
- * the SHA-256 hash of each module's schema.json. Sync only runs when:
- *   - The hash changed (developer updated schema.json)
- *   - SCHEMA_FORCE_SYNC=true env var is set
- *   - ?refresh_schema query param is present (dev mode)
- *
- * schema.json format:
- * {
- *   "version": "1.0.0",
- *   "tables": [
- *     {
- *       "name": "optilarity_customers",
- *       "columns": [
- *         { "name": "id",         "type": "primary" },
- *         { "name": "email",      "type": "string",  "size": 255, "nullable": false },
- *         { "name": "status",     "type": "enum",    "values": ["active","suspended"], "default": "active" },
- *         { "name": "created_at", "type": "datetime", "nullable": false }
- *       ],
- *       "indexes": [
- *         { "columns": ["email"], "unique": true },
- *         { "name": "idx_status", "columns": ["status"] }
- *       ],
- *       "foreign_keys": [
- *         {
- *           "column":     "customer_id",
- *           "references": "optilarity_customers",
- *           "on":         "id",
- *           "on_delete":  "SET NULL",
- *           "on_update":  "CASCADE"
- *         }
- *       ]
- *     }
- *   ]
- * }
+ * Boot policy (DatabaseServiceProvider) is intentionally conservative:
+ *   - only **missing tables** are created automatically,
+ *   - ALTERs / drops happen exclusively through the CLI
+ *     (`schema:apply`, `schema:migrate`, `schema:rollback`).
  */
 class ModuleSchemaManager
 {
-    private const REGISTRY_TABLE = 'schema_registry';
-
-    /** Map schema.json type aliases → Cycle DBAL column methods */
-    private const TYPE_MAP = [
-        'primary'    => 'primary',
-        'bigprimary' => 'bigPrimary',
-        'integer'    => 'integer',
-        'biginteger' => 'bigInteger',
-        'tinyint'    => 'tinyInteger',
-        'smallint'   => 'smallInteger',
-        'string'     => 'string',
-        'text'       => 'text',
-        'longtext'   => 'longText',
-        'mediumtext' => 'mediumText',
-        'tinytext'   => 'tinyText',
-        'decimal'    => 'decimal',
-        'float'      => 'float',
-        'double'     => 'float',
-        'boolean'    => 'boolean',
-        'bool'       => 'boolean',
-        'datetime'   => 'datetime',
-        'date'       => 'date',
-        'time'       => 'time',
-        'timestamp'  => 'timestamp',
-        'json'       => 'json',
-        'binary'     => 'binary',
-        'uuid'       => 'uuid',
-        'enum'       => 'enum',
-    ];
-
-    /** Cache of registry rows already fetched this request */
-    private ?array $registryCache = null;
-
-    /** Whether to force sync regardless of hash (set once per process) */
-    private bool $forceSync;
+    private SchemaLoader $loader;
+    private SchemaInspector $inspector;
+    private MySqlSchemaCompiler $compiler;
+    private SchemaRegistry $registry;
+    private MigrationRepository $repository;
+    private MigrationRunner $runner;
 
     public function __construct(
         private readonly DatabaseProviderInterface $dbal,
         private readonly LoggerInterface $logger,
-        private readonly ?\App\Foundation\Application $app = null,
+        private readonly ?Application $app = null,
     ) {
-        $this->forceSync = $this->shouldForceSync();
+        $this->loader = new SchemaLoader($app, $logger);
+        $this->inspector = new SchemaInspector($dbal);
+        $this->compiler = new MySqlSchemaCompiler();
+        $this->registry = new SchemaRegistry($dbal);
+        $this->repository = new MigrationRepository($dbal);
+        $this->runner = new MigrationRunner($dbal, $this->compiler, $this->repository, $logger);
+    }
+
+    // =========================================================================
+    // Accessors used by the schema:* commands
+    // =========================================================================
+
+    public function loader(): SchemaLoader
+    {
+        return $this->loader;
+    }
+
+    public function inspector(): SchemaInspector
+    {
+        return $this->inspector;
+    }
+
+    public function compiler(): MySqlSchemaCompiler
+    {
+        return $this->compiler;
+    }
+
+    public function registry(): SchemaRegistry
+    {
+        return $this->registry;
+    }
+
+    public function repository(): MigrationRepository
+    {
+        return $this->repository;
+    }
+
+    public function runner(): MigrationRunner
+    {
+        return $this->runner;
     }
 
     /**
-     * Resolve the physical table name for a logical name declared in
-     * schema.json. A config override at `database.tables.<logical>` wins;
-     * otherwise the logical name is used verbatim.
-     *
-     * This lets any module rename its tables without touching schema.json —
-     * e.g. config('database.tables.customers') = 'xvn_customers'.
+     * Resolve the physical table name for a logical name declared by a module.
+     * A config override at `database.tables.<logical>` wins.
      */
     public function resolveTableName(string $logicalName): string
     {
         if ($this->app !== null) {
             $override = $this->app->config('database.tables.' . $logicalName);
-            if (is_string($override) && $override !== '') {
+            if (\is_string($override) && $override !== '') {
                 return $override;
             }
         }
@@ -121,488 +104,136 @@ class ModuleSchemaManager
     // Public API
     // =========================================================================
 
+    /** Load a module's declaration (schema.php, falling back to schema.json). */
+    public function loadSchema(string $modulePath): ?SchemaDefinition
+    {
+        return $this->loader->load($modulePath);
+    }
+
     /**
-     * Sync all tables declared in a module's schema.json — only if the schema
-     * hash has changed since the last sync (or on force mode).
+     * Boot-time sync: create whatever tables are missing, refresh the registry
+     * hash when the declaration changed. Never alters or drops anything.
      *
-     * @param string $modulePath Absolute path to the module root directory.
-     * @return array  List of table names that were processed, empty if skipped.
+     * @param string $modulePath Absolute path to the module directory.
+     * @return list<string> tables that were created
      */
     public function syncModule(string $modulePath): array
     {
-        $schemaFile = rtrim($modulePath, '/') . '/schema.json';
+        $schema = $this->loader->load($modulePath);
 
-        if (!file_exists($schemaFile)) {
+        if ($schema === null) {
             return [];
         }
 
-        $raw = file_get_contents($schemaFile);
+        $module = basename(rtrim($modulePath, '/'));
+        $hash = $schema->hash();
 
-        if ($raw === false) {
-            return [];
-        }
+        $created = [];
+        $existing = $this->inspector->existingTables();
 
-        $schema = json_decode($raw, true);
+        foreach ($schema->tables as $name => $table) {
+            if (isset($existing[$name])) {
+                continue;
+            }
 
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            $this->logger->error(
-                'ModuleSchemaManager: Invalid JSON in {file}: {error}',
-                ['file' => $schemaFile, 'error' => json_last_error_msg()]
+            $sql = $this->compiler->compileOne(
+                new SchemaOperation(SchemaOperation::CREATE_TABLE, $name, $table)
             );
-            return [];
-        }
 
-        $moduleName    = $schema['module']  ?? basename($modulePath);
-        $schemaVersion = $schema['version'] ?? '1.0.0';
-        
-        // Canonicalize the JSON to ensure the hash is consistent regardless of whitespace/formatting
-        $currentHash = hash('sha256', json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            if ($sql === null) {
+                continue;
+            }
 
-        // Ensure the registry itself exists (cheap: only runs if table missing)
-        $this->ensureRegistry();
-
-        // Skip if this exact hash was already synced (hot path — zero overhead)
-        if (!$this->forceSync && $this->isAlreadySynced($moduleName, $currentHash)) {
-            return [];
-        }
-
-        // Perform the actual table sync
-        $processed = [];
-        foreach (($schema['tables'] ?? []) as $tableDef) {
             try {
-                $this->syncTable($tableDef);
-                $processed[] = $tableDef['name'];
+                $this->dbal->database()->execute($sql);
+                $created[] = $name;
+                $this->inspector->remember($name);
+                $this->logger->info('ModuleSchemaManager: created table `{table}` for module {module}.', [
+                    'table' => $name,
+                    'module' => $module,
+                ]);
             } catch (\Throwable $e) {
                 $this->logger->error(
-                    "ModuleSchemaManager: Failed to sync table '{table}': {message}",
-                    ['table' => $tableDef['name'], 'message' => $e->getMessage(), 'exception' => $e]
+                    'ModuleSchemaManager: failed to create `{table}` for {module}: {message}',
+                    ['table' => $name, 'module' => $module, 'message' => $e->getMessage(), 'exception' => $e],
                 );
             }
         }
 
-        // Record the new hash so we skip on next request
-        $this->updateRegistry($moduleName, $schemaVersion, $currentHash);
-
-        return $processed;
-    }
-
-    /**
-     * Sync a single table definition.
-     *
-     * Foreign keys are applied AFTER all columns + indexes are saved, so the
-     * local column is guaranteed to exist. The referenced table must have been
-     * synced already — guaranteed by the topological module load order.
-     */
-    public function syncTable(array $tableDef): void
-    {
-        $tableName = $tableDef['name'] ?? null;
-        if (!$tableName) {
-            throw new \InvalidArgumentException('Table definition must have a "name" field.');
-        }
-
-        // Apply config override (database.tables.<logical>) to the physical name.
-        $tableName = $this->resolveTableName($tableName);
-
-        $db    = $this->dbal->database();
-        $table = $db->table($tableName)->getSchema();
-
-        $this->applyColumns($table, $tableDef['columns'] ?? []);
-        $this->applyIndexes($table, $tableDef['indexes'] ?? []);
-        $this->applyForeignKeys($table, $tableDef['foreign_keys'] ?? []);
-
-        $table->save();
-    }
-
-    // =========================================================================
-    // Registry (tracks which schema hashes have been applied)
-    // =========================================================================
-
-    /**
-     * Create the schema registry table if it does not exist.
-     * Uses raw DBAL — no schema.json needed, no recursion.
-     */
-    private function ensureRegistry(): void
-    {
-        try {
-            $db    = $this->dbal->database();
-            $table = $db->table(self::REGISTRY_TABLE)->getSchema();
-
-            if ($table->exists()) {
-                return;
-            }
-
-            $table->column('id')->primary();
-            $table->column('module')->string(100)->notNull();
-            $table->column('schema_version')->string(20)->notNull()->defaultValue('1.0.0');
-            $table->column('schema_hash')->string(64)->notNull();
-            $table->column('synced_at')->datetime()->notNull();
-            $table->index(['module'])->unique()->setName('uq_schema_module');
-            $table->save();
-
-            $this->logger->info('ModuleSchemaManager: Created schema registry table.');
-        } catch (\Throwable $e) {
-            $this->logger->error('ModuleSchemaManager: Could not ensure registry table: {message}', [
-                'message' => $e->getMessage(),
-                'exception' => $e,
-            ]);
-        }
-    }
-
-    /**
-     * Check whether the given module+hash combination was already applied.
-     * Uses an in-process cache so we only hit the DB once per request.
-     */
-    private function isAlreadySynced(string $moduleName, string $hash): bool
-    {
-        if ($this->registryCache === null) {
-            $this->loadRegistryCache();
-        }
-
-        return isset($this->registryCache[$moduleName])
-            && $this->registryCache[$moduleName]['schema_hash'] === $hash;
-    }
-
-    /**
-     * Load all registry rows into memory (one query per request).
-     */
-    private function loadRegistryCache(): void
-    {
-        $this->registryCache = [];
-
-        try {
-            $rows = $this->dbal->database()
-                ->select('module', 'schema_version', 'schema_hash')
-                ->from(self::REGISTRY_TABLE)
-                ->fetchAll();
-
-            foreach ($rows as $row) {
-                $this->registryCache[$row['module']] = $row;
-            }
-        } catch (\Throwable) {
-            // Registry table may not exist yet — will be created in ensureRegistry()
-        }
-    }
-
-    /**
-     * Upsert a registry row for the given module.
-     */
-    private function updateRegistry(string $moduleName, string $version, string $hash): void
-    {
-        try {
-            $db  = $this->dbal->database();
-            $now = (new \DateTimeImmutable())->format('Y-m-d H:i:s');
-
-            $exists = $db->select('id')
-                ->from(self::REGISTRY_TABLE)
-                ->where('module', $moduleName)
-                ->fetchAll();
-
-            if (!empty($exists)) {
-                $db->update(self::REGISTRY_TABLE, [
-                    'schema_version' => $version,
-                    'schema_hash'    => $hash,
-                    'synced_at'      => $now,
-                ], [
-                    'module' => $moduleName,
-                ]);
-            } else {
-                $db->insert(self::REGISTRY_TABLE)->values([
-                    'module'         => $moduleName,
-                    'schema_version' => $version,
-                    'schema_hash'    => $hash,
-                    'synced_at'      => $now,
-                ])->run();
-            }
-
-            // Update in-process cache
-            if ($this->registryCache !== null) {
-                $this->registryCache[$moduleName] = [
-                    'module'         => $moduleName,
-                    'schema_version' => $version,
-                    'schema_hash'    => $hash,
-                ];
-            }
-        } catch (\Throwable $e) {
-            $this->logger->error('ModuleSchemaManager: Failed to update registry: {message}', [
-                'message' => $e->getMessage(),
-                'exception' => $e,
-            ]);
-        }
-    }
-
-    /**
-     * Determine if we should skip the hash check and always run sync.
-     * True when: SCHEMA_FORCE_SYNC env is set, or ?refresh_schema param present.
-     */
-    private function shouldForceSync(): bool
-    {
-        if (env('SCHEMA_FORCE_SYNC', false)) {
-            return true;
-        }
-        // Same heuristic as ORM schema (see DatabaseServiceProvider)
-        if (isset($_GET['refresh_schema'])) {
-            return true;
-        }
-        return false;
-    }
-
-    // =========================================================================
-    // Columns
-    // =========================================================================
-
-    private function applyColumns(AbstractTable $table, array $columns): void
-    {
-        foreach ($columns as $colDef) {
-            $name      = $colDef['name'] ?? null;
-            $type      = strtolower($colDef['type'] ?? 'string');
-            $cycleType = self::TYPE_MAP[$type] ?? 'string';
-
-            if (!$name) {
-                continue;
-            }
-
-            $column = $table->column($name);
-            $this->applyColumnType($column, $cycleType, $colDef);
-            $this->applyColumnOptions($column, $colDef);
-        }
-    }
-
-    private function applyColumnType(AbstractColumn $column, string $cycleType, array $def): void
-    {
-        switch ($cycleType) {
-            case 'primary':
-                $column->primary();
-                break;
-
-            case 'bigPrimary':
-                $column->bigPrimary();
-                break;
-
-            case 'string':
-                $column->string((int)($def['size'] ?? 255));
-                break;
-
-            case 'decimal':
-                $column->decimal((int)($def['precision'] ?? 10), (int)($def['scale'] ?? 2));
-                break;
-
-            case 'enum':
-                $column->enum($def['values'] ?? ['']);
-                break;
-
-            case 'integer':    $column->integer();     break;
-            case 'bigInteger': $column->bigInteger();  break;
-            case 'tinyInteger':$column->tinyInteger(); break;
-            case 'smallInteger':$column->smallInteger();break;
-            case 'boolean':    $column->boolean();     break;
-            case 'text':       $column->text();        break;
-            case 'longText':   $column->longText();    break;
-            case 'mediumText': $column->mediumText();  break;
-            case 'tinyText':   $column->tinyText();    break;
-            case 'datetime':   $column->datetime();    break;
-            case 'date':       $column->date();        break;
-            case 'time':       $column->time();        break;
-            case 'timestamp':  $column->timestamp();   break;
-            case 'json':       $column->json();        break;
-            case 'float':      $column->float();       break;
-            case 'uuid':       $column->uuid();        break;
-
-            case 'binary':
-                $column->binary((int)($def['size'] ?? 255));
-                break;
-
-            default:
-                $column->string();
-        }
-    }
-
-    private function applyColumnOptions(AbstractColumn $column, array $def): void
-    {
-        $type = strtolower($def['type'] ?? 'string');
-
-        if (in_array($type, ['primary', 'bigprimary'], true)) {
-            return;
-        }
-
-        // Nullable
-        if (array_key_exists('nullable', $def)) {
-            $def['nullable'] ? $column->nullable() : $column->notNull();
-        } else {
-            $column->notNull();
-        }
-
-        // Default value
-        if (array_key_exists('default', $def)) {
-            $column->defaultValue($def['default']);
-        }
-
-        // Unsigned integers
-        if (!empty($def['unsigned'])) {
-            try { $column->unsigned(); } catch (\Throwable) {}
-        }
-
-        // Column comment
-        if (!empty($def['comment'])) {
-            try { $column->comment($def['comment']); } catch (\Throwable) {}
-        }
-    }
-
-    // =========================================================================
-    // Indexes
-    // =========================================================================
-
-    private function applyIndexes(AbstractTable $table, array $indexes): void
-    {
-        foreach ($indexes as $indexDef) {
-            $columns = $indexDef['columns'] ?? [];
-            if (empty($columns)) {
-                continue;
-            }
-
-            $unique = !empty($indexDef['unique']);
-            $idx    = $unique ? $table->index($columns)->unique() : $table->index($columns);
-
-            if (!empty($indexDef['name'])) {
-                $idx->setName($indexDef['name']);
-            }
-        }
-    }
-
-    // =========================================================================
-    // Foreign Keys
-    // =========================================================================
-
-    /**
-     * Apply foreign key constraints declared in schema.json.
-     *
-     * Format:
-     *   "foreign_keys": [
-     *     {
-     *       "column"     : "customer_id",
-     *       "references" : "optilarity_customers",
-     *       "on"         : "id",
-     *       "on_delete"  : "SET NULL",   // CASCADE | SET NULL | NO ACTION | RESTRICT
-     *       "on_update"  : "CASCADE"
-     *     }
-     *   ]
-     *
-     * NOTE: Referenced table is guaranteed to exist because the topological
-     * module load order ensures parent module schemas are synced first.
-     */
-    private function applyForeignKeys(AbstractTable $table, array $foreignKeys): void
-    {
-        foreach ($foreignKeys as $fkDef) {
-            $column     = $fkDef['column']     ?? null;
-            $references = $fkDef['references'] ?? null;
-            $on         = $fkDef['on']         ?? 'id';
-
-            if (!$column || !$references) {
-                continue;
-            }
-
-            // Resolve the referenced table through the same config override.
-            $references = $this->resolveTableName($references);
-
-            $onDelete = strtoupper($fkDef['on_delete'] ?? 'NO ACTION');
-            $onUpdate = strtoupper($fkDef['on_update'] ?? 'NO ACTION');
-
+        if (!$this->registry->isSynced($module, $hash)) {
             try {
-                $table->foreignKey([$column])
-                    ->references($references, [$on])
-                    ->onDelete($onDelete)
-                    ->onUpdate($onUpdate);
+                $this->registry->put($module, $schema->version, $hash);
             } catch (\Throwable $e) {
-                $this->logger->warning(
-                    'ModuleSchemaManager: FK {column}->{references}.{on} skipped: {message}',
-                    [
-                        'column' => $column,
-                        'references' => $references,
-                        'on' => $on,
-                        'message' => $e->getMessage(),
-                        'exception' => $e,
-                    ]
-                );
+                $this->logger->error('ModuleSchemaManager: registry update failed: {message}', [
+                    'message' => $e->getMessage(),
+                    'exception' => $e,
+                ]);
             }
         }
+
+        return $created;
     }
 
-    // =========================================================================
-    // Utilities
-    // =========================================================================
+    /** Compare a module's declaration with the live database. */
+    public function diffModule(string $modulePath): ?SchemaDiff
+    {
+        $schema = $this->loader->load($modulePath);
+
+        if ($schema === null) {
+            return null;
+        }
+
+        return SchemaDiff::compute($schema, $this->inspector->inspect(array_keys($schema->tables)));
+    }
 
     /**
-     * Validate a schema.json file and return any errors.
+     * Apply a computed diff.
      *
-     * @return array List of error strings; empty if valid.
+     * @param bool $force  also run destructive statements (MODIFY/DROP/RENAME)
+     * @param bool $dryRun only return the SQL
+     * @return list<string> statements that were (or would be) executed
      */
-    public function validate(string $schemaFile): array
+    public function applyDiff(SchemaDiff $diff, bool $force = false, bool $dryRun = false): array
     {
-        $errors = [];
+        $operations = $force ? $diff->operations : $diff->safeOperations();
+        $statements = $this->compiler->compile($operations);
 
-        if (!file_exists($schemaFile)) {
-            return ["File not found: {$schemaFile}"];
+        if ($dryRun) {
+            return $statements;
         }
 
-        $raw    = file_get_contents($schemaFile);
-        $schema = json_decode($raw, true);
+        $db = $this->dbal->database();
 
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            return ["Invalid JSON: " . json_last_error_msg()];
-        }
-
-        if (empty($schema['tables'])) {
-            $errors[] = "No 'tables' key defined.";
-            return $errors;
-        }
-
-        foreach ($schema['tables'] as $i => $table) {
-            if (empty($table['name'])) {
-                $errors[] = "Table #{$i}: missing 'name'.";
-            }
-            foreach (($table['columns'] ?? []) as $j => $col) {
-                if (empty($col['name'])) {
-                    $errors[] = "Table '{$table['name']}' column #{$j}: missing 'name'.";
-                }
-                if (empty($col['type'])) {
-                    $errors[] = "Table '{$table['name']}' column '{$col['name']}': missing 'type'.";
-                } elseif (!isset(self::TYPE_MAP[strtolower($col['type'])])) {
-                    $errors[] = "Table '{$table['name']}' column '{$col['name']}': unknown type '{$col['type']}'.";
-                }
+        foreach ($statements as $index => $sql) {
+            try {
+                $db->execute($sql);
+            } catch (\Throwable $e) {
+                throw new \RuntimeException(sprintf(
+                    'Schema apply failed at statement #%d: %s (SQL: %s)',
+                    $index + 1,
+                    $e->getMessage(),
+                    $sql,
+                ), 0, $e);
             }
         }
 
-        return $errors;
+        return $statements;
     }
 
-    /**
-     * Get the current registry state (for dashboard/debug display).
-     */
-    public function getRegistryState(): array
+    /** Tables owned by a module's declaration that are missing right now. */
+    public function missingTables(string $modulePath): array
     {
-        $this->ensureRegistry();
-        $this->loadRegistryCache();
-        return $this->registryCache ?? [];
-    }
+        $schema = $this->loader->load($modulePath);
 
-    /**
-     * Invalidate a module's registry entry, forcing re-sync on next boot.
-     */
-    public function invalidate(string $moduleName): void
-    {
-        try {
-            $this->dbal->database()
-                ->delete(self::REGISTRY_TABLE)
-                ->where('module', $moduleName)
-                ->run();
-
-            if ($this->registryCache !== null) {
-                unset($this->registryCache[$moduleName]);
-            }
-        } catch (\Throwable $e) {
-            $this->logger->error('ModuleSchemaManager: invalidate failed: {message}', [
-                'message' => $e->getMessage(),
-                'exception' => $e,
-            ]);
+        if ($schema === null) {
+            return [];
         }
+
+        $existing = $this->inspector->existingTables();
+
+        return array_values(array_filter(
+            array_keys($schema->tables),
+            static fn (string $name): bool => !isset($existing[$name]),
+        ));
     }
 }

@@ -157,6 +157,7 @@ class Application extends BaseApplication
             \App\Providers\RouteServiceProvider::class,
             \App\Providers\AppServiceProvider::class,
             \App\Providers\ModuleCrudServiceProvider::class,
+            \App\Providers\ConsoleServiceProvider::class,
         ]);
     }
 

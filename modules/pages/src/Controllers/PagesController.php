@@ -61,7 +61,7 @@ class PagesController extends AbstractController
     /** @return array<string, mixed>|null */
     private function findCategory(string $alias): ?array
     {
-        $url = $alias . '/';
+        $url = '/' . trim($alias, '/') . '/';
         try {
             $rows = $this->dbal->database()->select()->from('category')
                 ->where('url', $url)->where('active', 1)->limit(1)->fetchAll();

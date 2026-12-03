@@ -45,9 +45,11 @@ class SlideshowSection implements SectionInterface
             try {
                 $slides = $db->select()->from('logo')
                     ->where('active', 1)
+                    ->where('image', '!=', '')
                     ->where('id_category', (int) ($cat['id_category'] ?? 0))
-                    ->orderBy('thu_tu', 'ASC')
+                    ->orderBy('thu_tu', 'DESC')
                     ->orderBy('name', 'ASC')
+                    ->limit(5)
                     ->fetchAll();
             } catch (\Throwable) {
                 $slides = [];
