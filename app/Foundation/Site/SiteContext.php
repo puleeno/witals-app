@@ -1,0 +1,312 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Foundation\Site;
+
+use App\Foundation\Application;
+use Cycle\Database\DatabaseProviderInterface;
+
+/**
+ * SiteContext — builds the shared data every public page needs (site settings,
+ * header menu from the category tree, footer text). Keeps module controllers
+ * small and ensures header/footer parity with the legacy site.
+ */
+class SiteContext
+{
+    private array $settings = [];
+    private array $settingshow = [];
+
+    public function __construct(
+        private readonly Application $app,
+        private readonly DatabaseProviderInterface $dbal,
+    ) {
+        $this->load();
+    }
+
+    private function load(): void
+    {
+        try {
+            foreach ($this->dbal->database()->select()->from('settings')->fetchAll() as $r) {
+                $this->settings[$r['setting_name']] = $r['setting_value'];
+            }
+        } catch (\Throwable) {
+        }
+        try {
+            $rows = $this->dbal->database()->select()->from('settingshow')->limit(1)->fetchAll();
+            $j = json_decode((string) ($rows[0]['content'] ?? ''), true);
+            if (is_array($j)) {
+                $this->settingshow = $j;
+            }
+        } catch (\Throwable) {
+        }
+    }
+
+    private function cartCount(): int
+    {
+        try {
+            $session = $this->app->make(\Witals\Framework\Contracts\Session\SessionInterface::class);
+            $session->start();
+            $cart = $session->get('ecommerce_cart', []);
+            if (!is_array($cart)) {
+                return 0;
+            }
+            $n = 0;
+            foreach ($cart as $item) {
+                $n += (int) (is_array($item) ? ($item['qty'] ?? 1) : 1);
+            }
+
+            return $n;
+        } catch (\Throwable) {
+            return 0;
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function build(): array
+    {
+        $dirPath = (string) ($this->settings['dir_path'] ?? '');
+
+        return [
+            'site_name'        => (string) ($this->settings['site_name'] ?? config('app.name', 'Xanhvina')),
+            'site_url'         => (string) config('app.url', ''),
+            'site_description' => (string) ($this->settings['site_description'] ?? ''),
+            'site_keywords'    => (string) ($this->settings['site_keywords'] ?? ''),
+            'langcode'         => 'vi',
+            'dir_path'         => $dirPath,
+            'lang_dir'         => '',
+            'hotline'          => (string) ($this->settingshow['hotline'] ?? ''),
+            'company_name'     => (string) ($this->settingshow['companyname'] ?? ''),
+            'companyaddress'   => (string) ($this->settingshow['companyaddress'] ?? ''),
+            'companyphone'     => (string) ($this->settingshow['companyphone'] ?? ''),
+            'companyemail'     => (string) ($this->settingshow['companyemail'] ?? ''),
+            'companywebsite'   => (string) ($this->settingshow['companywebsite'] ?? ''),
+            'facebook'         => (string) ($this->settingshow['facebook'] ?? ''),
+            'youtube'          => (string) ($this->settingshow['youtube'] ?? ''),
+            'googleplus'       => (string) ($this->settingshow['googleplus'] ?? ''),
+            'fanpage'          => (string) ($this->settingshow['fanpage'] ?? ''),
+            'twitter'          => (string) ($this->settingshow['twitter'] ?? ''),
+            'instagram'        => (string) ($this->settingshow['instagram'] ?? ''),
+            'copyright'        => (string) ($this->staticValue('copyright', 'content') ?: 'Copyright © 2023 by Xanhvina'),
+            'quantity'         => $this->cartCount(),
+            'logo'             => $this->buildLogo($dirPath),
+            'menubar'          => $this->buildMenubar(),
+            'slideshow'        => '',
+            'footername'       => (string) ($this->staticValue('footer', 'name')),
+            'textfooter'       => (string) ($this->staticValue('footer', 'content')),
+            'toppage'          => '',
+            'header_tag'       => '',
+            'bodypage'         => '',
+            'canonical'        => '',
+            'site_image'       => '',
+        ];
+    }
+
+    private function buildLogo(string $dirPath): string
+    {
+        $row = null;
+        try {
+            $db = $this->dbal->database();
+            $cats = $db->select()->from('category')
+                ->where('vitri', 'LIKE', '%:logosite:%')
+                ->fetchAll();
+            $catIds = array_map(static fn ($c) => (int) $c['id_category'], $cats);
+            if ($catIds !== []) {
+                $rows = $db->select()->from('logo')
+                    ->where('active', 1)
+                    ->where('id_category', 'IN', $catIds)
+                    ->orderBy('thu_tu', 'ASC')
+                    ->orderBy('name', 'ASC')
+                    ->limit(1)
+                    ->fetchAll();
+                $row = $rows[0] ?? null;
+            }
+        } catch (\Throwable) {
+            $row = null;
+        }
+        if ($row === null || empty($row['image'])) {
+            return '';
+        }
+
+        $name = htmlspecialchars((string) ($row['name'] ?? ''), ENT_QUOTES);
+        $image = htmlspecialchars((string) $row['image'], ENT_QUOTES);
+
+        return '<a href="/"><img src="' . $image . '" alt="' . $name . '" style="max-width:100%; margin:0 auto"  /></a>';
+    }
+
+    /**
+     * Build the header menu byte-exactly like the legacy site (same markup,
+     * indentation, tabs and blank lines as live-mirror): top-level items from
+     * vitri LIKE '%:menubar:%', 2 submenu levels, `active` on the current
+     * branch (levels 1-2 only, as in legacy).
+     */
+    private function buildMenubar(): string
+    {
+        try {
+            $items = $this->dbal->database()
+                ->select()->from('category')
+                ->where('active', 1)
+                ->where('vitri', 'LIKE', '%:menubar:%')
+                ->orderBy('thu_tu', 'ASC')
+                ->orderBy('name', 'ASC')
+                ->fetchAll();
+        } catch (\Throwable) {
+            return '';
+        }
+
+        $chain = $this->branchChain();
+
+        $out = "<ul class=\"nav  hide-on-tab hide-on-mobile\">\n\n\n";
+        $last = count($items) - 1;
+        foreach ($items as $i => $rs) {
+            if ((int) ($rs['id_category'] ?? 0) <= 0) {
+                continue;
+            }
+            $idc = (int) $rs['id_category'];
+            $imageadv = trim((string) ($rs['imageadv'] ?? ''));
+            $link = $this->menuLink((string) ($rs['url'] ?? ''));
+            $target = (int) ($rs['target'] ?? 0) === 1 ? " target='_blank'" : '';
+            $active = in_array($idc, $chain, true) ? 'active ' : ' ';
+
+            $submenu = $this->menuChildren($idc);
+            $hasSub = count($submenu) > 0 ? $this->renderSubMenu($submenu, $chain) : '';
+
+            $img = $imageadv !== ''
+                ? '<img class="flas-sales" src="' . htmlspecialchars($imageadv, ENT_QUOTES) . '"  width="100%">'
+                : '';
+
+            $out .= '    <li class="' . $active . '" style=" " >  <a href="' . htmlspecialchars($link, ENT_QUOTES) . '"' . $target . '  class="">' . $img . ' ' . htmlspecialchars(strip_tags((string) $rs['name']), ENT_QUOTES) . '</a>' . "\n"
+                . "\t\t\n\t\t\n\t\t\n\t\t\n"
+                . $hasSub
+                . "\n\n\n\n"
+                . '    </li>' . "\n";
+            if ($i !== $last) {
+                $out .= "\n";
+            }
+        }
+        $out .= "\t\n\t\n</ul> " . str_repeat("\n", 24);
+
+        return $out;
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $submenu
+     * @param array<int, int> $chain current category id + ancestors
+     */
+    private function renderSubMenu(array $submenu, array $chain): string
+    {
+        $out = "        <ul class=\"\">\n";
+        foreach ($submenu as $rs1) {
+            if ((int) ($rs1['id_category'] ?? 0) <= 0) {
+                continue;
+            }
+            $idc1 = (int) $rs1['id_category'];
+            $t1 = (int) ($rs1['target'] ?? 0) === 1 ? " target='_blank'" : '';
+            $cls = in_array($idc1, $chain, true) ? 'active' : '';
+            $out .= '            <li class="' . $cls . '"><a href="' . htmlspecialchars($this->menuLink((string) $rs1['url']), ENT_QUOTES) . '"' . $t1 . ' >' . htmlspecialchars(strip_tags((string) $rs1['name']), ENT_QUOTES) . '</a>' . "\n";
+            $sub2 = $this->menuChildren($idc1);
+            if (count($sub2) > 0) {
+                $out .= "                <ul>\n";
+                foreach ($sub2 as $rs2) {
+                    $t2 = (int) ($rs2['target'] ?? 0) === 1 ? " target='_blank'" : '';
+                    $out .= '                    <li class=""><a href="' . htmlspecialchars($this->menuLink((string) $rs2['url']), ENT_QUOTES) . '"' . $t2 . ' >' . htmlspecialchars(strip_tags((string) $rs2['name']), ENT_QUOTES) . '</a> </li>' . "\n";
+                }
+                $out .= "                </ul>\n";
+            }
+            $out .= "            </li>\n";
+        }
+
+        return $out . "        </ul>\n";
+    }
+
+    private function menuLink(string $url): string
+    {
+        if (str_starts_with($url, '//') || str_starts_with($url, 'http')) {
+            return $url;
+        }
+
+        return '/' . ltrim($url, '/');
+    }
+
+    /**
+     * Current category id derived from the request path (first segment),
+     * plus its ancestors — used for the menu `active` state.
+     *
+     * @return array<int, int>
+     */
+    private function branchChain(): array
+    {
+        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
+        $path = parse_url($uri, PHP_URL_PATH);
+        $seg = explode('/', trim(is_string($path) ? $path : '', '/'))[0] ?? '';
+        if ($seg === '') {
+            return [];
+        }
+        try {
+            $rows = $this->dbal->database()
+                ->select()->from('category')
+                ->where('url', '/' . $seg . '/')
+                ->limit(1)
+                ->fetchAll();
+        } catch (\Throwable) {
+            return [];
+        }
+        $id = (int) ($rows[0]['id_category'] ?? 0);
+
+        $chain = [];
+        $guard = 0;
+        while ($id > 0 && $guard++ < 10 && !in_array($id, $chain, true)) {
+            $chain[] = $id;
+            try {
+                $rows = $this->dbal->database()
+                    ->select()->from('category')
+                    ->where('id_category', $id)
+                    ->limit(1)
+                    ->fetchAll();
+            } catch (\Throwable) {
+                break;
+            }
+            $id = (int) ($rows[0]['parentid'] ?? 0);
+        }
+
+        return $chain;
+    }
+
+    /**
+     * Read a row from the `static` table by inwhere + column.
+     */
+    private function staticValue(string $inwhere, string $column): string
+    {
+        try {
+            $rows = $this->dbal->database()
+                ->select()->from('static')
+                ->where('inwhere', $inwhere)
+                ->limit(1)
+                ->fetchAll();
+
+            return (string) ($rows[0][$column] ?? '');
+        } catch (\Throwable) {
+            return '';
+        }
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function menuChildren(int $idc): array
+    {
+        try {
+            return $this->dbal->database()
+                ->select()->from('category')
+                ->where('active', 1)
+                ->where('parentid', $idc)
+                ->orderBy('thu_tu', 'ASC')
+                ->orderBy('name', 'ASC')
+                ->limit(100)
+                ->fetchAll();
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
+}

@@ -1,0 +1,9 @@
+{
+    "name": "banner-slider",
+    "description": "Cấu hình module banner-slider.",
+    "config": {
+        "table": "logo",
+        "category_vitri": ":slideshow:",
+        "fallback_category_id": 3
+    }
+}
