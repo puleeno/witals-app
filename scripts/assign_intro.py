@@ -100,8 +100,11 @@ def main() -> int:
         full = head if '"@type": "Product"' in head else open(path, encoding="utf-8", errors="replace").read()
         if JSONLD_PRODUCT.search(full):
             detail_caps[name] = caps
-        elif "/" + name[: -len(".html")] + "/" in caturls:
-            listing_caps[name] = caps
+        else:
+            # listing pages: {slug}.html or {slug}-page-{n}.html
+            base = re.sub(r"-page-\d+$", "", name[: -len(".html")])
+            if "/" + base + "/" in caturls:
+                listing_caps[name] = caps
 
     # ---- listing pages: value = group minus the template trailing space ---
     values: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)

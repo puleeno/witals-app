@@ -105,6 +105,17 @@ class ProductController extends AbstractController
             $item = null;
         }
 
+        if ($item !== null && $category === null) {
+            try {
+                $db = $this->dbal->database();
+                $rows = $db->select()->from($this->table('category'))
+                    ->where('id_category', (int) ($item['id_category'] ?? 0))->limit(1)->fetchAll();
+                $category = $rows[0] ?? null;
+            } catch (\Throwable) {
+                $category = null;
+            }
+        }
+
         if ($category !== null) {
             $pr = $this->csv((string) ($request->input('pr') ?? ''));
             $sz = $this->csv((string) ($request->input('sz') ?? ''));
@@ -208,6 +219,7 @@ class ProductController extends AbstractController
             'linkcart'     => $this->addcartBase() . '/' . $url,
             'cat_link'     => $this->productBase() . '/' . $url,
             'idcat'        => (int) ($item['id_category'] ?? 0),
+            'crumbPath'    => $this->crumbPath($category),
             'items'        => [
                 'slider_image'   => [],
                 'other_products' => $other,

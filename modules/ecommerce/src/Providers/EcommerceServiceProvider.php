@@ -24,9 +24,9 @@ class EcommerceServiceProvider extends ServiceProvider
         $cart = $this->normalizeBase($paths['cart'] ?? '/gio-hang');
         $addcart = $this->normalizeBase($paths['addcart'] ?? '/addcart');
 
-        $router->get($products, [ProductController::class, 'index']);
-        $router->get($products . '/', static fn () => \Witals\Framework\Http\Response::redirect($products));
-        $router->get($products . '/{id}', [ProductController::class, 'show']);
+        // Listing /san-pham + trang N đi qua PagesController (category 62).
+        // {id}: loại page-N — tránh nuốt /san-pham/page-{N}.
+        $router->get($products . '/{id:(?!page-\d+$)[^/]+}', [ProductController::class, 'show']);
 
         $router->get($cart, [CartController::class, 'index']);
         $router->get($addcart, [CartController::class, 'index']);

@@ -14,11 +14,63 @@
             "Modules\\Home\\": "src/"
         }
     },
-    "provides": ["home.page"],
+    "provides": [
+        "home.page"
+    ],
     "config": {
         "path": "/",
         "sections": [
-            { "type": "cathome" }
+            {
+                "type": "homeblocks",
+                "data": {
+                    "blocks": [
+                        {
+                            "kind": "product",
+                            "cat": 1,
+                            "url": "/flashsale/",
+                            "label": "Flash Sale ",
+                            "icon": "/uploaded/ico/flash-sale-icon.png"
+                        },
+                        {
+                            "kind": "product",
+                            "cat": 64,
+                            "url": "/top-san-pham-ban-chay/",
+                            "label": "Top sản phẩm bán chạy",
+                            "icon": "/uploaded/ico/icon-hot.gif"
+                        },
+                        {
+                            "kind": "product",
+                            "cat": 2,
+                            "url": "/cay-gia/",
+                            "label": "308+ Mẫu Cây Giả Trang Trí ",
+                            "icon": ""
+                        },
+                        {
+                            "kind": "product",
+                            "cat": 12,
+                            "url": "/co-la-reu-gia/",
+                            "label": "Cỏ, lá, rêu giả",
+                            "icon": ""
+                        },
+                        {
+                            "kind": "product",
+                            "cat": 23,
+                            "url": "/hoa-gia/",
+                            "label": "Hoa Giả",
+                            "icon": ""
+                        },
+                        {
+                            "kind": "service",
+                            "cat": 38,
+                            "url": "/thi-cong-tieu-canh/",
+                            "label": "Thi công tiểu cảnh"
+                        },
+                        {
+                            "kind": "artifact"
+                        }
+                    ]
+                }
+            }
         ]
     }
 }

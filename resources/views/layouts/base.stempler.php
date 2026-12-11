@@ -1,47 +1,80 @@
 <!doctype html>
-<html lang="vi">
+{!! '<html lang="vi" xmlns="http://www.w3.org/1999/xhtml"  xml:lang="vi">' . "\n" !!}
     <head>
+
         <meta charset="utf-8"/>
-        <title>{{ $site_name ?? '' }}</title>
+        <title>{{ $page_title }}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0, user-scalable=yes"/>
-
+		
         <meta name="theme-color" content="#0099ff"/>
-        <meta name="language" content="{{ $langcode ?? '' }}" />
-        <meta name="description" content="{{ $site_description ?? '' }}" />
-        <meta name="keywords" content="{{ $site_keywords ?? '' }}" />
-		{!! $canonical ?? '' !!}
-        <meta property="og:url" name="og:url" content="{{ $site_url ?? '' }}" data-app/>
+        {!! '<meta http-equiv="Content-Language" content="VN" />' . "\n" !!}
+        {!! '<meta name="description" content="' . $page_description . '" />' . "\n" !!}
+        {!! '<meta name="keywords" content="' . $page_keywords . '" />' . "\n" !!}
+        <meta property="og:url" name="og:url" content="{{ $page_url }}" data-app/>
         <meta property="og:type" name="og:type" content="website" data-app/>
-        <meta property="og:description" name="og:description" content="{{ $site_description ?? '' }}" data-app/>
-        <meta property="og:title" name="og:title" content="{{ $site_name ?? '' }}" data-app/>
-        {!! $site_image ?? '' !!}
+        <meta property="og:description" name="og:description" content="{{ $page_description }}" data-app/>
+        <meta property="og:title" name="og:title" content="{{ $page_title }}" data-app/>
 
+        {!! '<meta property="og:image" name="og:image" content="' . $page_image . '" data-app>' . "\n" !!}
+        {!! '<meta property="og:image:alt" name="og:image:alt" content="' . $page_image . '" data-app>' . "\n" !!}
+        {!! ($canonicalTag ?? '') . "\n" !!}
 
-        <link href="/favicon.png" rel="shortcut icon" />
+        {!! '<link href="/favicon.ico" rel="shortcut icon" />' . "\n" !!}
 
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/font.css?v=20261128a"/>
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/style.css?v=20261128a"/>
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/grid.css?v=20261128a"/>
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/widget-call-left.css?v=20261128a"/>
-        <link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/fontawesome-5.12.1/css/all.min.css?v=20261128a"/>
-        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css"/>
+		<link rel="stylesheet" type="text/css" href="/css/font.css"/>
+		        <link rel="stylesheet" type="text/css" href="/css/style.css"/>
+        <link rel="stylesheet" type="text/css" href="/css/grid.css"/>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
 
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/js/swiper.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/js/swiper.min.js"></script>           
         <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/css/swiper.css"/>
 
-        <script src="{{ $dir_path ?? '' }}/js/script.js?v=20261128a"></script>
+        <script src="/js/script.js"></script>
+		
+		<h1 visibility: hidden>{{ $page_title }} </h1>
+		
+		
+        {!! '<meta name="google-site-verification" content="FJcGLSZ1OJz6qFvThvfh2UFjN74mWSCEBIVPKfZKPXg" />' . "\r\n" !!}
 
-		{!! $toppage ?? '' !!}
 
-		{!! $header_tag ?? '' !!}
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2094028397704213');
+fbq('track', 'PageView');
+</script>
+{!! '<noscript><img height="1" width="1" style="display:none"' . "\r\n" . 'src="https://www.facebook.com/tr?id=2094028397704213&ev=PageView&noscript=1"' . "\r\n" . '/></noscript>' . "\r\n" !!}
+<!-- End Meta Pixel Code -->
+
+        {!! ($meta_content ?? '') . "\n" !!}
+
 
     </head>
     <body>
 
-	{!! $bodypage ?? '' !!}
+        {!! '<meta name="google-site-verification" content="FJcGLSZ1OJz6qFvThvfh2UFjN74mWSCEBIVPKfZKPXg" />' . "\r\n" !!}
+{!! '</script>' . "\r\n" !!}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-52ZXJ3V');</script>
+<!-- End Google Tag Manager -->
+{!! '<meta name=\'dmca-site-verification\' content=\'dDBnaGR3NUJ1ckpWS3U2Ynk4dnRpQT090\' />' . "\r\n" !!}
+<meta name="p:domain_verify" content="62bca82d1e89a0809a8ea93de8853b7d"/>
 
+        {!! ($bodypage ?? '') . "\n" !!}
+		
         <div id="page">
 
             <div class="header-search topheader hide-on-pad hide-on-tab">
@@ -50,14 +83,14 @@
                         <div class="cell-7-12 d-flex">
 
                             <div class="logo logo-pc">
-                                {!! $logo ?? '' !!}
+                                {!! ($logo ?? '') . "\n" !!}
                             </div>
 
 
                             <div class="header__form">
-                                <form id="searchform" method="get" action="/{{ $lang_dir ?? '' }}search/" class="header__search">
+                                <form id="searchform" method="get" action="/{{ $lang_dir ?? '' }}search/" class="header__search"> 
                                     <div class="header__search-input-wrap">
-                                        <input class="header__search-input keysearch" type="text" name="qr" value="{{ $qr ?? '' }}" placeholder="Nhập để tìm kiếm sản phẩm" autocomplete="off">
+                                        {!! '<input class="header__search-input keysearch" type="text" name="qr" placeholder="Nhập để tìm kiếm sản phẩm" autocomplete="off">' . "\n" !!}
                                             <ul class="searchresult" style="display: none;"></ul>
                                     </div>
                                     <a class="btn-search" onclick="$('#searchform').submit(); return false;" href="#">
@@ -69,12 +102,12 @@
                         </div>
 
                         <div class="cell-5-12 d-flex">
-                            <a href="tel:{{ $hotline ?? '' }}" class="header-hotline">
+                            <a href="tel:{{ $hotline ?? '' }} " class="header-hotline">
                                 Hotline:
-                                {{ $hotline ?? '' }}
+                                {{ $hotline ?? '' }} 
                             </a>
 
-                            <a href="/gio-hang" class="headercart">
+                            <a href="/addcart/" class="headercart">
                                 <div class="headercart__img">
                                     <i class="fas fa-shopping-cart"></i>
                                     <div class="headercart-notice countcart">{{ $quantity ?? '' }}</div>
@@ -97,52 +130,12 @@
                 </div>
             </header>
 
-            <div class="header-mobile hide-on-pc ">
 
-					<div class="flex-container flex-space-between">
-                        <div class="cell-1-3">
-                            <a class="menu-mobile " href="#menu">
-								<img src="{{ $dir_path ?? '' }}/images/m-icon-menu.png" alt="Menu"/>
-							</a>
-
-                        </div>
-
-						<div class="cell-1-3" style="text-align:center;">
-                            {!! $logo ?? '' !!}
-						</div>
-
-						<div class="cell-1-3">
-
-
-							<div class="cart-mobile" >
-								<a href="/gio-hang">
-									<img src="{{ $dir_path ?? '' }}/images/m-icon-cart.png" alt="Giỏ hàng"/>
-								</a>
-
-								 <span class="countcart">{{ $quantity ?? '' }}</span>
-							</div>
-
-                        </div>
-					</div>
-                <div class="c"></div>
-            </div>
-
-
-
-            <script type="text/javascript">
-                $(document).ready(function () {
-                    $(".show-search-mobile").click(function () {
-                        $(".search-mobile").stop().slideToggle("slow");
-                    });
-                });
-            </script>
-
-            <div class="content" style="background:#FFF">
+{!! '            <div class="content" style="background:#FFF">' . "\n" !!}
 {!! $slideshow ?? '' !!}
 
 {!! $content ?? '' !!}
 <!-- footer -->
-</div><!-- /.content -->
 
 <footer class="footer">
 
@@ -166,7 +159,7 @@
 	<li><span style="font-size:14px;"><strong>Trụ sở ch&iacute;nh</strong>:&nbsp;</span>Nh&agrave; số 4, Th&ocirc;n Thượng, X&atilde; B&igrave;nh Minh, TP H&agrave; Nội, Việt Nam</li>
 	<li><span style="font-size: 14px;"><b>Xưởng sản xuất: </b>Nh&agrave; số 2 Ng&otilde; 4 Cẩm Kh&ecirc;, Ph&uacute; Thọ</span></li>
 	<li><span style="font-size:14px;"><strong>Hotline:&nbsp;</strong>0898.596.933 &nbsp;- 0971.048.490</span></li>
-	<li><span style="font-size:14px;"><strong>Email:</strong> info.xanhvina@@gmail.com</span></li>
+	<li><span style="font-size:14px;"><strong>Email:</strong> info.xanhvina{{ '@' }}gmail.com</span></li>
 </ul>
 
 
@@ -342,7 +335,7 @@
                                         </a>
                                     </li>
                                     <li class="youtube  hvr-float">
-                                        <a href="https://www.youtube.com/@@xanhvina" class="footer-social__item" target="_blank">
+                                        <a href="https://www.youtube.com/{{ '@' }}xanhvina" class="footer-social__item" target="_blank">
                                             <i class="fab fa-youtube"></i>
                                         </a>
                                     </li>
@@ -364,21 +357,21 @@
 
                             <div class="c10"></div>
                             <a href='http://online.gov.vn/Home/WebDetails/110267' target="_blank">
-                                <img src='/images/tbbct200.png' width="150" />
+                                {!! '<img src=\'/images/tbbct200.png\' width="150" />' . "\n" !!}
                             </a>
-                            <a href="//www.dmca.com/Protection/Status.aspx?ID=c7be7d6d-8177-4cc6-bf6c-eb43d005e06e"
-                                title="DMCA.com Protection Status" class="dmca-badge">
-                                <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=c7be7d6d-8177-4cc6-bf6c-eb43d005e06e"
-                                    alt="DMCA.com Protection Status" /></a>
+                            {!! '<a href="//www.dmca.com/Protection/Status.aspx?ID=c7be7d6d-8177-4cc6-bf6c-eb43d005e06e"
+                                title="DMCA.com Protection Status" class="dmca-badge">' . "\n" !!}
+                                {!! '<img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=c7be7d6d-8177-4cc6-bf6c-eb43d005e06e"
+                                    alt="DMCA.com Protection Status" />' !!}{!! '</a>' . "\n" !!}
                             <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"> </script>
                             <div class="c10"></div>
 							
 							<!--
-                            <iframe
+                            {!! '<iframe
                                 src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fcongtyxanhvina%2F&tabs=timeline&width=300&height=135&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId=119722755203098"
                                 width="300" height="135" style="border:none;overflow:hidden" scrolling="no"
                                 frameborder="0" allowfullscreen="true"
-                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">' !!}{!! '</iframe>' . "\n" !!}
 								
 							-->	
 
@@ -404,68 +397,25 @@
 
 
 </footer>
-
 <div class="footer-copyright">
     <div class="grid">
         <div class="flex-container">
             <div class="cell-1-4">
-                <div class="txt-copy">{{ $copyright ?? '' }}</div>
+                <div class="txt-copy">{{ $copyright ?? '' }} </div>
             </div>
         </div>
     </div>
 </div>
 
-
-<div id="popupTuVanTham" class="modal-box">
-    <a href="#" class="js-modal-close close btn-close"> [×] </a>
-    <div class="modal-body">
-
-        <div class="dangky">
-
-            <div style="padding:20px; border-radius:10px; min-height:320px; ">
+<!-- end footer -->
 
 
-                <form action="{{ $dir_path ?? '' }}/contact/submit" method="post" id="regform2" data-alert="{{ $_ban_can_nhap_thong_tin ?? '' }}" data-captcha ="{{ $_captcha_invalid ?? '' }}" data-success="{{ $_thong_tin_lien_he ?? '' }}" data-redirect="/contact-success/" >
-
-                    <input type="hidden"  name="code" value="save" />
-
-					<div class="form-title"> Tư vấn mua sản phẩm </div>
-                    <div class="c10"></div>
-
-                    <div class="c20"></div>
-
-                    <input name="yourname" type="text" class="txt-contact notNull" placeholder="Họ tên bạn(*)" id="yourname"  />
-					<div class="c10"></div>
-
-                    <input name="phone" type="text" class="txt-contact notNull"  placeholder="Điện thoại (*)"  />
-					<div class="c10"></div>
-					<input name="address" type="text" class="txt-contact "  placeholder="Địa chỉ" />
-					<div class="c10"></div>
-					<input name="other_request" type="text" class="txt-contact"  placeholder="Nội dung cần tư vấn" />
-					<div class="c10"></div>
 
 
-                    <div style="position:relative;">
-						<input class="newsletter newsletter_b notNull" placeholder="Enter Captcha" name="sercurity"/>
-						<img src="{{ $dir_path ?? '' }}/lib/imagesercurity.php?recaptcha=n" alt="Captcha" class="imgCaptcha newsletter-capt-img" style="height: 35px; position: absolute; top: 0px; right: 0px; " />
-
-					</div>
 
 
-					<div class="c20"></div>
-                    <input name="input" type="button" onClick="$('#regform2').submit()" class="btn-send" value="{{ ($_send ?? '') ?: 'Gửi' }}" />
-					<div class="c5"></div>
-					<div class="msgbox" style="font-size: 20px; text-align:center;"> </div>
-                </form>
 
 
-            </div>
-
-        </div>
-
-
-    </div>
-</div>
 
 <div id="popupDangKy" class="modal-box">
     <a href="#" class="js-modal-close close btn-close"> [×] </a>
@@ -476,11 +426,11 @@
             <div style="padding:20px; border-radius:10px; min-height:320px; ">
 
 
-                <form action="{{ $dir_path ?? '' }}/contact/submit" method="post" id="regform"
-                    data-alert="{{ $_ban_can_nhap_thong_tin ?? '' }}" data-captcha="{{ $_captcha_invalid ?? '' }}"
-                    data-success="{{ $_thong_tin_lien_he ?? '' }}" data-redirect="/contact-success/">
+                {!! '<form action="/index4.php?page=contact&lang=" method="post" id="regform"
+                    data-alert="Bạn cần nhập đủ thông tin vào những trường màu đỏ" data-captcha="Mã captcha không đúng"
+                    data-success="Thông tin liên hệ đã được gửi thành công !" data-redirect="/contact-success/">' . "\n" !!}
 
-                    <input type="hidden" name="code" value="save" />
+                    {!! '<input type="hidden" name="code" value="save" />' . "\n" !!}
 
                     <div class="form-title"> Tư vấn </div>
                     <div class="c10"></div>
@@ -489,16 +439,16 @@
                     <div class="c10"></div>
                     <div class="c20"></div>
 
-                    <input name="yourname" type="text" class="txt-contact notNull" placeholder="Họ tên (*)"
-                        id="yourname2" />
+                    {!! '<input name="yourname" type="text" class="txt-contact notNull" placeholder="Họ tên (*)"
+                        id="yourname" />' . "\n" !!}
                     <div class="c10"></div>
 
-                    <input name="phone" type="text" class="txt-contact notNull" placeholder="Điện thoại (*)" />
+                    {!! '<input name="phone" type="text" class="txt-contact notNull" placeholder="Điện thoại (*)" />' . "\n" !!}
                     <div class="c10"></div>
-                    <input name="address" type="text" class="txt-contact " placeholder="Địa chỉ" />
+                    {!! '<input name="address" type="text" class="txt-contact " placeholder="Địa chỉ" />' . "\n" !!}
                     <div class="c10"></div>
 
-                    <select name="other_request" class="txt-contact">
+                    <select name="other_request" type="text" class="txt-contact">
                         <option value=""> Chọn hình thức tư vấn </option>
                         <option value="Tư vấn mua hàng"> Tư vấn mua hàng </option>
                         <option value="Tìm đại lý, cửa hàng gần nhất">Tìm đại lý, cửa hàng gần nhất </option>
@@ -507,19 +457,20 @@
                     <div class="c10"></div>
 
                     <div style="position:relative;">
-                        <input class="newsletter newsletter_b notNull" placeholder="Enter Captcha" name="sercurity" />
-                        <img src="{{ $dir_path ?? '' }}/lib/imagesercurity.php?recaptcha=n" alt="Captcha"
+                        {!! '<input class="newsletter newsletter_b notNull" placeholder="Enter Captcha" name="sercurity" />' . "\n" !!}
+                        {!! '<img src="/lib/imagesercurity.php?recaptcha=n" name="imgCaptcha" align="absmiddle"
                             class="imgCaptcha newsletter-capt-img"
-                            style="height: 35px; position: absolute; top: 0px; right: 0px; " />
+                            style="height: 35px; position: absolute; top: 0px; right: 0px; " />' . "\n" !!}
 
                     </div>
 
 
                     <div class="c20"></div>
-                    <input name="input" type="button" onClick="$('#regform').submit()" class="btn-send" value="{{ ($_send ?? '') ?: 'Gửi' }}" />
+                    {!! '<input name="input" type="button" onClick="$(\'#regform\').submit()" class="btn-send"
+                        value="Gửi liên hệ" />' . "\n" !!}
                     <div class="c5"></div>
                     <div class="msgbox" style="font-size: 20px; text-align:center;"> </div>
-                </form>
+                {!! '</form>' . "\n" !!}
 
 
             </div>
@@ -552,7 +503,7 @@
 
         $(window).resize(function () {
             $(".modal-box").css({
-                top: ($(window).height() - $(".modal-box").outerHeight()) / 2,
+                top: ($(window).height() - $(".modal-box").outerHeight()) / 2 - 80,
                 left: ($(window).width() - $(".modal-box").outerWidth()) / 2
             });
         });
@@ -560,50 +511,111 @@
     });
 </script>
 
+
+{!! '</div>' . "\n" !!}
 </div>
+
+
+
+
+
+
+{!! '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css"
+    referrerpolicy="no-referrer" />' . "\n" !!}
+{!! '<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"
+    referrerpolicy="no-referrer">' !!}{!! '</script>' . "\n" !!}
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+{!! '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.css" />' . "\n" !!}
+
+{!! '<link rel="stylesheet" type="text/css" href="/css/fontawesome-5.12.1/css/all.min.css" />' . "\n" !!}
+
+{!! '<script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.mmenu/4.7.5/js/jquery.mmenu.min.all.min.js"
+    crossorigin="anonymous" referrerpolicy="no-referrer">' !!}{!! '</script>' . "\n" !!}
+{!! '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jQuery.mmenu/4.7.5/css/jquery.mmenu.all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />' . "\n" !!}
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.3.0/jquery.form.min.js"></script>
+
+{!! '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />' . "\n" !!}
+
+
 
 <div id="button-btt">
     <a href="#"><i class="fa fa-chevron-up"></i> </a>
 </div>
 
+
 <script>
-    $(function () {
-        $('.countcart').html('{{ $quantity ?? 0 }}');
-        // Đồng bộ badge từ nguồn cart Thật (ecommerce_cart), tránh JS cũ ghi đè.
-        $.getJSON('/api/cart/count', function (r) {
-            if (r && typeof r.count !== 'undefined') {
-                $('.countcart').html(r.count);
+    function check_newsletter() {
+        ok = true;
+        $('#newsletterForm .error').removeClass('error');
+        $('#newsletterForm .notNull').each(function () {
+            if ($(this).val() == '') {
+                $(this).addClass('error');
+                ok = false;
             }
-        });
+        }
+        );
+        return ok;
+    }
+
+    $(function () {
+        $('.countcart').html('(0)');
     });
 </script>
 
 
-<link rel="stylesheet" type="text/css" href="{{ $dir_path ?? '' }}/css/fontawesome-5.12.1/css/all.min.css" />
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover.css"
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jQuery.mmenu/4.7.5/css/jquery.mmenu.all.min.css"
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.mmenu/4.7.5/js/jquery.mmenu.min.all.min.js"
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.3.0/jquery.form.min.js"></script>
 
-{{ $menuMobile ?? '' }}
 
-<link rel="stylesheet" href="/css/widget-call-left.css" />
+
+
+
+
+
+
+
+
+
+<nav id="menu">
+
+    {!! ($menuMobile ?? '') . "\n" !!}
+</nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{!! '<script type=\'text/javascript\'
+    src=\'https://platform-api.sharethis.com/js/sharethis.js#property=648acdfc93018600124e74fc&product=inline-share-buttons\'
+    async=\'async\'>' !!}{!! '</script>' . "\n" !!}
+
+
+{!! '<link rel="stylesheet" href="/css/widget-call-left.css" />' . "\n" !!}
 <div class="widget_wbt_call_now_widget">
     <div class="float-icon-hotline">
         <ul>
-            <li class="hotline_float_icon"><a id="messengerButton1" href="tel:{{ $hotline ?? '' }}"><i
-                        class="fa fa-hotline animated infinite tada"></i><span>Hotline: {{ $hotline ?? '' }}</span></a></li>
-            <li class="hotline_float_icon"><a id="messengerButton2" href="//zalo.me/0898596933" target="_blank"><i
-                        class="fa fa-zalo animated infinite tada"></i><span>Nhắn tin qua Zalo</span></a></li>
-            <li class="hotline_float_icon"><a id="messengerButton" href="//m.me/565240863840888" target="_blank"><i
-                        class="fa fa-messenger animated infinite tada"></i><span>Nhắn tin qua Facebook</span></a></li>
+            <li class="hotline_float_icon"><a id="messengerButton" href="tel:{{ $hotline ?? '' }} ">{!! '<i
+                        class="fa fa-hotline animated infinite tada">' !!}{!! '</i>' !!}<span>Hotline: {{ $hotline ?? '' }} </span></a></li>
+            <li class="hotline_float_icon"><a id="messengerButton" href="//zalo.me/0898596933" target="_blank">{!! '<i
+                        class="fa fa-zalo animated infinite tada">' !!}{!! '</i>' !!}<span>Nhắn tin qua Zalo</span></a></li>
+            <li class="hotline_float_icon"><a id="messengerButton" href="//m.me/565240863840888" target="_blank">{!! '<i
+                        class="fa fa-messenger animated infinite tada">' !!}{!! '</i>' !!}<span>Nhắn tin qua Facebook</span></a></li>
 
 
         </ul>
@@ -612,13 +624,12 @@
 
 
 
-{!! $bottompage ?? '' !!}
-
 </body>
 
 
+
 <!----
-☺☺☺ Design by Minh Nguyen. Email nguyensyminh@@gmail.com - Hotline : 0968 67 55 68 ☺☺☺
+☺☺☺ Design by Minh Nguyen. Email nguyensyminh{{ '@' }}gmail.com - Hotline : 0968 67 55 68 ☺☺☺
 ---->
 
-</html>
+{!! '</html>' !!}

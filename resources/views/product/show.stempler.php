@@ -1,72 +1,27 @@
-@php $items = $items ?? []; $slider = $items['slider_image'] ?? []; $other = $items['other_products'] ?? []; @endphp
-
 <div class="c"></div>
-<div class="crumb"><div class="grid"><a href="/">Trang chủ</a> <i class="fa fa-angle-right"></i> <a href="/san-pham/">Sản phẩm</a></div><div class="c5"></div></div>
+<div class="crumb"><div class="grid"><a href="/">Trang chủ</a> <i class="fa fa-angle-right"></i> {!! $crumbPath ?? '<a href="/san-pham/">Sản phẩm</a>' !!}</div><div class="c5"></div></div>
 <div class="c10"></div>
 
 
 
-<script type="application/ld+json">
-    {
-        "@@context": "https://schema.org/",
-        "@@type": "Product",
-        "name": {!! json_encode((string)($name ?? ''), JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) !!},
-        "image": {!! json_encode((string)($site_address ?? '').($image ?? ''), JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) !!},
-        "description": "",
-        "brand": {
-            "@@type": "Brand",
-            "name": "XanhVina"
-        },
-        "sku": {!! json_encode((string)($ma ?? ''), JSON_UNESCAPED_UNICODE) !!},
-        "offers": {
-            "@@type": "Offer",
-            "url": {!! json_encode((string)($site_address ?? '').($cat_link ?? ''), JSON_UNESCAPED_UNICODE|JSON_HEX_TAG) !!},
-            "priceCurrency": "VND",
-            "price": {!! json_encode((string)($price_number ?? '0'), JSON_UNESCAPED_UNICODE) !!},
-            "priceValidUntil": "2023-12-31",
-            "availability": "https://schema.org/InStock",
-            "itemCondition": "https://schema.org/NewCondition"
-        },
-        "aggregateRating": {
-            "@@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "bestRating": "5",
-            "worstRating": "1",
-            "ratingCount": "50"
-        }
-    }
-</script>
+{!! $ldJson !!}
 
 <div class="product-wrapper">
     <div class="grid">
         <div class="flex-container flex-space-between">
             <div class="cell-5-12 tab-cell-1-1">
-                <div class="swiper-container gallery-top swiper-container-initialized swiper-container-horizontal swiper-container-autoheight">
-                    <div class="swiper-wrapper" style="height: 517px; transform: translate3d(-1054px, 0px, 0px); transition-duration: 0ms;">
-                        @if($slider === [])
-                        <div class="swiper-slide" style="width: 517px; margin-right: 10px;"><img src="{{ $image ?? '' }}" alt="{{ $name ?? '' }}" title="{{ $name ?? '' }}" style="width:100%"></div>
-                        @else
-                        @foreach($slider as $i)
-                        <div class="swiper-slide" style="width: 517px; margin-right: 10px;"><img src="{{ $i['image'] ?? '' }}" alt="{{ $name ?? '' }}" title="{{ $name ?? '' }}" style="width:100%"></div>
-                        @endforeach
-                        @endif
+                <div class="swiper-container gallery-top">
+                    <div class="swiper-wrapper">{!! $galleryTopHtml !!}
                     </div>
-                    <div class="swiper-button-next swiper-button-black" tabindex="0" role="button" aria-label="Next slide" aria-disabled="false"></div>
-                    <div class="swiper-button-prev swiper-button-black" tabindex="0" role="button" aria-label="Previous slide" aria-disabled="false"></div>
-                <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+                    <div class="swiper-button-next swiper-button-black"></div>
+                    <div class="swiper-button-prev swiper-button-black"></div>
+                </div>
 
                 <div class="c10"></div>
-                <div class="swiper-container gallery-thumbs-pro swiper-container-initialized swiper-container-horizontal swiper-container-free-mode swiper-container-thumbs">
-                    <div class="swiper-wrapper" style="transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;">
-                        @if($slider === [])
-                        <div class="swiper-slide swiper-slide-active" style="width: 91.4px; margin-right: 15px;"><img src="{{ $thumbimage ?? $image ?? '' }}" alt="{{ $name ?? '' }}" title="{{ $name ?? '' }}" style="width:100%"></div>
-                        @else
-                        @foreach($slider as $i)
-                        <div class="swiper-slide" style="width: 91.4px; margin-right: 15px;"><img src="{{ $i['thumb'] ?? $i['image'] ?? '' }}" alt="{{ $name ?? '' }}" title="{{ $name ?? '' }}" style="width:100%"></div>
-                        @endforeach
-                        @endif
+                <div class="swiper-container gallery-thumbs-pro">
+                    <div class="swiper-wrapper">{!! $galleryThumbsHtml !!}
                     </div>
-                <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+                </div>
 
                 <div class="c10"></div>
 
@@ -101,69 +56,62 @@
             </div>
             <div class="cell-7-12 tab-cell-1-1">
                 <div style="font-size: 24px">
-                    <strong>{{ $name ?? '' }}</strong>
+                    <strong>{{ $name }}</strong>
                 </div>
                 <div class="c5"></div>
                 <div class="tinhtrang" style="float: left; margin-right: 20px">
-                    SKU: <b>{{ $ma ?? '' }}</b>
+                    SKU: <b>{{ $sku }}</b>
                 </div>
 
                 <div class="tinhtrang" style="float: left">
-                    Thương hiệu: <b style="color: #5b8651">{{ $hangsx ?? 'Xanhvina' }}</b>
+                    Thương hiệu: <b style="color: #5b8651">Xanhvina</b>
                 </div>
                 <div class="c10"></div>
 
                 <div class="tinhtrang">Tình trạng: <b>Còn hàng</b></div>
                 <div class="c10"></div>
                 <div class="price">
-                    <div class="pricekm-detail" id="pricekm">{{ $price ?? 'Liên hệ' }}</div>
+                    <div class="pricekm-detail" id="pricekm">{{ $priceText }}</div>
                     <small>(Giá bán chưa bao gồm phí vận chuyển)</small>
                 </div>
                 <div class="c20"></div>
                 <b style="float: left">Chọn mua:</b>
                 <div class="c5"></div>
-                <div class="product-ver size">
-                </div>
+                <div class="product-ver size">{!! $chipsHtml !!}
+                </div>{!! $accessoryHtml !!}
                 <div class="c20"></div>
                 <div class="number">
                     <span> <b>Số lượng :</b> </span>
                     <span class="minus">-</span>
-                    <input type="text" id="qty" name="qty" value="1">
+                    {!! $qtyInputHtml !!}
                     <span class="plus">+</span>
                 </div>
                 <div class="attr_item-title">Mã giảm giá</div>
                 <div class="c5"></div>
 
-                <input type="text" name="voucher" id="voucher" style="width: 250px; font-size: 16px; padding: 10px; border-radius: 25px" placeholder="Mã giảm giá">
+                {!! $voucherInputHtml !!}
 
                 <div class="c10"></div>
-                <span class="voucher_value" style="color: #0f75bc; font-family: 'Muli-B'; font-size: 18px"></span>
+                {!! $voucherSpanHtml !!}
                 <div class="c10"></div>
 
-                <div class="flex-container" style="justify-content: flex-start; align-items: center">
-                    <a class="buynow-btn" href="{{ $linkcart ?? '' }}?qty=1&amp;voucher=">
-                        <i class="fas fa-cart-plus"></i> Mua hàng ngay
-                    </a>
-
-                    <a class="addcart-btn" href="{{ $linkcart ?? '' }}?qty=1&amp;voucher=">
-                        <i class="fas fa-arrow-right"></i> Thêm vào giỏ hàng</a>
-                </div>
+                {!! $buttonsHtml !!}
                 <p>
-                    <img src="/uploaded/logo/logo.png" alt="" width="40px">
+                    {!! $logoImgHtml !!}
                     <b style="color: #5b8651">Xanhvina</b> đảm bảo : 3 ngày trả hàng/hoàn tiền
                 </p>
 
                 <div class="c20"></div>
-                
+                {!! $introHtml !!}
                 <div class="c10"></div>
             </div>
 
-            <input type="hidden" id="link_to_cart" value="{{ $linkcart ?? '' }}">
+            {!! $cartHiddenHtml !!}
 
             <script>
                 $("#voucher").change(function () {
                     $(".voucher_value").load(
-                        "/api/voucher/check?idcat={{ (int)($idcat ?? 0) }}&v=" +
+                        "/index4.php?page=ajaxprovider&code=checkVoucher&idcat={{ $idcat }}&v=" +
                             $(this).val()
                     );
                     linkcart();
@@ -172,11 +120,16 @@
                     linkcart();
                 });
                 $(document).ready(function () {
+                    // Lấy giá gốc sản phẩm
                     let basePrice = parseInt($("#pricekm").text().replace(/\D/g, "")) || 0;
                     $("#pricekm").data("base-price", basePrice);
 
+                    // Bắt sự kiện khi check/uncheck tất cả checkbox mua thêm
                     $(".attr-item input[type=checkbox]").change(function () {
+                        // Lấy lại giá gốc
                         let currentPrice = $("#pricekm").data("base-price");
+
+                        // Lặp qua tất cả checkbox đang check, cộng giá vào
                         $(".attr-item input[type=checkbox]").each(function () {
                             if ($(this).is(":checked")) {
                                 let accessoryPrice =
@@ -184,8 +137,15 @@
                                 currentPrice += accessoryPrice;
                             }
                         });
+
+                        // Hiển thị giá mới, format VNĐ
                         $("#pricekm").html(currentPrice.toLocaleString("vi-VN") + " đ");
                         linkcart();
+
+                        // if (typeof linkcart === "function") {
+                        //     console.log("linkcart đang được gọi");
+                        //     linkcart();
+                        // }
                     });
                 });
                 $(".product-ver-item").click(function () {
@@ -197,6 +157,16 @@
 
                 $(".addcart-btn").click(function () {
                     linkcart();
+                    var buy_now_url = $(this).attr("href");
+
+                    $.get(buy_now_url, function () {
+                        // Server đã add giỏ hàng xong, giờ update giao diện
+                        $(".countcart").fadeTo("fast", 1);
+                        $(".addcart-btn").html("Đã thêm vào giỏ hàng");
+                        $(".addcart-btn").fadeTo("slow", 1);
+                    });
+
+                    return false; // Chặn chuyển hướng
                 });
 
                 function linkcart() {
@@ -218,6 +188,13 @@
 
                 $(function () {
                     $(".product-ver-item").first().addClass("choose-price");
+                    /*
+                    $( "#qty").spinner({          
+                        stop:function(e,ui){
+                        	
+                        }
+                    });
+                    */
                     linkcart();
                 });
 
@@ -245,31 +222,10 @@
                 <div class="flex-container">
                     <div class="cell-3-4 tab-cell-1-1">
                         <div class="text0h" style="text-align: justify">
-                            <div class="product-content tocContent"><div class="content-pro">{!! \App\Foundation\Support\Markdown::render((string)($content ?? '')) !!}</div>
-
-<div class="c20">&nbsp;</div>
-</div>
+                            {!! $contentHtml !!}
                         </div>
 
-                        <div class="sharethis-inline-share-buttons st-left  st-inline-share-buttons st-animated" id="st-1"><div class="st-btn st-first " data-network="facebook" style="display: inline-block;">
-  <img alt="facebook sharing button" src="https://platform-cdn.sharethis.com/img/facebook.svg">
-  
-</div><div class="st-btn " data-network="twitter" style="display: inline-block;">
-  <img alt="twitter sharing button" src="https://platform-cdn.sharethis.com/img/twitter.svg">
-  
-</div><div class="st-btn " data-network="linkedin" style="display: inline-block;">
-  <img alt="linkedin sharing button" src="https://platform-cdn.sharethis.com/img/linkedin.svg">
-  
-</div><div class="st-btn " data-network="pinterest" style="display: inline-block;">
-  <img alt="pinterest sharing button" src="https://platform-cdn.sharethis.com/img/pinterest.svg">
-  
-</div><div class="st-btn " data-network="whatsapp" style="display: inline-block;">
-  <img alt="whatsapp sharing button" src="https://platform-cdn.sharethis.com/img/whatsapp.svg">
-  
-</div><div class="st-btn st-last " data-network="sharethis" style="display: inline-block;">
-  <img alt="sharethis sharing button" src="https://platform-cdn.sharethis.com/img/sharethis.svg">
-  
-</div></div>
+                        <div class="sharethis-inline-share-buttons"></div>
                     </div>
                     <div class="cell-1-4 tab-cell-1-1">
 
@@ -305,38 +261,7 @@
             <div class="c20"></div>
             <div class="flex-container">
                 <div class="c30"></div>
-                <div class="flex-container">
-
-                    @foreach($other as $i)
-                    <div class="cell-1-4 tab-cell-1-2">
-                        <div class="producthome-item">
-                            <div class="img-hv">
-                                <a href="{{ $i['link_detail'] ?? '' }}" class="img-shine"> <img src="{{ $i['image'] ?? '' }}" alt="{{ $i['name'] ?? '' }}" style="width:100%"> </a>
-                                <div class="hvr-show">
-                                    <a href="{{ $i['link_cart'] ?? '' }}" title="Thêm vào giỏ hàng"><i class="fas fa-cart-plus"></i></a>
-                                </div>
-                            </div>
-
-                            <div class="producthot-box">
-                                <h3>
-                                    <a href="{{ $i['link_detail'] ?? '' }}" class="producthot-item__name text-line-2">
-                                        {{ $i['name'] ?? '' }}
-                                    </a>
-                                </h3>
-                                <div class="c10"></div>
-
-                                <div class="producthot__price">
-                                    <span class="producthot__price-old">{{ $i['pricekm'] ?? '' }} <span style="margin-right: 5px"></span></span>
-                                    <span class="producthot__price-current">{{ $i['price'] ?? '' }}</span>
-                                </div>
-                            </div>
-
-                            <div class="c10"></div>
-                        </div>
-                    </div>
-                    @endforeach
-
-                    <div class="cell-1-4 tab-cell-1-2"></div>
+                <div class="flex-container">{!! $relatedHtml !!}                    <div class="cell-1-4 tab-cell-1-2"></div>
                     <div class="cell-1-4 tab-cell-1-2"></div>
                     <div class="cell-1-4 tab-cell-1-2"></div>
                 </div>
@@ -346,5 +271,6 @@
         <div class="c30"></div>
     </div>
 
-
 </div>
+{!! $footerCommentHtml !!}
+

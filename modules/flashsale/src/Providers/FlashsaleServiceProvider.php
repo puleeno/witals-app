@@ -16,8 +16,7 @@ class FlashsaleServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $router = $this->app->make(RouterInterface::class);
-        $router->get('/flashsale', [FlashsaleController::class, 'index']);
-        $router->get('/flashsale/', [FlashsaleController::class, 'index']);
+        // Route listing /flashsale( /) + /flashsale/page-{N} đã đi qua
+        // PagesController (category 1, data_type=product) — không đăng ký route riêng.
     }
 }

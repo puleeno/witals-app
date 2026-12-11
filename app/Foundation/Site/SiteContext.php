@@ -14,6 +14,9 @@ use Cycle\Database\DatabaseProviderInterface;
  */
 class SiteContext
 {
+    /** Canonical public origin (legacy site absolute URLs). */
+    public const HOST = 'https://xanhvina.com';
+
     private array $settings = [];
     private array $settingshow = [];
 
@@ -93,6 +96,7 @@ class SiteContext
             'quantity'         => $this->cartCount(),
             'logo'             => $this->buildLogo($dirPath),
             'menubar'          => $this->buildMenubar(),
+            'menuMobile'       => $this->buildMenuMobile(),
             'slideshow'        => '',
             'footername'       => (string) ($this->staticValue('footer', 'name')),
             'textfooter'       => (string) ($this->staticValue('footer', 'content')),
@@ -101,6 +105,11 @@ class SiteContext
             'bodypage'         => '',
             'canonical'        => '',
             'site_image'       => '',
+            'page_title'       => (string) ($this->settings['site_name'] ?? config('app.name', 'Xanhvina')),
+            'page_description' => (string) ($this->settings['site_description'] ?? ''),
+            'page_keywords'    => (string) ($this->settings['site_keywords'] ?? ''),
+            'page_url'         => '',
+            'page_image'       => self::HOST . '/uploaded/logo/logo.png',
         ];
     }
 
@@ -177,7 +186,7 @@ class SiteContext
                 ? '<img class="flas-sales" src="' . htmlspecialchars($imageadv, ENT_QUOTES) . '"  width="100%">'
                 : '';
 
-            $out .= '    <li class="' . $active . '" style=" " >  <a href="' . htmlspecialchars($link, ENT_QUOTES) . '"' . $target . '  class="">' . $img . ' ' . htmlspecialchars(strip_tags((string) $rs['name']), ENT_QUOTES) . '</a>' . "\n"
+            $out .= '    <li class="' . $active . '" style=" " >  <a href="' . htmlspecialchars($link, ENT_QUOTES) . '"' . $target . '  class="">' . $img . ' ' . htmlspecialchars(strip_tags((string) $rs['name']), ENT_QUOTES) . ' </a>' . "\n"
                 . "\t\t\n\t\t\n\t\t\n\t\t\n"
                 . $hasSub
                 . "\n\n\n\n"
@@ -189,6 +198,89 @@ class SiteContext
         $out .= "\t\n\t\n</ul> " . str_repeat("\n", 24);
 
         return $out;
+    }
+
+    /**
+     * Mobile slide menu (`<nav id="menu">`) — byte-exact replica of the legacy
+     * menu markup: menubar categories plus their whole subtree, depth up to 4.
+     */
+    private function buildMenuMobile(): string
+    {
+        try {
+            $items = $this->dbal->database()
+                ->select()->from('category')
+                ->where('active', 1)
+                ->where('vitri', 'LIKE', '%:menubar:%')
+                ->orderBy('thu_tu', 'ASC')
+                ->orderBy('name', 'ASC')
+                ->fetchAll();
+        } catch (\Throwable) {
+            return '';
+        }
+
+        $parts = [];
+        foreach ($items as $rs) {
+            $parts[] = $this->menuMobileItem($rs, 0);
+        }
+
+        return "<ul>\n\n        \n        "
+            . implode("\n        ", $parts)
+            . "\n    </ul>";
+    }
+
+    /** @param array<string, mixed> $rs */
+    private function menuMobileItem(array $rs, int $depth): string
+    {
+        $url = htmlspecialchars($this->menuLink((string) ($rs['url'] ?? '')), \ENT_QUOTES);
+        $name = htmlspecialchars(strip_tags((string) ($rs['name'] ?? '')), \ENT_QUOTES);
+        $children = $depth < 3 ? $this->menuChildren((int) ($rs['id_category'] ?? 0)) : [];
+
+        if ($depth === 0) {
+            $a = '<a class="" href="' . $url . '">' . $name . '</a>';
+            if ($children === []) {
+                return '<li>' . $a . "\n\n\n\n\n        </li>";
+            }
+            $sub = [];
+            foreach ($children as $c) {
+                $sub[] = $this->menuMobileItem($c, 1);
+            }
+
+            return '<li>' . $a . "\n\n\n            <ul>\n\n                "
+                . implode("\n                ", $sub)
+                . "\n\n            </ul>\n\n\n        </li>";
+        }
+
+        if ($depth === 1) {
+            $a = '<a  href="' . $url . '">' . $name . '</a>';
+            if ($children === []) {
+                return '<li>' . $a . "\n\n                </li>";
+            }
+            $sub = [];
+            foreach ($children as $c) {
+                $sub[] = $this->menuMobileItem($c, 2);
+            }
+
+            return '<li>' . $a . "\n                    <ul>\n                        "
+                . implode("\n                        ", $sub)
+                . "\n                    </ul>\n\n                </li>";
+        }
+
+        if ($depth === 2) {
+            if ($children === []) {
+                return '<li><a href="' . $url . '">' . '- ' . $name . "</a>\n                        </li>";
+            }
+            $a = '<a href="' . $url . '">' . '- ' . $name . '</a>';
+            $sub = [];
+            foreach ($children as $c) {
+                $sub[] = $this->menuMobileItem($c, 3);
+            }
+
+            return '<li>' . $a . "\n                            <ul>\n                                "
+                . implode("\n                                ", $sub)
+                . "\n                            </ul>\n                        </li>";
+        }
+
+        return '<li><a href="' . $url . '">' . $name . '</a></li>';
     }
 
     /**

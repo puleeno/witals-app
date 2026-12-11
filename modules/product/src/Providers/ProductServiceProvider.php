@@ -17,7 +17,7 @@ class ProductServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $router = $this->app->make(RouterInterface::class);
-        $router->get('/san-pham', [ProductController::class, 'index']);
-        $router->get('/san-pham/{id}', [ProductController::class, 'show']);
+        // {id}: loại page-N (listing trang N đi qua route /{alias}/page-{N} của Pages).
+        $router->get('/san-pham/{id:(?!page-\d+$)[^/]+}', [ProductController::class, 'show']);
     }
 }

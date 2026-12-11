@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Modules\News\Providers;
 
 use Witals\Framework\Support\ServiceProvider;
-use App\Http\Routing\Contracts\RouterInterface;
-use Modules\News\Controllers\NewsController;
 
 class NewsServiceProvider extends ServiceProvider
 {
@@ -16,8 +14,8 @@ class NewsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $router = $this->app->make(RouterInterface::class);
-        $router->get('/tin-tuc', [NewsController::class, 'index']);
-        $router->get('/tin-tuc/{id}', [NewsController::class, 'show']);
+        // Listing tin tức do PagesController catch-all đảm nhiệm
+        // (/{alias}, /{alias}/, /{alias}/page-{N}[ /] → data_type 'news'),
+        // để đồng nhất markup live. Route /tin-tuc cũ (NewsController) đã bỏ.
     }
 }

@@ -26,6 +26,35 @@ class PagesServiceProvider extends ServiceProvider
             [PagesController::class, 'show'],
             RouteRegistryInterface::PRIORITY_FALLBACK
         );
+        // Trailing-slash + trang N: /{alias}/ , /{alias}/page-{N} , /{alias}/page-{N}/
+        // (không redirect; đăng ký sau /{alias} và TRƯỚC /{path:.*}).
+        $registry->addRoute(
+            'GET',
+            '/{alias}/',
+            [PagesController::class, 'show'],
+            RouteRegistryInterface::PRIORITY_FALLBACK
+        );
+        $registry->addRoute(
+            'GET',
+            '/{alias}/page-{page:\d+}',
+            [PagesController::class, 'showPage'],
+            RouteRegistryInterface::PRIORITY_FALLBACK
+        );
+        $registry->addRoute(
+            'GET',
+            '/{alias}/page-{page:\d+}/',
+            [PagesController::class, 'showPage'],
+            RouteRegistryInterface::PRIORITY_FALLBACK
+        );
+        // Chi tiết 2 segment: /{cat}/{slug}.html (product + news).
+        // Đăng ký SAU các route listing (page-N) và TRƯỚC /{path:.*}.
+        // Live chỉ serve dạng .html KHÔNG trailing-slash → slug không khớp → 404.
+        $registry->addRoute(
+            'GET',
+            '/{cat}/{slug}',
+            [PagesController::class, 'showDetail'],
+            RouteRegistryInterface::PRIORITY_FALLBACK
+        );
         // Fallback cuối cùng cho path không khớp (multi-segment) → 404.
         $registry->addRoute(
             'GET',

@@ -68,21 +68,27 @@ def main() -> int:
         "SELECT id_category, COUNT(*) FROM product WHERE active=1 GROUP BY id_category;")}
 
     # ---- 1. read every product listing page -----------------------------
-    pages: dict[str, list[str]] = {}          # category url -> ordered slugs
-    for name in sorted(os.listdir(PAGES)):
+    # file name -> (category path, page number): "flashsale-page-2.html"
+    # belongs to /flashsale/ and appends after "flashsale.html".
+    files: list[tuple[str, int, str]] = []
+    for name in os.listdir(PAGES):
         if not name.endswith(".html") or name.endswith(".html.html"):
             continue
-        path = "/" + name[: -len(".html")] + "/"
+        m = re.match(r"^(.*?)(?:-page-(\d+))?\.html$", name)
+        if not m:
+            continue
+        base, pageno = m.group(1), int(m.group(2) or 1)
+        files.append(("/" + base + "/", pageno, name))
+    pages: dict[str, list[str]] = {}          # category url -> ordered slugs
+    for path, _pageno, name in sorted(files):
         if path not in set(cat_url.values()):
             continue
         html = open(os.path.join(PAGES, name), encoding="utf-8", errors="replace").read()
-        seen: list[str] = []
+        seen: list[str] = pages.setdefault(path, [])
         for href in re.findall(r'<a href="([^"]+)" class="img-shine"', html):
             slug = norm(href)
             if slug not in seen:
                 seen.append(slug)
-        if seen:
-            pages[path] = seen
 
     if not pages:
         raise SystemExit("no listing pages found in live-mirror/pages")
@@ -153,15 +159,22 @@ def main() -> int:
             if category is not None and category not in st:
                 groupcat[slug].add(cid)
 
+    # product-category ids are fully re-derived from the (now complete) live
+    # pages; ids of NON-product categories in the old value are preserved.
+    prod_cats = {int(cid) for (cid,) in sql(
+        "SELECT id_category FROM category WHERE data_type='product';")}
+
     # ---- 6. report / apply ---------------------------------------------
     updates = []
     for (pid, url, old_thu, old_gc) in sql(
             "SELECT id_product, url, thu_tu, IFNULL(groupcat,'') FROM product;"):
         slug = norm(url)
         new_thu = thu_tu.get(slug, free)
-        tags = "".join(":%d:" % c for c in sorted(groupcat.get(slug, ())))
-        if int(old_thu) != new_thu or (tags and tags != old_gc):
-            updates.append((pid, new_thu, tags if tags else old_gc, slug))
+        old_ids = {int(x) for x in re.findall(r":(\d+):", old_gc)}
+        new_ids = groupcat.get(slug, set()) | (old_ids - prod_cats)
+        tags = "".join(":%d:" % c for c in sorted(new_ids))
+        if int(old_thu) != new_thu or tags != old_gc:
+            updates.append((pid, new_thu, tags, slug))
 
     print("pages=%d  constraints=%d  ordered=%d  updates=%d"
           % (len(pages), sum(len(v) for v in edges.values()), len(order), len(updates)))
@@ -181,8 +194,8 @@ def main() -> int:
         cid = cid_of[path]
         st = subtree(cats, cid)
         rows = sql("SELECT url FROM product WHERE active=1 AND (id_category IN (%s) OR groupcat LIKE '%%:%d:%%') "
-                   "ORDER BY thu_tu DESC, name ASC LIMIT 15;"
-                   % (",".join(str(c) for c in st), cid))
+                   "ORDER BY thu_tu DESC, name ASC LIMIT %d;"
+                   % (",".join(str(c) for c in st), cid, max(15, len(slugs))))
         got = [norm(u) for (u,) in rows]
         if got[: len(slugs)] != slugs:
             bad += 1

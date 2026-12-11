@@ -10,3 +10,4 @@ composer.lock
 composer.lock
 node_modules
 storage/framework/views/*
+.DS_Store

@@ -10,6 +10,7 @@ use Modules\Home\Sections\ProductsSection;
 use Modules\Home\Sections\NewsSection;
 use Modules\Home\Sections\SlideshowSection;
 use Modules\Home\Sections\CathomeSection;
+use Modules\Home\Sections\HomeblocksSection;
 use App\Foundation\Application;
 
 /**
@@ -29,6 +30,7 @@ class SectionRegistry
         $this->add(new NewsSection($app));
         $this->add(new SlideshowSection($app));
         $this->add(new CathomeSection($app));
+        $this->add(new HomeblocksSection($app));
     }
 
     public function add(SectionInterface $section): void
