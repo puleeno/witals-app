@@ -1,0 +1,22 @@
+{
+    "name": "rewrite-url",
+    "version": "1.0.0",
+    "description": "URL rewrite nhiều tầng (code routes > object URL > datatype format > 404): bất kỳ loại data nào cũng gắn được URL bất kỳ — Strategy/Chain of Responsibility/Template Method/Builder/Facade/Decorator.",
+    "type": "core",
+    "priority": 10,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\RewriteUrl\\Providers\\RewriteUrlServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\RewriteUrl\\": "src/"
+        }
+    },
+    "provides": [
+        "rewrite.url",
+        "rewrite.object",
+        "rewrite.datatype"
+    ]
+}
