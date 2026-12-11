@@ -96,7 +96,10 @@ class Router implements RouterInterface
             'path' => $path,
         ]);
 
-        // 1. Try module routes (PRIORITY_MODULE = 0) + native routes (PRIORITY_NATIVE = 1)
+        // 1. Tiered registry dispatch: code routes (module/native) ->
+        //    rewrite object URLs -> rewrite datatype formats -> hook -> 404.
+        //    Actions may return the Fallthrough sentinel to pass the request
+        //    to the next tier.
         $result = $this->registry->dispatch($request);
         if ($result !== null) {
             $this->logger->info("Router: Match found via registry for {method} {path}", [
@@ -106,7 +109,7 @@ class Router implements RouterInterface
             return $result;
         }
 
-        // 2. Try hook-registered routes (PRIORITY_HOOK = 2)
+        // 2. Try hook fallback (legacy hook-registered handlers)
         if ($this->hookFallback !== null) {
             $hookResult = ($this->hookFallback)($request);
             if ($hookResult !== null) {

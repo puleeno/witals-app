@@ -119,15 +119,16 @@ class RouteRegistry implements RouteRegistryInterface, ResettableInterface
         }
     }
 
-    public function match(Request $request, ?int $maxPriority = null, ?string $path = null): ?array
+    public function match(Request $request, ?int $maxPriority = null, ?string $path = null, int $minPriority = 0): ?array
     {
         $method = strtoupper($request->method());
         $path = $path ?? '/' . ltrim($request->path(), '/');
         $maxP = $maxPriority ?? self::PRIORITY_FALLBACK;
+        $minP = max(0, $minPriority);
 
         $this->ensureIndexed();
 
-        for ($p = 0; $p <= $maxP; $p++) {
+        for ($p = $minP; $p <= $maxP; $p++) {
             if (isset($this->staticIndex[$p][$method][$path])) {
                 return $this->buildMatch($this->staticIndex[$p][$method][$path], []);
             }
@@ -169,23 +170,36 @@ class RouteRegistry implements RouteRegistryInterface, ResettableInterface
         return null;
     }
 
-    public function dispatch(Request $request): ?Response
+    public function dispatch(Request $request, ?string $path = null): ?Response
     {
-        $matched = $this->match($request);
-
-        if ($matched === null) {
+        if ($this->match($request, null, $path) === null) {
             return null;
         }
 
+        // Tiered dispatch: priorities are tried in ascending order. An action
+        // may return the Fallthrough sentinel to let the next tier (object ->
+        // datatype -> hook -> fallback/404) handle the request.
+        $destination = function (Request $request) use ($path) {
+            for ($p = 0; $p <= self::PRIORITY_FALLBACK; $p++) {
+                $matched = $this->match($request, $p, $path, $p);
+                if ($matched === null) {
+                    continue;
+                }
+                $result = $this->runActionOrFallthrough($matched['action'], $request, $matched['params']);
+                if ($result instanceof Fallthrough) {
+                    continue;
+                }
+                return $result instanceof Response ? $result : $this->toResponse($result);
+            }
+
+            return Response::html('Not Found', 404);
+        };
+
         if ($this->middleware === []) {
-            return $this->runAction($matched['action'], $request, $matched['params']);
+            return $destination($request);
         }
 
-        $matchedPath = '/' . ltrim($request->path(), '/');
-
-        $destination = function (Request $request) use ($matched) {
-            return $this->runAction($matched['action'], $request, $matched['params']);
-        };
+        $matchedPath = '/' . ltrim($path ?? $request->path(), '/');
 
         return $this->runMiddlewarePipeline($request, $matchedPath, $this->middleware, $destination);
     }
@@ -273,9 +287,24 @@ class RouteRegistry implements RouteRegistryInterface, ResettableInterface
 
     public function runAction(mixed $action, Request $request, array $params = []): Response
     {
+        $result = $this->runActionOrFallthrough($action, $request, $params);
+
+        if ($result instanceof Fallthrough) {
+            return Response::html('Not Found', 404);
+        }
+
+        return $result instanceof Response ? $result : $this->toResponse($result);
+    }
+
+    /**
+     * Run an action without converting its result. Returning the
+     * Fallthrough sentinel lets the tiered dispatcher continue to the
+     * next priority tier.
+     */
+    public function runActionOrFallthrough(mixed $action, Request $request, array $params = []): mixed
+    {
         if ($action instanceof \Closure) {
-            $result = $this->app->call($action, array_merge(['request' => $request], $params));
-            return $this->toResponse($result);
+            return $this->app->call($action, array_merge(['request' => $request], $params));
         }
 
         if (is_array($action) && count($action) === 2) {
@@ -283,23 +312,17 @@ class RouteRegistry implements RouteRegistryInterface, ResettableInterface
             if (is_string($controller)) {
                 $controller = $this->app->make($controller);
             }
-            $result = $this->app->call([$controller, $method], array_merge(['request' => $request], $params));
-            return $this->toResponse($result);
+            return $this->app->call([$controller, $method], array_merge(['request' => $request], $params));
         }
 
         if (is_string($action) && class_exists($action)) {
             $instance = $this->app->make($action);
             if (method_exists($instance, '__invoke')) {
-                $result = $this->app->call([$instance, '__invoke'], array_merge(['request' => $request], $params));
-                return $this->toResponse($result);
+                return $this->app->call([$instance, '__invoke'], array_merge(['request' => $request], $params));
             }
         }
 
-        if ($action instanceof Response) {
-            return $action;
-        }
-
-        return $this->toResponse($action);
+        return $action;
     }
 
     public function url(string $name, array $params = []): ?string
