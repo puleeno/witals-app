@@ -31,8 +31,8 @@ def main() -> None:
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 
     cat_url = {row[0]: row[1].strip('/') for row in db_rows(
-        'SELECT id_category, url FROM category')}
-    products = db_rows('SELECT id_category, url FROM product WHERE active=1')
+        'SELECT id, url FROM categories')}
+    products = db_rows('SELECT category_id, url FROM products WHERE is_active=1')
 
     targets = []
     for idc, url in products:

@@ -79,7 +79,7 @@ def main() -> int:
     # only listing pages: category urls
     r = subprocess.run(
         ["mysql", "-uroot", "-proot", "--default-character-set=utf8mb4", "xanhvina",
-         "-N", "-B", "-e", "SELECT url FROM category;"],
+         "-N", "-B", "-e", "SELECT url FROM categories;"],
         capture_output=True, text=True,
     )
     cat_slugs = {u.strip().strip("/").split("/")[-1] for u in r.stdout.splitlines() if u.strip()}

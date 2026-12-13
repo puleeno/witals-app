@@ -1,0 +1,77 @@
+  ... 25 checked, 3 ok, 22 fail
+  ... 50 checked, 3 ok, 47 fail
+  ... 75 checked, 8 ok, 67 fail
+  ... 100 checked, 9 ok, 91 fail
+  ... 125 checked, 14 ok, 111 fail
+  ... 150 checked, 16 ok, 134 fail
+  ... 175 checked, 16 ok, 159 fail
+  ... 200 checked, 23 ok, 177 fail
+  ... 225 checked, 23 ok, 202 fail
+  ... 250 checked, 25 ok, 225 fail
+  ... 275 checked, 26 ok, 249 fail
+  ... 300 checked, 26 ok, 274 fail
+  ... 325 checked, 26 ok, 299 fail
+  ... 350 checked, 28 ok, 322 fail
+
+28/374 byte-identical (374 mirrors matched)
+FAIL canh-hoa-dao-gia/canh-hoa-mai-gia.html diff@14333 lens=62844/62766
+  L: b'uploaded-hoa-gia_canh-hoa-mai-gia (3)_rs1_720x720.jpg" alt="C\xc3\xa0nh hoa mai gi\xe1\xba\xa3" title="C\xc3\xa0nh hoa mai gi\xe1\xba\xa3" width="100%" /></div>\n                    </div>\n                    <d'
+  M: b'uploaded-hoa-gia_canh-hoa-mai-gia (3)_rs1_720x720.jpg" alt="" title="" width="100%" /></div>\n                    </div>\n                    <div class="swiper-button-next swiper-bu'
+FAIL canh-qua-gia/canh-luu-gia.html diff@144 lens=83502/84253
+  L: b'\n    <head>\n\n        <meta charset="utf-8"/>\n        <title>C\xc3\xa0nh l\xe1\xbb\xb1u gi\xe1\xba\xa3</title>\n        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.'
+  M: b'\n    <head>\n\n        <meta charset="utf-8"/>\n        <title>B\xc3\xa1n C\xc3\xa0nh L\xe1\xbb\xb1u Gi\xe1\xba\xa3 C\xc3\xb3 Hoa V\xc3\xa0 Kh\xc3\xb4ng Hoa, H\xc3\xa0ng Lo\xe1\xba\xa1i 1 \xc4\x90\xe1\xba\xb9p Cao C\xe1\xba\xa5p</title>\n        <meta name="viewport" con'
+FAIL canh-qua-gia/canh-na-gia.html diff@13235 lens=77538/77538
+  L: b'ploaded-2024-canh-qua-gia_canh-na-gia_rs1_720x720.jpg" alt="C\xc3\xa0nh na gi\xe1\xba\xa3" title="C\xc3\xa0nh na gi\xe1\xba\xa3" width="100%" /></div>\n                        <div class="swiper-slide"><img  src'
+  M: b'ploaded-2024-canh-qua-gia_canh-na-gia_rs1_720x720.jpg" alt="c\xc3\xa0nh na gi\xe1\xba\xa3" title="c\xc3\xa0nh na gi\xe1\xba\xa3" width="100%" /></div>\n                        <div class="swiper-slide"><img  src'
+FAIL canh-qua-gia/canh-qua-khe-gia.html diff@13330 lens=80915/80915
+  L: b'ed-2024-canh-qua-gia_canh-qua-khe-gia_rs1_720x720.jpg" alt="C\xc3\xa0nh qu\xe1\xba\xa3 kh\xe1\xba\xbf gi\xe1\xba\xa3" title="C\xc3\xa0nh qu\xe1\xba\xa3 kh\xe1\xba\xbf gi\xe1\xba\xa3" width="100%" /></div>\n                        <div class="swipe'
+  M: b'ed-2024-canh-qua-gia_canh-qua-khe-gia_rs1_720x720.jpg" alt="c\xc3\xa0nh qu\xe1\xba\xa3 kh\xe1\xba\xbf gi\xe1\xba\xa3" title="c\xc3\xa0nh qu\xe1\xba\xa3 kh\xe1\xba\xbf gi\xe1\xba\xa3" width="100%" /></div>\n                        <div class="swipe'
+FAIL canh-qua-gia/canh-qua-xoai-gia.html diff@13442 lens=77835/77835
+  L: b'd-2024-canh-qua-gia_canh-qua-xoai-gia_rs1_720x720.jpg" alt="C\xc3\xa0nh qu\xe1\xba\xa3 xo\xc3\xa0i gi\xe1\xba\xa3" title="C\xc3\xa0nh qu\xe1\xba\xa3 xo\xc3\xa0i gi\xe1\xba\xa3" width="100%" /></div>\n                        <div class="swipe'
+  M: b'd-2024-canh-qua-gia_canh-qua-xoai-gia_rs1_720x720.jpg" alt="c\xc3\xa0nh qu\xe1\xba\xa3 xo\xc3\xa0i gi\xe1\xba\xa3" title="c\xc3\xa0nh qu\xe1\xba\xa3 xo\xc3\xa0i gi\xe1\xba\xa3" width="100%" /></div>\n                        <div class="swipe'
+FAIL cay-co-thu-gia/cay-co-thu-gia-si-xanh.html diff@173 lens=75841/75441
+  L: b'arset="utf-8"/>\n        <title>C\xc3\xa2y c\xe1\xbb\x95 th\xe1\xbb\xa5 gi\xe1\xba\xa3 si xanh</title>\n        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale='
+  M: b'arset="utf-8"/>\n        <title>C\xc3\xa2y c\xe1\xbb\x95 th\xe1\xbb\xa5 gi\xe1\xba\xa3 si xanh | C\xc3\xa2y si c\xe1\xbb\x95 th\xe1\xbb\xa5 gi\xe1\xba\xa3 | C\xc3\xa2y si xanh gi\xe1\xba\xa3 c\xe1\xbb\x95 th\xe1\xbb\xa5 </title>\n        <meta name="viewport" content="width=device'
+FAIL cay-co-thu-gia/cay-gia-5m.html diff@158 lens=69137/68218
+  L: b'       <meta charset="utf-8"/>\n        <title>C\xc3\xa2y gi\xe1\xba\xa3 5m H\xc3\xa0ng thi\xe1\xba\xbft k\xe1\xba\xbf ri\xc3\xaang cho c\xc3\xb4ng ty truy\xe1\xbb\x81n th\xc3\xb4ng MD</title>\n        <meta name="viewport" content="width=device-wi'
+  M: b'       <meta charset="utf-8"/>\n        <title>C\xc3\xa2y gi\xe1\xba\xa3 5m _  H\xc3\xa0ng thi\xe1\xba\xbft k\xe1\xba\xbf ri\xc3\xaang cho c\xc3\xb4ng ty truy\xe1\xbb\x81n th\xc3\xb4ng MD</title>\n        <meta name="viewport" content="width=device'
+FAIL cay-co-thu-gia/cay-hoa-dao-gia.html diff@144 lens=107100/104565
+  L: b'\n    <head>\n\n        <meta charset="utf-8"/>\n        <title>C\xc3\xa2y hoa \xc4\x91\xc3\xa0o gi\xe1\xba\xa3 - C\xc3\xa2y \xc4\x91\xc3\xa0o gi\xe1\xba\xa3 trang tr\xc3\xad t\xe1\xba\xbft</title>\n        <meta name="viewport" content="width=device-wid'
+  M: b'\n    <head>\n\n        <meta charset="utf-8"/>\n        <title>99+ C\xc3\xa2y Hoa \xc4\x90\xc3\xa0o Gi\xe1\xba\xa3 \xc4\x90\xe1\xba\xb9p Nh\xe1\xba\xa5t 2026</title>\n        <meta name="viewport" content="width=device-width, initial-s'
+FAIL cay-co-thu-gia/cay-hoa-giay-gia-trang-tri.html diff@39812 lens=67259/67259
+  L: b'                               <a href="/cay-co-thu-gia/cay-gia-5m.html" class="img-shine"> <img src="/temp/-uploaded-cay-gia_cay-gia-5m (2)_cr_384x384.jpg" alt="C\xc3\xa2y gi\xe1\xba\xa3 5m H\xc3\xa0n'
+  M: b'                               <a href="/cay-co-thu-gia/cay-xanh-gia-35m-hang-thiet-ke-rieng-cho-cong-ty-tm-dong-nam.html" class="img-shine"> <img src="/temp/-uploaded-cay-gia_cay-'
+FAIL cay-co-thu-gia/cay-hong-gia.html diff@161 lens=68589/68473
+  L: b'    <meta charset="utf-8"/>\n        <title>C\xc3\xa2y h\xe1\xbb\x93ng gi\xe1\xba\xa3</title>\n        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale='
+  M: b'    <meta charset="utf-8"/>\n        <title>C\xc3\xa2y h\xe1\xbb\x93ng gi\xe1\xba\xa3 trang tr\xc3\xad gi\xc3\xa1 t\xe1\xbb\x91t nh\xe1\xba\xa5t t\xe1\xba\xa1i H\xc3\xa0 N\xe1\xbb\x99i, TPHCM</title>\n        <meta name="viewport" content="width=device-width, '
+FAIL cay-co-thu-gia/cay-xanh-gia-35m-hang-thiet-ke-rieng-cho-cong-ty-tm-dong-nam.html diff@597 lens=72539/72580
+  L: b',5m thi\xe1\xba\xbft k\xe1\xba\xbf theo \xc4\x91\xc6\xa1n \xc4\x91\xe1\xba\xb7t h\xc3\xa0ng c\xe1\xbb\xa7a TM \xc4\x90\xc3\xb4ng Nam <br><br>" />\n        <meta name="keywords" content="c\xc3\xa2y gi\xe1\xba\xa3 KT 3,5m" />\n        <meta property="og:url" name="og:url'
+  M: b',5m thi\xe1\xba\xbft k\xe1\xba\xbf theo \xc4\x91\xc6\xa1n \xc4\x91\xe1\xba\xb7t h\xc3\xa0ng c\xe1\xbb\xa7a TM \xc4\x90\xc3\xb4ng Nam\r&lt;br&gt;&lt;br&gt;" />\n        <meta name="keywords" content="c\xc3\xa2y gi\xe1\xba\xa3 KT 3,5m " />\n        <meta property="og:url"'
+FAIL cay-gia-co-hoa/cay-hoa-dao-gia-trang-tri.html diff@511 lens=84649/84651
+  L: b' name="description" content="C\xc3\xa2y hoa \xc4\x91\xc3\xa0o gi\xe1\xba\xa3 trang tr\xc3\xad" />\n        <meta name="keywords" content="C\xc3\xa2y hoa \xc4\x91\xc3\xa0o gi\xe1\xba\xa3 trang tr\xc3\xad" />\n        <meta property="og:url" name="og'
+  M: b' name="description" content="C\xc3\xa2y hoa \xc4\x91\xc3\xa0o gi\xe1\xba\xa3 trang tr\xc3\xad " />\n        <meta name="keywords" content="C\xc3\xa2y hoa \xc4\x91\xc3\xa0o gi\xe1\xba\xa3 trang tr\xc3\xad " />\n        <meta property="og:url" name="'
+FAIL cay-gia-co-hoa/cay-hoa-do-quyen-gia-trang-tri.html diff@13765 lens=86912/87372
+  L: b'hoa-do-quyen_cay-hoa-do-quyen-gia (1)_rs1_720x720.jpg" alt="C\xc3\xa2y hoa \xc4\x91\xe1\xbb\x97 quy\xc3\xaan gi\xe1\xba\xa3 trang tr\xc3\xad" title="C\xc3\xa2y hoa \xc4\x91\xe1\xbb\x97 quy\xc3\xaan gi\xe1\xba\xa3 trang tr\xc3\xad" width="100%" /></div>\n           '
+  M: b'hoa-do-quyen_cay-hoa-do-quyen-gia (1)_rs1_720x720.jpg" alt="c\xc3\xa2y hoa \xc4\x91\xe1\xbb\x97 quy\xc3\xaan gi\xe1\xba\xa3 \xc4\x91\xe1\xba\xb9p gi\xe1\xbb\x91ng th\xe1\xba\xadt trang tr\xc3\xad " title="c\xc3\xa2y hoa \xc4\x91\xe1\xbb\x97 quy\xc3\xaan gi\xe1\xba\xa3 \xc4\x91\xe1\xba\xb9p gi\xe1\xbb\x91ng th\xe1\xba\xadt '
+FAIL cay-gia-co-hoa/cay-hoa-huong-duong-gia.html diff@13684 lens=76990/77066
+  L: b'ia (3)_rs1_720x720.jpg" alt="C\xc3\xa2y hoa h\xc6\xb0\xe1\xbb\x9bng d\xc6\xb0\xc6\xa1ng gi\xe1\xba\xa3" title="C\xc3\xa2y hoa h\xc6\xb0\xe1\xbb\x9bng d\xc6\xb0\xc6\xa1ng gi\xe1\xba\xa3" width="100%" /></div>\n                        <div class="swiper-slide"><img  '
+  M: b'ia (3)_rs1_720x720.jpg" alt="C\xc3\xa2y hoa h\xc6\xb0\xe1\xbb\x9bng d\xc6\xb0\xc6\xa1ng gi\xe1\xba\xa3 160cm" title="C\xc3\xa2y hoa h\xc6\xb0\xe1\xbb\x9bng d\xc6\xb0\xc6\xa1ng gi\xe1\xba\xa3 160cm" width="100%" /></div>\n                        <div class="swiper-s'
+FAIL cay-gia-co-hoa/cay-hoa-lan-y-gia.html diff@13275 lens=61030/60694
+  L: b'ed-2024-Hoa gia_cay-hoa-lan-y-gia (1)_rs1_720x720.jpg" alt="C\xc3\xa2y hoa lan \xc3\xbd gi\xe1\xba\xa3" title="C\xc3\xa2y hoa lan \xc3\xbd gi\xe1\xba\xa3" width="100%" /></div>\n                        <div class="swiper-sl'
+  M: b'ed-2024-Hoa gia_cay-hoa-lan-y-gia (1)_rs1_720x720.jpg" alt="" title="" width="100%" /></div>\n                        <div class="swiper-slide"><img  src="/temp/uploaded-2024-Hoa gi'
+FAIL cay-gia-co-hoa/cay-hoa-mai-gia.html diff@149 lens=94573/93466
+  L: b'<head>\n\n        <meta charset="utf-8"/>\n        <title>C\xc3\xa2y hoa mai gi\xe1\xba\xa3 - C\xc3\xa2y mai gi\xe1\xba\xa3 trang tr\xc3\xad t\xe1\xba\xbft</title>\n        <meta name="viewport" content="width=device-width, initi'
+  M: b'<head>\n\n        <meta charset="utf-8"/>\n        <title>C\xc3\xa2y Hoa Mai Gi\xe1\xba\xa3 \xc4\x90\xe1\xba\xb9p Nh\xc6\xb0 Th\xe1\xba\xadt -  \xc4\x90i\xe1\xbb\x83m Nh\xe1\xba\xa5n \xe1\xba\xa4n T\xc6\xb0\xe1\xbb\xa3ng Cho M\xe1\xbb\x8di Kh\xc3\xb4ng Gian</title>\n        <meta name="viewp'
+FAIL cay-gia-co-hoa/cay-hoa-tu-dang-cay-gia-decor-khong-gian.html diff@542 lens=65385/65388
+  L: b'cription" content="C\xc3\xa2y hoa t\xe1\xbb\xad \xc4\x91\xe1\xba\xb1ng - c\xc3\xa2y gi\xe1\xba\xa3 decor kh\xc3\xb4ng gian" />\n        <meta name="keywords" content="C\xc3\xa2y hoa t\xe1\xbb\xad \xc4\x91\xe1\xba\xb1ng - c\xc3\xa2y gi\xe1\xba\xa3 decor  kh\xc3\xb4ng gian" />\n       '
+  M: b'cription" content="C\xc3\xa2y hoa t\xe1\xbb\xad \xc4\x91\xe1\xba\xb1ng - c\xc3\xa2y gi\xe1\xba\xa3 decor  kh\xc3\xb4ng gian" />\n        <meta name="keywords" content="C\xc3\xa2y hoa t\xe1\xbb\xad \xc4\x91\xe1\xba\xb1ng - c\xc3\xa2y gi\xe1\xba\xa3 decor  kh\xc3\xb4ng gian" />\n      '
+FAIL cay-gia-co-qua-canh-qua-trang-tri/cay-chanh-my-gia-trang-tri.html diff@13406 lens=81153/81153
+  L: b'ua-cay-chanh_cay-chanh-my-gia-17_rs1_720x720.jpg" alt="C\xc3\xa2y Chanh M\xe1\xbb\xb9 Gi\xe1\xba\xa3 Trang Tr\xc3\xad" title="C\xc3\xa2y Chanh M\xe1\xbb\xb9 Gi\xe1\xba\xa3 Trang Tr\xc3\xad" width="100%" /></div>\n                        <div'
+  M: b'ua-cay-chanh_cay-chanh-my-gia-17_rs1_720x720.jpg" alt="C\xc3\xa2y chanh m\xe1\xbb\xb9 gi\xe1\xba\xa3 trang tr\xc3\xad" title="C\xc3\xa2y chanh m\xe1\xbb\xb9 gi\xe1\xba\xa3 trang tr\xc3\xad" width="100%" /></div>\n                        <div'
+FAIL cay-gia-co-qua-canh-qua-trang-tri/cay-du-du-gia-trang-tri.html diff@176 lens=70302/70384
+  L: b'et="utf-8"/>\n        <title>C\xc3\xa2y \xc4\x90u \xc4\x90\xe1\xbb\xa7 Gi\xe1\xba\xa3 Trang Tr\xc3\xad </title>\n        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale='
+  M: b'et="utf-8"/>\n        <title>C\xc3\xa2y \xc4\x90u \xc4\x90\xe1\xbb\xa7 Gi\xe1\xba\xa3 Trang Tr\xc3\xad \xc4\x90\xe1\xba\xb9p Nh\xc6\xb0 Th\xe1\xba\xadt KT 150cm, 170cm</title>\n        <meta name="viewport" content="width=device-width, initial-scale=1.0,'
+FAIL cay-gia-co-qua-canh-qua-trang-tri/cay-luu-gia-trang-tri.html diff@13400 lens=83581/83581
+  L: b'qua-cay-luu_cay-luu-gia-trang-tri-024_rs1_720x720.jpg" alt="C\xc3\xa2y l\xe1\xbb\xb1u gi\xe1\xba\xa3 trang tr\xc3\xad" title="C\xc3\xa2y l\xe1\xbb\xb1u gi\xe1\xba\xa3 trang tr\xc3\xad" width="100%" /></div>\n                        <div clas'
+  M: b'qua-cay-luu_cay-luu-gia-trang-tri-024_rs1_720x720.jpg" alt="c\xc3\xa2y l\xe1\xbb\xb1u gi\xe1\xba\xa3 trang tr\xc3\xad" title="c\xc3\xa2y l\xe1\xbb\xb1u gi\xe1\xba\xa3 trang tr\xc3\xad" width="100%" /></div>\n                        <div clas'
+EXIT=0
