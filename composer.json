@@ -16,6 +16,7 @@
     "minimum-stability": "dev",
     "require": {
         "php": "^8.1",
+        "ramphor/rake": "v2.x-dev",
         "witals/framework": "dev-master",
         "spiral/roadrunner-http": "^3.0",
         "spiral/roadrunner-worker": "^3.0",
