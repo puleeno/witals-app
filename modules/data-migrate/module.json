@@ -1,0 +1,20 @@
+{
+    "name": "data-migrate",
+    "version": "1.0.0",
+    "description": "Migrate data from the old web (sitemap / urls.txt) into the new architecture, preserving URL, HTML, content.",
+    "type": "data",
+    "priority": 45,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\DataMigrate\\Providers\\DataMigrateServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\DataMigrate\\": "src/"
+        }
+    },
+    "provides": [
+        "data.migrate"
+    ]
+}
