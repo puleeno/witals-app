@@ -56,10 +56,11 @@ class CartController extends AbstractController
         try {
             $db = $this->dbal->database();
             if (ctype_digit($id)) {
-                $rows = $db->select()->from($this->table('product'))->where('id_product', (int) $id)->limit(1)->fetchAll();
+                $rows = $db->select()->from($this->table('product'))->where('id', (int) $id)->limit(1)->fetchAll();
             } else {
                 $rows = $db->select()->from($this->table('product'))->where('url', rawurldecode($id))->limit(1)->fetchAll();
             }
+            $rows = \App\Support\Legacy::mapAll($rows, 'product');
             $product = $rows[0] ?? null;
         } catch (\Throwable) {
             $product = null;
@@ -145,6 +146,12 @@ class CartController extends AbstractController
 
     private function table(string $logical): string
     {
+        // Tên bảng legacy → tên bảng mới
+        $logical = match ($logical) {
+            'product'  => 'products',
+            'category' => 'categories',
+            default    => $logical,
+        };
         $override = $this->app->config('database.tables.' . $logical);
 
         return is_string($override) && $override !== '' ? $override : $logical;

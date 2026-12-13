@@ -26,11 +26,12 @@ class FlashsaleController extends AbstractController
         $items = [];
         try {
             $rows = $this->dbal->database()
-                ->select()->from($this->table('product'))
-                ->where('active', 1)
-                ->orderBy('thu_tu', 'ASC')
+                ->select()->from('products')
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'ASC')
                 ->limit(500)
                 ->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'product');
             foreach ($rows as $r) {
                 $price = (float) ($r['pricekm'] ?? 0);
                 if ($price <= 0) {
@@ -67,12 +68,13 @@ class FlashsaleController extends AbstractController
         $menu = [];
         try {
             $menu = $this->dbal->database()
-                ->select()->from($this->table('category'))
-                ->where('active', 1)
+                ->select()->from('categories')
+                ->where('is_active', 1)
                 ->where('data_type', 'product')
-                ->orderBy('thu_tu', 'ASC')
+                ->orderBy('sort_order', 'ASC')
                 ->orderBy('name', 'ASC')
                 ->fetchAll();
+            $menu = \App\Support\Legacy::mapAll($menu, 'category');
         } catch (\Throwable) {
             $menu = [];
         }
@@ -80,10 +82,11 @@ class FlashsaleController extends AbstractController
         $cat = null;
         try {
             $rows = $this->dbal->database()
-                ->select()->from($this->table('category'))
+                ->select()->from('categories')
                 ->where('url', 'flashsale')
                 ->limit(1)
                 ->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'category');
             $cat = $rows[0] ?? null;
         } catch (\Throwable) {
             $cat = null;

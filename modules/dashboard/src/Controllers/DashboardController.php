@@ -87,18 +87,18 @@ class DashboardController extends AdminController
 
         $content = '<div class="admin-card">'
             . '<p><a class="admin-btn" href="/dashboard">← Quay lại</a></p>'
-            . '<h2>Đơn hàng #' . (int) $row['id_order'] . '</h2>'
-            . '<p><strong>Khách:</strong> ' . htmlspecialchars((string) ($row['name'] ?? '')) . '</p>'
-            . '<p><strong>Điện thoại:</strong> ' . htmlspecialchars((string) ($row['phone'] ?? '')) . '</p>'
-            . '<p><strong>Email:</strong> ' . htmlspecialchars((string) ($row['email'] ?? '')) . '</p>'
-            . '<p><strong>Địa chỉ:</strong> ' . htmlspecialchars((string) ($row['address'] ?? '')) . '</p>'
+            . '<h2>Đơn hàng #' . (int) $row['id'] . '</h2>'
+            . '<p><strong>Khách:</strong> ' . htmlspecialchars((string) ($row['customer_name'] ?? '')) . '</p>'
+            . '<p><strong>Điện thoại:</strong> ' . htmlspecialchars((string) ($row['customer_phone'] ?? '')) . '</p>'
+            . '<p><strong>Email:</strong> ' . htmlspecialchars((string) ($row['customer_email'] ?? '')) . '</p>'
+            . '<p><strong>Địa chỉ:</strong> ' . htmlspecialchars((string) ($row['customer_address'] ?? '')) . '</p>'
             . '<p><strong>Tổng tiền:</strong> ' . number_format((float) ($row['total'] ?? 0), 0, ',', '.') . ' ₫</p>'
-            . '<p><strong>Ngày đặt:</strong> ' . (!empty($row['createdate']) ? date('d/m/Y H:i', (int) $row['createdate']) : '') . '</p>'
-            . '<div style="margin-top:16px">' . (string) ($row['content'] ?? '') . '</div>'
+            . '<p><strong>Ngày đặt:</strong> ' . (!empty($row['created_at']) ? date('d/m/Y H:i', (int) strtotime((string) $row['created_at'])) : '') . '</p>'
+            . '<div style="margin-top:16px">' . (string) ($row['order_info'] ?? '') . '</div>'
             . '</div>';
 
         return Response::html($this->adminPage('Chi tiết đơn hàng', $content, [
-            'breadcrumbs' => ['Bảng điều khiển' => '/dashboard', 'Đơn hàng #' . (int) $row['id_order'] => ''],
+            'breadcrumbs' => ['Bảng điều khiển' => '/dashboard', 'Đơn hàng #' . (int) $row['id'] => ''],
         ]));
     }
 
@@ -115,7 +115,7 @@ class DashboardController extends AdminController
             $orderCount = count($orders);
             $phones = [];
             foreach ($orders as $o) {
-                $p = trim((string) ($o['phone'] ?? ''));
+                $p = trim((string) ($o['customer_phone'] ?? ''));
                 if ($p !== '') {
                     $phones[$p] = true;
                 }
@@ -146,7 +146,7 @@ class DashboardController extends AdminController
     {
         try {
             return $this->db()->select()->from('orders')
-                ->orderBy('id_order', 'DESC')
+                ->orderBy('id', 'DESC')
                 ->limit($limit)
                 ->fetchAll();
         } catch (\Throwable) {
@@ -158,7 +158,7 @@ class DashboardController extends AdminController
     {
         try {
             $rows = $this->db()->select()->from('orders')
-                ->where('id_order', $id)->limit(1)->fetchAll();
+                ->where('id', $id)->limit(1)->fetchAll();
 
             return $rows[0] ?? null;
         } catch (\Throwable) {
@@ -177,16 +177,16 @@ class DashboardController extends AdminController
 
         $body = '';
         foreach ($rows as $r) {
-            $id = (int) ($r['id_order'] ?? 0);
+            $id = (int) ($r['id'] ?? 0);
             $status = (int) ($r['status'] ?? 0);
             $badge = $status === 1
                 ? '<span class="badge badge-success">Đã xử lý</span>'
                 : '<span class="badge badge-muted">Mới</span>';
             $body .= '<tr>'
                 . '<td>' . $id . '</td>'
-                . '<td>' . (!empty($r['createdate']) ? date('d/m/Y H:i', (int) $r['createdate']) : '') . '</td>'
-                . '<td>' . htmlspecialchars((string) ($r['name'] ?? '')) . '</td>'
-                . '<td>' . htmlspecialchars((string) ($r['phone'] ?? '')) . '</td>'
+                . '<td>' . (!empty($r['created_at']) ? date('d/m/Y H:i', (int) strtotime((string) $r['created_at'])) : '') . '</td>'
+                . '<td>' . htmlspecialchars((string) ($r['customer_name'] ?? '')) . '</td>'
+                . '<td>' . htmlspecialchars((string) ($r['customer_phone'] ?? '')) . '</td>'
                 . '<td>' . number_format((float) ($r['total'] ?? 0), 0, ',', '.') . ' ₫</td>'
                 . '<td>' . $badge . '</td>'
                 . '<td><a class="admin-btn admin-btn-primary" href="/dashboard/orders/' . $id . '">Xem</a></td>'

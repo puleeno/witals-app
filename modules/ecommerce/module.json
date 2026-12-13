@@ -1,7 +1,7 @@
 {
     "name": "ecommerce",
     "version": "1.0.0",
-    "description": "Ecommerce — dữ liệu sản phẩm, danh mục sản phẩm, giỏ hàng và thêm giỏ hàng. Path có thể đổi qua config.paths.",
+    "description": "Ecommerce — sản phẩm (products), giỏ hàng (session) và đơn hàng (orders).",
     "type": "data",
     "priority": 47,
     "enabled": true,
@@ -31,31 +31,36 @@
         "group": "Bán Hàng",
         "nav": {
             "label": "Sản phẩm",
-            "url": "/dashboard/product",
+            "url": "/dashboard/ecommerce",
             "icon": "🛒"
         },
         "crud": {
-            "table": "product",
-            "pk": "id_product",
+            "table": "products",
+            "pk": "id",
             "title": "Sản phẩm",
-            "title_field": "name",
+            "title_field": "title",
             "list_fields": [
-                "name",
+                "title",
                 "price",
-                "active"
+                "discount_price",
+                "is_active"
             ],
             "form_fields": [
-                "name",
-                "id_category",
+                "title",
+                "category_id",
+                "sku",
                 "price",
-                "km",
-                "pricekm",
-                "active",
-                "intro",
-                "content",
+                "price_label",
+                "discount_percent",
+                "discount_price",
+                "is_active",
+                "is_new",
+                "summary",
+                "body",
                 "image",
                 "url",
-                "ma"
+                "sort_order",
+                "tags"
             ]
         }
     }

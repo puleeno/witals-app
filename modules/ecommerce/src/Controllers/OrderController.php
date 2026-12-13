@@ -59,17 +59,17 @@ class OrderController extends AbstractController
 
         try {
             $this->dbal->database()->execute(
-                'INSERT INTO orders (session, createdate, username, name, content, phone, email, address, addinfo, xem, code, status, total, payment_type, pay_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 0, ?, ?, 0)',
+                'INSERT INTO orders (session_key, created_at, username, customer_name, customer_phone, customer_email, customer_address, note, order_info, is_read, code, status, total, payment_type, pay_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 0, ?, ?, 0)',
                 [
                     session_id(),
-                    time(),
+                    date('Y-m-d H:i:s'),
                     $name,
                     $name,
-                    implode(', ', $lines) . ($note !== '' ? ' | ' . $note : ''),
                     $phone,
                     $email,
                     $address,
                     $note,
+                    implode(', ', $lines) . ($note !== '' ? ' | ' . $note : ''),
                     'save',
                     $total,
                     $payment,

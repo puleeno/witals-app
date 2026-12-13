@@ -26,11 +26,12 @@ class ProductController extends AbstractController
         $items = [];
         try {
             $db = $this->dbal->database();
-            $q = $db->select()->from($this->table('product'))->where('active', 1);
+            $q = $db->select()->from($this->table('product'))->where('is_active', 1);
             if ($cat !== '' && ctype_digit($cat)) {
-                $q = $q->where('id_category', (int) $cat);
+                $q = $q->where('category_id', (int) $cat);
             }
-            $rows = $q->orderBy('thu_tu', 'ASC')->limit(500)->fetchAll();
+            $rows = $q->orderBy('sort_order', 'ASC')->limit(500)->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'product');
             foreach ($rows as $r) {
                 $pricekm = (float) ($r['pricekm'] ?? 0);
                 $price = $pricekm > 0 ? $pricekm : (float) ($r['price'] ?? 0);
@@ -58,11 +59,12 @@ class ProductController extends AbstractController
         $menu = [];
         try {
             $menu = $this->dbal->database()->select()->from($this->table('category'))
-                ->where('active', 1)
+                ->where('is_active', 1)
                 ->where('data_type', 'product')
-                ->orderBy('thu_tu', 'ASC')
+                ->orderBy('sort_order', 'ASC')
                 ->orderBy('name', 'ASC')
                 ->fetchAll();
+            $menu = \App\Support\Legacy::mapAll($menu, 'category');
         } catch (\Throwable) {
             $menu = [];
         }
@@ -84,12 +86,15 @@ class ProductController extends AbstractController
         try {
             $db = $this->dbal->database();
             if (ctype_digit($id)) {
-                $rows = $db->select()->from($this->table('product'))->where('id_product', (int) $id)->limit(1)->fetchAll();
+                $rows = $db->select()->from($this->table('product'))->where('id', (int) $id)->limit(1)->fetchAll();
                 $item = $rows[0] ?? null;
             } else {
                 $slug = rawurldecode($id);
                 $rows = $db->select()->from($this->table('product'))->where('url', $slug)->limit(1)->fetchAll();
                 $item = $rows[0] ?? null;
+                if ($item !== null) {
+                    $item = \App\Support\Legacy::map($item, 'product');
+                }
                 if ($item === null) {
                     $crows = $db->select()->from($this->table('category'))->where('url', $slug)->limit(1)->fetchAll();
                     if ($crows === []) {
@@ -98,8 +103,12 @@ class ProductController extends AbstractController
                     if ($crows === []) {
                         $crows = $db->select()->from($this->table('category'))->where('url', rtrim($slug, '/'))->limit(1)->fetchAll();
                     }
+                    $crows = \App\Support\Legacy::mapAll($crows, 'category');
                     $category = $crows[0] ?? null;
                 }
+            }
+            if ($item !== null && ctype_digit($id)) {
+                $item = \App\Support\Legacy::map($item, 'product');
             }
         } catch (\Throwable) {
             $item = null;
@@ -109,7 +118,8 @@ class ProductController extends AbstractController
             try {
                 $db = $this->dbal->database();
                 $rows = $db->select()->from($this->table('category'))
-                    ->where('id_category', (int) ($item['id_category'] ?? 0))->limit(1)->fetchAll();
+                    ->where('id', (int) ($item['id_category'] ?? 0))->limit(1)->fetchAll();
+                $rows = \App\Support\Legacy::mapAll($rows, 'category');
                 $category = $rows[0] ?? null;
             } catch (\Throwable) {
                 $category = null;
@@ -124,11 +134,12 @@ class ProductController extends AbstractController
             try {
                 $db = $this->dbal->database();
                 $rows = $db->select()->from($this->table('product'))
-                    ->where('active', 1)
-                    ->where('id_category', (int) ($category['id_category'] ?? 0))
-                    ->orderBy('thu_tu', 'ASC')
+                    ->where('is_active', 1)
+                    ->where('category_id', (int) ($category['id_category'] ?? 0))
+                    ->orderBy('sort_order', 'ASC')
                     ->limit(500)
                     ->fetchAll();
+                $rows = \App\Support\Legacy::mapAll($rows, 'product');
                 foreach ($rows as $r) {
                     $pricekm = (float) ($r['pricekm'] ?? 0);
                 $price = $pricekm > 0 ? $pricekm : (float) ($r['price'] ?? 0);
@@ -142,11 +153,12 @@ class ProductController extends AbstractController
                 }
                 $items = array_slice($items, 0, 30);
                 $menu = $db->select()->from($this->table('category'))
-                    ->where('active', 1)
+                    ->where('is_active', 1)
                     ->where('data_type', 'product')
-                    ->orderBy('thu_tu', 'ASC')
+                    ->orderBy('sort_order', 'ASC')
                     ->orderBy('name', 'ASC')
                     ->fetchAll();
+                $menu = \App\Support\Legacy::mapAll($menu, 'category');
             } catch (\Throwable) {
                 $items = [];
             }
@@ -186,9 +198,10 @@ class ProductController extends AbstractController
         try {
             $rows = $this->dbal->database()
                 ->select()->from($this->table('product'))
-                ->where('active', 1)
+                ->where('is_active', 1)
                 ->limit(8)
                 ->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'product');
             foreach ($rows as $r) {
                 if ((string) ($r['url'] ?? '') === $url) {
                     continue;
@@ -262,7 +275,8 @@ class ProductController extends AbstractController
             }
             try {
                 $rows = $db->select()->from($this->table('category'))
-                    ->where('id_category', $pid)->limit(1)->fetchAll();
+                    ->where('id', $pid)->limit(1)->fetchAll();
+                $rows = \App\Support\Legacy::mapAll($rows, 'category');
                 $cur = $rows[0] ?? null;
             } catch (\Throwable) {
                 break;
@@ -394,6 +408,12 @@ class ProductController extends AbstractController
 
     private function table(string $logical): string
     {
+        // Tên bảng legacy → tên bảng mới (categories, products)
+        $logical = match ($logical) {
+            'product'  => 'products',
+            'category' => 'categories',
+            default    => $logical,
+        };
         $override = $this->app->config('database.tables.' . $logical);
 
         return is_string($override) && $override !== '' ? $override : $logical;
