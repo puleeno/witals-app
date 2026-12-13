@@ -74,14 +74,14 @@ class BannerSliderController extends AdminController
     private function catId(): int
     {
         try {
-            $rows = $this->db()->select()->from('category')
-                ->where('vitri', 'LIKE', '%:slideshow:%')
-                ->where('active', 1)
-                ->orderBy('thu_tu', 'ASC')
+            $rows = $this->db()->select()->from('categories')
+                ->where('position', 'LIKE', '%:slideshow:%')
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'ASC')
                 ->limit(1)
                 ->fetchAll();
 
-            return (int) ($rows[0]['id_category'] ?? 3);
+            return (int) ($rows[0]['id'] ?? 3);
         } catch (\Throwable) {
             return 3;
         }
@@ -91,11 +91,13 @@ class BannerSliderController extends AdminController
     private function all(): array
     {
         try {
-            return $this->db()->select()->from('logo')
-                ->where('id_category', $this->catId())
-                ->orderBy('thu_tu', 'ASC')
-                ->orderBy('id_logo', 'ASC')
+            $rows = $this->db()->select()->from('banners')
+                ->where('category_id', $this->catId())
+                ->orderBy('sort_order', 'ASC')
+                ->orderBy('id', 'ASC')
                 ->fetchAll();
+
+            return \App\Support\Legacy::mapAll($rows, 'logo');
         } catch (\Throwable) {
             return [];
         }
@@ -104,8 +106,9 @@ class BannerSliderController extends AdminController
     private function find(int $id): ?array
     {
         try {
-            $rows = $this->db()->select()->from('logo')
-                ->where('id_logo', $id)->limit(1)->fetchAll();
+            $rows = $this->db()->select()->from('banners')
+                ->where('id', $id)->limit(1)->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'logo');
 
             return $rows[0] ?? null;
         } catch (\Throwable) {
@@ -149,9 +152,9 @@ class BannerSliderController extends AdminController
     private function storedSliderConfig(): array
     {
         try {
-            $rows = $this->db()->select()->from('banner_slider')
-                ->where('id', self::CONFIG_ROW)->limit(1)->fetchAll();
-            $decoded = json_decode((string) ($rows[0]['config'] ?? ''), true);
+            $rows = $this->db()->select()->from('settings')
+                ->where('name', 'slideshow')->limit(1)->fetchAll();
+            $decoded = json_decode((string) ($rows[0]['value'] ?? ''), true);
             if (is_array($decoded)) {
                 unset($decoded['slides']);
 
@@ -209,20 +212,16 @@ class BannerSliderController extends AdminController
         $json = json_encode($config, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         $db = $this->db();
-        $rows = $db->select()->from('banner_slider')->where('id', self::CONFIG_ROW)->limit(1)->fetchAll();
+        $rows = $db->select()->from('settings')->where('name', 'slideshow')->limit(1)->fetchAll();
         if ($rows === []) {
-            $db->insert()->into('banner_slider')->values([
-                'id'         => self::CONFIG_ROW,
-                'name'       => (string) $config['title'],
-                'config'     => $json,
-                'active'     => 1,
-                'created_at' => date('Y-m-d H:i:s'),
+            $db->insert()->into('settings')->values([
+                'name'       => 'slideshow',
+                'value'      => $json,
                 'updated_at' => date('Y-m-d H:i:s'),
             ])->run();
         } else {
-            $db->update()->in('banner_slider')->where('id', self::CONFIG_ROW)->values([
-                'name'       => (string) $config['title'],
-                'config'     => $json,
+            $db->update()->in('settings')->where('name', 'slideshow')->values([
+                'value'      => $json,
                 'updated_at' => date('Y-m-d H:i:s'),
             ])->run();
         }
@@ -390,29 +389,25 @@ class BannerSliderController extends AdminController
 
             $logoId = (int) ($slide['logoId'] ?? 0);
             if ($logoId > 0 && isset($byId[$logoId])) {
-                $db->update()->in('logo')->where('id_logo', $logoId)->values([
-                    'name'     => $name,
-                    'image'    => $slide['imageUrl'],
-                    'link'     => $slide['ctaHref'],
-                    'thu_tu'   => $thuTu,
-                    'comment'  => $comment,
-                    // logo.active is intentionally untouched.
+                $db->update()->in('banners')->where('id', $logoId)->values([
+                    'title'      => $name,
+                    'image'      => $slide['imageUrl'],
+                    'link'       => $slide['ctaHref'],
+                    'sort_order' => $thuTu,
+                    'meta'       => $comment,
+                    // banners.is_active is intentionally untouched.
                 ])->run();
                 $keep[$logoId] = true;
             } else {
-                $db->insert()->into('logo')->values([
-                    'id_category'  => $cat,
-                    'name'         => $name,
-                    'image'        => $slide['imageUrl'],
-                    'link'         => $slide['ctaHref'],
-                    'thu_tu'       => $thuTu,
-                    'active'       => 1,
-                    'ngay_dang'    => time(),
-                    // NOT NULL columns without a DB default (strict mode).
-                    'small_image'  => '',
-                    'normal_image' => '',
-                    'target'       => '',
-                    'comment'      => $comment,
+                $db->insert()->into('banners')->values([
+                    'id_category' => $cat,
+                    'title'       => $name,
+                    'image'       => $slide['imageUrl'],
+                    'link'        => $slide['ctaHref'],
+                    'sort_order'  => $thuTu,
+                    'is_active'   => 1,
+                    'target'      => '',
+                    'meta'        => $comment,
                 ])->run();
             }
         }
@@ -421,7 +416,7 @@ class BannerSliderController extends AdminController
         foreach ($existing as $row) {
             $logoId = (int) $row['id_logo'];
             if (!isset($keep[$logoId])) {
-                $db->delete()->from('logo')->where('id_logo', $logoId)->run();
+                $db->delete()->from('banners')->where('id', $logoId)->run();
             }
         }
     }
@@ -467,7 +462,6 @@ class BannerSliderController extends AdminController
             'isNew' => false,
             'seed'  => $seed === null ? null : $this->encodeSeed($seed),
         ]);
-
         return Response::html($this->adminPage('Sửa slider', $content, $this->builderAssets() + [
             'breadcrumbs' => ['Banner Slider' => '/dashboard/banner-slider', (string) ($row['name'] ?? '') => ''],
         ]));
@@ -525,7 +519,7 @@ class BannerSliderController extends AdminController
     public function destroy(Request $request, string $id): Response
     {
         try {
-            $this->db()->delete()->from('logo')->where('id_logo', (int) $id)->run();
+            $this->db()->delete()->from('banners')->where('id', (int) $id)->run();
         } catch (\Throwable) {
         }
 
@@ -537,8 +531,8 @@ class BannerSliderController extends AdminController
         $row = $this->find((int) $id);
         if ($row !== null) {
             try {
-                $this->db()->update()->in('logo')->where('id_logo', (int) $id)
-                    ->values(['active' => (int) ($row['active'] ?? 1) === 1 ? 0 : 1])->run();
+                $this->db()->update()->in('banners')->where('id', (int) $id)
+                    ->values(['is_active' => (int) ($row['active'] ?? 1) === 1 ? 0 : 1])->run();
             } catch (\Throwable) {
             }
         }

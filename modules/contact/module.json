@@ -1,7 +1,7 @@
 {
     "name": "contact",
     "version": "1.0.0",
-    "description": "Contact form submissions — replaces legacy contact module (POST /contact/submit).",
+    "description": "Liên hệ — form contact public + inbox form_submissions (form=contact).",
     "type": "data",
     "priority": 41,
     "enabled": true,
@@ -26,20 +26,29 @@
             "icon": "✉️"
         },
         "crud": {
-            "table": "contact",
-            "pk": "id_contact",
+            "table": "form_submissions",
+            "pk": "id",
             "title": "Liên hệ",
             "title_field": "name",
+            "filters": {
+                "form": "contact"
+            },
             "list_fields": [
                 "name",
                 "email",
-                "xem",
-                "createdate"
+                "phone",
+                "is_read",
+                "created_at"
             ],
             "form_fields": [
                 "name",
                 "email",
-                "content"
+                "phone",
+                "address",
+                "subject",
+                "body",
+                "is_read",
+                "status"
             ]
         },
         "group": "Liên hệ"

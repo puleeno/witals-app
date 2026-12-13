@@ -40,20 +40,18 @@ class SubscribeController extends AbstractController
             return Response::json(['error' => 'Email không hợp lệ'], 422);
         }
 
-        $table = $this->table();
         try {
             $db = $this->dbal->database();
-            $exists = $db->select()->from($table)->where('email', $email)->limit(1)->fetchAll();
+            $exists = $db->select()->from('newsletter_subscribers')->where('email', $email)->limit(1)->fetchAll();
             if (!empty($exists)) {
                 return Response::json(['status' => 'exists', 'message' => 'Email đã đăng ký']);
             }
-            $db->insert($table)->values([
+            $db->insert('newsletter_subscribers')->values([
                 'email'      => $email,
                 'name'       => trim((string) ($input['name'] ?? '')) ?: null,
                 'phone'      => trim((string) ($input['phone'] ?? '')),
                 'address'    => trim((string) ($input['address'] ?? '')),
                 'message'    => trim((string) ($input['message'] ?? '')),
-                'thu_tu'     => 0,
                 'created_at' => new \DateTimeImmutable('now'),
             ])->run();
         } catch (\Throwable $e) {
@@ -61,12 +59,5 @@ class SubscribeController extends AbstractController
         }
 
         return Response::json(['status' => 'ok', 'message' => 'Đăng ký thành công']);
-    }
-
-    private function table(): string
-    {
-        $override = $this->app->config('database.tables.newsletter');
-
-        return is_string($override) && $override !== '' ? $override : 'newsletter';
     }
 }

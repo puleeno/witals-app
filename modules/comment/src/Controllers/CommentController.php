@@ -38,35 +38,26 @@ class CommentController extends AbstractController
             return Response::json(['error' => 'Vui lòng nhập nội dung'], 422);
         }
 
-        $table = $this->table();
         try {
-            $this->dbal->database()->insert($table)->values([
-                'comment'    => $comment,
-                'createdate' => time(),
-                'active'     => 0,
-                'thu_tu'     => 0,
-                'name'       => trim((string) ($input['inputname'] ?? $input['name'] ?? '')) ?: null,
-                'email'      => trim((string) ($input['inputemail'] ?? $input['email'] ?? '')) ?: null,
-                'phone'      => trim((string) ($input['inputphone'] ?? $input['phone'] ?? '')) ?: null,
-                'parentid'   => (int) ($input['parentid'] ?? 0) ?: null,
-                'table_name' => (string) ($input['table_name'] ?? 'product'),
-                'id_item'    => (string) ($input['id_item_name'] ?? 'id_product'),
-                'id_value'   => (string) ($input['id_value'] ?? $input['id_product'] ?? '0'),
-                'user_like'  => 0,
-                'star_rate'  => (int) ($input['star_rate'] ?? 3),
-                'id_admin'   => 0,
+            $this->dbal->database()->insert('comments')->values([
+                'body'        => $comment,
+                'created_at'  => date('Y-m-d H:i:s'),
+                'is_active'   => 0,
+                'sort_order'  => 0,
+                'author_name' => trim((string) ($input['inputname'] ?? $input['name'] ?? '')) ?: null,
+                'email'       => trim((string) ($input['inputemail'] ?? $input['email'] ?? '')) ?: null,
+                'phone'       => trim((string) ($input['inputphone'] ?? $input['phone'] ?? '')) ?: null,
+                'parent_id'   => (int) ($input['parentid'] ?? 0) ?: null,
+                'entity_type' => (string) ($input['table_name'] ?? 'product'),
+                'entity_id'   => (int) ($input['id_value'] ?? $input['id_product'] ?? 0),
+                'like_count'  => 0,
+                'rating'      => (int) ($input['star_rate'] ?? 3),
+                'moderated_by' => 0,
             ])->run();
         } catch (\Throwable $e) {
             return Response::json(['error' => 'Không thể gửi bình luận'], 500);
         }
 
         return Response::json(['status' => 'ok', 'message' => 'Đã gửi bình luận']);
-    }
-
-    private function table(): string
-    {
-        $override = $this->app->config('database.tables.comments');
-
-        return is_string($override) && $override !== '' ? $override : 'comments';
     }
 }

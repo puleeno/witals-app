@@ -1,7 +1,7 @@
 {
     "name": "category",
     "version": "1.0.0",
-    "description": "Danh mục (category) — quản lý từ dashboard qua generic CRUD (pk id_category).",
+    "description": "Danh mục (categories) — taxonomy + nav tree, quản lý qua generic CRUD.",
     "type": "data",
     "priority": 44,
     "enabled": true,
@@ -25,25 +25,28 @@
             "icon": "📂"
         },
         "crud": {
-            "table": "category",
-            "pk": "id_category",
+            "table": "categories",
+            "pk": "id",
             "title": "Danh mục",
             "title_field": "name",
             "list_fields": [
                 "name",
                 "url",
-                "active"
+                "data_type",
+                "is_active"
             ],
             "form_fields": [
                 "name",
-                "parentid",
-                "active",
-                "thu_tu",
+                "parent_id",
+                "is_active",
+                "sort_order",
                 "url",
-                "title",
-                "keywords",
-                "description",
                 "data_type",
+                "position",
+                "seo_title",
+                "seo_keywords",
+                "seo_description",
+                "image",
                 "lang"
             ]
         }

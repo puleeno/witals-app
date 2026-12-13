@@ -31,8 +31,9 @@ class ContactController extends AbstractController
     {
         $cat = null;
         try {
-            $rows = $this->dbal->database()->select()->from('category')
+            $rows = $this->dbal->database()->select()->from('categories')
                 ->where('url', 'lien-he/')->limit(1)->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'category');
             $cat = $rows[0] ?? null;
         } catch (\Throwable) {
             $cat = null;
@@ -76,14 +77,15 @@ class ContactController extends AbstractController
             . '<tr><td>Nội dung:</td><td>' . htmlspecialchars($other . ($subject !== '' ? ' (' . $subject . ')' : ''), ENT_QUOTES) . '</td></tr>'
             . '</table>';
 
-        $table = $this->table();
         try {
-            $this->dbal->database()->insert($table)->values([
+            $this->dbal->database()->insert('form_submissions')->values([
+                'form'       => 'contact',
                 'name'       => $title . $fullname,
-                'content'    => $content,
-                'xem'        => 0,
+                'body'       => $content,
+                'is_read'    => 0,
                 'email'      => $email,
-                'createdate' => time(),
+                'status'     => 1,
+                'created_at' => date('Y-m-d H:i:s'),
             ])->run();
         } catch (\Throwable $e) {
             return Response::json(['error' => 'Không thể lưu liên hệ'], 500);
@@ -102,13 +104,6 @@ class ContactController extends AbstractController
         }
 
         return Response::json(['status' => 'ok', 'message' => 'Đã gửi liên hệ']);
-    }
-
-    private function table(): string
-    {
-        $override = $this->app->config('database.tables.contact');
-
-        return is_string($override) && $override !== '' ? $override : 'contact';
     }
 
     /** @param array<string, mixed> $data */

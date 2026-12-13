@@ -29,9 +29,10 @@ class SearchController extends AbstractController
             $like = '%' . $kw . '%';
             $db = $this->dbal->database();
             $rows = $db->query(
-                "SELECT * FROM search_content WHERE (name_unsign LIKE ? OR tags LIKE ?) AND active=1 ORDER BY id_search DESC",
+                "SELECT * FROM search_index WHERE (title_unsign LIKE ? OR tags LIKE ?) AND is_active=1 ORDER BY id DESC",
                 [$like, $like]
             )->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'search_content');
             $ids = [];
             foreach ($rows as $r) {
                 $items[] = $r;
@@ -40,10 +41,10 @@ class SearchController extends AbstractController
             if ($items) {
                 $in = implode(',', $ids);
                 $more = $db->query(
-                    "SELECT * FROM search_content WHERE id_search NOT IN ($in) AND intro_unsign LIKE ? AND active=1 ORDER BY id_search DESC",
+                    "SELECT * FROM search_index WHERE id NOT IN ($in) AND excerpt_unsign LIKE ? AND is_active=1 ORDER BY id DESC",
                     [$like]
                 )->fetchAll();
-                foreach ($more as $r) {
+                foreach (\App\Support\Legacy::mapAll($more, 'search_content') as $r) {
                     $items[] = $r;
                 }
             }

@@ -9,8 +9,8 @@ use Cycle\Database\DatabaseProviderInterface;
 
 /**
  * AutoIndexService — submits URLs to the Google Index API and records the
- * result in the `auto_index` table (name overridable via
- * config('database.tables.auto_index')).
+ * result in the `index_requests` table (name overridable via
+ * config('database.tables.index_requests')).
  *
  * Credentials come from config('services.auto_index.*'):
  *   - service_account_json : path to a Google service-account JSON key
@@ -29,9 +29,9 @@ class AutoIndexService
 
     private function table(): string
     {
-        $override = $this->app->config('database.tables.auto_index');
+        $override = $this->app->config('database.tables.index_requests');
 
-        return is_string($override) && $override !== '' ? $override : 'auto_index';
+        return is_string($override) && $override !== '' ? $override : 'index_requests';
     }
 
     public function isEnabled(): bool
@@ -177,21 +177,21 @@ class AutoIndexService
 
             if (!empty($existing)) {
                 $db->update($table, [
-                    'status'           => $status,
-                    'response'         => $response,
-                    'last_submitted_at'=> $now,
+                    'status'        => $status,
+                    'response'      => $response,
+                    'submitted_at'  => $now,
                 ], ['url' => $url])->run();
 
                 return;
             }
 
             $db->insert($table, [
-                'url'              => $url,
-                'entity_type'      => $entityType ?: null,
-                'entity_id'        => $entityId ?: null,
-                'status'           => $status,
-                'response'         => $response,
-                'last_submitted_at'=> $now,
+                'url'           => $url,
+                'entity_type'   => $entityType ?: null,
+                'entity_id'     => $entityId ?: null,
+                'status'        => $status,
+                'response'      => $response,
+                'submitted_at'  => $now,
             ])->run();
         } catch (\Throwable) {
             // Table missing / DB unavailable — swallow.

@@ -42,30 +42,22 @@ class FaqController extends AbstractController
             return Response::json(['error' => 'Vui lòng nhập câu hỏi'], 422);
         }
 
-        $table = $this->table();
         try {
-            $this->dbal->database()->insert($table)->values([
-                'name'           => $question,
-                'title'          => $question,
-                'content'        => $question,
-                'active'         => 0,
-                'ngay_dang'      => time(),
-                'lang'           => (string) ($input['lang'] ?? ''),
-                'customer_name'  => $name,
-                'customer_phone' => $phone,
-                'customer_email' => $email,
+            $this->dbal->database()->insert('form_submissions')->values([
+                'form'       => 'faq',
+                'name'       => $name,
+                'email'      => $email,
+                'phone'      => $phone,
+                'subject'    => $question,
+                'body'       => $question,
+                'is_read'    => 0,
+                'status'     => 1,
+                'created_at' => date('Y-m-d H:i:s'),
             ])->run();
         } catch (\Throwable $e) {
             return Response::json(['error' => 'Không thể gửi câu hỏi'], 500);
         }
 
         return Response::json(['status' => 'ok', 'message' => 'Đã gửi câu hỏi']);
-    }
-
-    private function table(): string
-    {
-        $override = $this->app->config('database.tables.faq');
-
-        return is_string($override) && $override !== '' ? $override : 'faq';
     }
 }
