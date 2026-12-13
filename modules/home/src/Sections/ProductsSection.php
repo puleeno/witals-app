@@ -27,11 +27,12 @@ class ProductsSection implements SectionInterface
         $items = [];
         try {
             $db = $this->app->make(DatabaseProviderInterface::class)->database();
-            $q = $db->select()->from($this->table('product'))->where('active', 1);
+            $q = $db->select()->from('products')->where('is_active', 1);
             if ($cat > 0) {
-                $q = $q->where('id_category', $cat);
+                $q = $q->where('category_id', $cat);
             }
-            $items = $q->orderBy('thu_tu', 'ASC')->limit($limit > 0 ? $limit : 8)->fetchAll();
+            $items = $q->orderBy('sort_order', 'ASC')->limit($limit > 0 ? $limit : 8)->fetchAll();
+            $items = \App\Support\Legacy::mapAll($items, 'product');
         } catch (\Throwable) {
             $items = [];
         }

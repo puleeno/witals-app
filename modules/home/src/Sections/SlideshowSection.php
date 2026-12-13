@@ -25,16 +25,17 @@ class SlideshowSection implements SectionInterface
         }
         $db = $this->app->make(DatabaseProviderInterface::class)->database();
 
-        // Banner slider dùng table logo (category slideshow) như legacy.
+        // Banner slider dùng bảng banners (category slideshow) như legacy.
         $cat = null;
         try {
-            $rows = $db->select()->from('category')
-                ->where('active', 1)
-                ->where('vitri', 'LIKE', '%:slideshow:%')
-                ->orderBy('thu_tu', 'ASC')
+            $rows = $db->select()->from('categories')
+                ->where('is_active', 1)
+                ->where('position', 'LIKE', '%:slideshow:%')
+                ->orderBy('sort_order', 'ASC')
                 ->orderBy('name', 'ASC')
                 ->limit(1)
                 ->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'category');
             $cat = $rows[0] ?? null;
         } catch (\Throwable) {
             $cat = null;
@@ -43,14 +44,15 @@ class SlideshowSection implements SectionInterface
         $slides = [];
         if ($cat !== null) {
             try {
-                $slides = $db->select()->from('logo')
-                    ->where('active', 1)
+                $slides = $db->select()->from('banners')
+                    ->where('is_active', 1)
                     ->where('image', '!=', '')
-                    ->where('id_category', (int) ($cat['id_category'] ?? 0))
-                    ->orderBy('thu_tu', 'DESC')
-                    ->orderBy('name', 'ASC')
+                    ->where('category_id', (int) ($cat['id_category'] ?? 0))
+                    ->orderBy('sort_order', 'DESC')
+                    ->orderBy('title', 'ASC')
                     ->limit(5)
                     ->fetchAll();
+                $slides = \App\Support\Legacy::mapAll($slides, 'logo');
             } catch (\Throwable) {
                 $slides = [];
             }

@@ -26,11 +26,13 @@ class NewsSection implements SectionInterface
         $items = [];
         try {
             $db = $this->app->make(DatabaseProviderInterface::class)->database();
-            $items = $db->select()->from($this->table('news'))
-                ->where('active', 1)
-                ->orderBy('ngay_dang', 'DESC')
+            $rows = $db->select()->from('content')
+                ->where('type', 'news')
+                ->where('is_active', 1)
+                ->orderBy('published_at', 'DESC')
                 ->limit($limit > 0 ? $limit : 6)
                 ->fetchAll();
+            $items = \App\Support\Legacy::mapAll($rows, 'content');
         } catch (\Throwable) {
             $items = [];
         }

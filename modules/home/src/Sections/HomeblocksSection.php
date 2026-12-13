@@ -82,15 +82,17 @@ class HomeblocksSection implements SectionInterface
         try {
             $sub = $this->subtreeIds($idc, $index);
 
-            return $db->select()->from('product')
-                ->where('id_category', 'IN', $sub)
-                ->orWhere('groupcat', 'LIKE', '%:' . $idc . ':%')
+            $rows = $db->select()->from('products')
+                ->where('category_id', 'IN', $sub)
+                ->orWhere('group_category_ids', 'LIKE', '%:' . $idc . ':%')
                 ->wrapWhere()
-                ->where('active', 1)
-                ->orderBy('thu_tu', 'DESC')
-                ->orderBy('name', 'ASC')
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'DESC')
+                ->orderBy('title', 'ASC')
                 ->limit($limit)
                 ->fetchAll();
+
+            return \App\Support\Legacy::mapAll($rows, 'product');
         } catch (\Throwable) {
             return [];
         }
@@ -107,12 +109,15 @@ class HomeblocksSection implements SectionInterface
         try {
             $sub = $this->subtreeIds($idc, $this->categoryIndex($db));
 
-            return $db->select()->from('service')
-                ->where('id_category', 'IN', $sub)
-                ->where('active', 1)
-                ->orderBy('ngay_dang', 'DESC')
+            $rows = $db->select()->from('content')
+                ->where('type', 'service')
+                ->where('category_id', 'IN', $sub)
+                ->where('is_active', 1)
+                ->orderBy('published_at', 'DESC')
                 ->limit($limit)
                 ->fetchAll();
+
+            return \App\Support\Legacy::mapAll($rows, 'content');
         } catch (\Throwable) {
             return [];
         }
@@ -303,12 +308,12 @@ class HomeblocksSection implements SectionInterface
         return \number_format($n);
     }
 
-    /** settingshow.producthome — số thẻ mỗi khối (live: 8). */
+    /** settingshow.producthome (settings key `site_options`) — số thẻ mỗi khối (live: 8). */
     private function productHomeLimit(\Cycle\Database\Database $db): int
     {
         try {
-            $row = $db->select()->from('settingshow')->where('id', 1)->limit(1)->fetch();
-            $cfg = \json_decode((string) ($row['content'] ?? ''), true);
+            $row = $db->select()->from('settings')->where('name', 'site_options')->limit(1)->fetch();
+            $cfg = \json_decode((string) ($row['value'] ?? ''), true);
             $n = (int) ($cfg['producthome'] ?? 0);
 
             return $n > 0 ? $n : 8;
@@ -327,7 +332,8 @@ class HomeblocksSection implements SectionInterface
         $byId = [];
         $children = [];
         try {
-            $rows = $db->select()->from('category')->fetchAll();
+            $rows = $db->select()->from('categories')->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'category');
             foreach ($rows as $r) {
                 $id = (int) $r['id_category'];
                 $byId[$id] = $r;

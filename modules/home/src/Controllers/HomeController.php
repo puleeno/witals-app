@@ -29,8 +29,9 @@ class HomeController extends AbstractController
 
         // Trang chủ dùng title/description của category gốc (id 46) như live.
         try {
-            $rows = $this->dbal->database()->select()->from('category')
-                ->where('id_category', 46)->limit(1)->fetchAll();
+            $rows = $this->dbal->database()->select()->from('categories')
+                ->where('id', 46)->limit(1)->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'category');
             $cat = $rows[0] ?? null;
         } catch (\Throwable) {
             $cat = null;

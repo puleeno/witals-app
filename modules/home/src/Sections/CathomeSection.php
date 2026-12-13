@@ -41,12 +41,13 @@ class CathomeSection implements SectionInterface
 
         $rows = [];
         try {
-            $rows = $db->select()->from($this->table('category'))
-                ->where('active', 1)
-                ->where('vitri', 'LIKE', '%:cathome:%')
-                ->orderBy('thu_tu', 'ASC')
-                ->orderBy('id_category', 'ASC')
+            $rows = $db->select()->from('categories')
+                ->where('is_active', 1)
+                ->where('position', 'LIKE', '%:cathome:%')
+                ->orderBy('sort_order', 'ASC')
+                ->orderBy('id', 'ASC')
                 ->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'category');
         } catch (\Throwable) {
             $rows = [];
         }
@@ -82,7 +83,8 @@ class CathomeSection implements SectionInterface
     {
         $ids = $this->parentIds($db, $idc);
         $orig = $idc;
-        $all = $db->select()->from($this->table('product'))->where('active', 1)->orderBy('thu_tu', 'ASC')->limit(500)->fetchAll();
+        $all = $db->select()->from('products')->where('is_active', 1)->orderBy('sort_order', 'ASC')->limit(500)->fetchAll();
+        $all = \App\Support\Legacy::mapAll($all, 'product');
         $out = [];
         foreach ($all as $p) {
             $pc = (int) ($p['id_category'] ?? 0);
@@ -100,7 +102,8 @@ class CathomeSection implements SectionInterface
     {
         $ids = $this->parentIds($db, $idc);
         $orig = $idc;
-        $all = $db->select()->from($this->table('news'))->where('active', 1)->orderBy('id_news', 'DESC')->limit(500)->fetchAll();
+        $all = $db->select()->from('content')->where('type', 'news')->where('is_active', 1)->orderBy('id', 'DESC')->limit(500)->fetchAll();
+        $all = \App\Support\Legacy::mapAll($all, 'content');
         $out = [];
         foreach ($all as $n) {
             $nc = (int) ($n['id_category'] ?? 0);
@@ -117,7 +120,12 @@ class CathomeSection implements SectionInterface
     private function videos(\Cycle\Database\Database $db, int $idc): array
     {
         try {
-            return $db->select()->from('video')->where('active', 1)->orderBy('thu_tu', 'DESC')->limit(3)->fetchAll();
+            return $db->select()->from('content')
+                ->where('type', 'video')
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'DESC')
+                ->limit(3)
+                ->fetchAll();
         } catch (\Throwable) {
             return [];
         }
@@ -129,8 +137,8 @@ class CathomeSection implements SectionInterface
         $ids = [$idc];
         $guard = 0;
         while ($guard++ < 10) {
-            $pr = $db->select()->from($this->table('category'))->where('id_category', $idc)->limit(1)->fetchAll();
-            $pid = (int) ($pr[0]['parentid'] ?? 0);
+            $pr = $db->select()->from('categories')->where('id', $idc)->limit(1)->fetchAll();
+            $pid = (int) ($pr[0]['parent_id'] ?? 0);
             if ($pid <= 0 || in_array($pid, $ids, true)) {
                 break;
             }
