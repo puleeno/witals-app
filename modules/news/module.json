@@ -1,7 +1,7 @@
 {
     "name": "news",
     "version": "1.0.0",
-    "description": "Tin tức (news) — public list controller render bằng Stempler + dashboard CRUD.",
+    "description": "Tin tức (content type=news) — list + detail render bằng Stempler; data sống trong bảng `content`.",
     "type": "data",
     "priority": 45,
     "enabled": true,
@@ -27,26 +27,32 @@
             "icon": "📰"
         },
         "crud": {
-            "table": "news",
-            "pk": "id_news",
+            "table": "content",
+            "pk": "id",
             "title": "Tin tức",
-            "title_field": "name",
+            "title_field": "title",
+            "filters": {
+                "type": "news"
+            },
             "list_fields": [
-                "name",
-                "url",
-                "active",
-                "ngay_dang"
-            ],
-            "form_fields": [
-                "name",
                 "title",
                 "url",
-                "active",
-                "intro",
-                "content",
-                "keywords",
-                "description",
-                "image"
+                "is_active",
+                "published_at"
+            ],
+            "form_fields": [
+                "title",
+                "seo_title",
+                "url",
+                "category_id",
+                "is_active",
+                "excerpt",
+                "body",
+                "seo_keywords",
+                "seo_description",
+                "image",
+                "sort_order",
+                "on_home"
             ]
         }
     }

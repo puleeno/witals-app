@@ -25,12 +25,14 @@ class NewsController extends AbstractController
     {
         $items = [];
         try {
-            $items = $this->dbal->database()
-                ->select()->from($this->table())
-                ->where('active', 1)
-                ->orderBy('ngay_dang', 'DESC')
+            $rows = $this->dbal->database()
+                ->select()->from('content')
+                ->where('type', 'news')
+                ->where('is_active', 1)
+                ->orderBy('published_at', 'DESC')
                 ->limit(20)
                 ->fetchAll();
+            $items = \App\Support\Legacy::mapAll($rows, 'content');
         } catch (\Throwable) {
             $items = [];
         }
@@ -56,9 +58,8 @@ class NewsController extends AbstractController
 
     private function table(): string
     {
-        $override = $this->app->config('database.tables.news');
-
-        return is_string($override) && $override !== '' ? $override : 'news';
+        // Bảng `content` (type=news) thay cho legacy `news`
+        return 'content';
     }
 
     /**
@@ -69,13 +70,15 @@ class NewsController extends AbstractController
         $item = null;
         try {
             $db = $this->dbal->database();
-            $table = $this->table();
             if (ctype_digit($id)) {
-                $rows = $db->select()->from($table)->where('id_news', (int) $id)->limit(1)->fetchAll();
+                $rows = $db->select()->from('content')
+                    ->where('type', 'news')->where('id', (int) $id)->limit(1)->fetchAll();
             } else {
                 $slug = rawurldecode($id);
-                $rows = $db->select()->from($table)->where('url', $slug)->limit(1)->fetchAll();
+                $rows = $db->select()->from('content')
+                    ->where('type', 'news')->where('url', $slug)->limit(1)->fetchAll();
             }
+            $rows = \App\Support\Legacy::mapAll($rows, 'content');
             $item = $rows[0] ?? null;
         } catch (\Throwable) {
             $item = null;

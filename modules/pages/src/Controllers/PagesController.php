@@ -70,12 +70,13 @@ class PagesController extends AbstractController
 
         $slug = trim($slug, '/');
         try {
-            $rows = $this->dbal->database()->select()->from('product')
+            $rows = $this->dbal->database()->select()->from('products')
                 ->where('url', $slug)
-                ->where('id_category', (int) $catRow['id_category'])
-                ->where('active', 1)
+                ->where('category_id', (int) ($catRow['id_category'] ?? 0))
+                ->where('is_active', 1)
                 ->limit(1)
                 ->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'product');
         } catch (\Throwable) {
             $rows = [];
         }
@@ -95,17 +96,17 @@ class PagesController extends AbstractController
         $purl = (string) $p['url'];
         $catUrl = (string) $cat['url'];
 
-        // ---- gallery: sys_image (top srcs từ mirror), ORDER BY thu_tu ----
+        // ---- gallery: media (top srcs từ mirror), ORDER BY sort_order ----
         $slides = [];
         $thumbs = [];
         try {
-            $g = $this->dbal->database()->select()->from('sys_image')
-                ->where('table_name', 'product')
-                ->where('id_item', 'id_product')
-                ->where('id_value', (int) $p['id_product'])
-                ->where('active', 1)
-                ->orderBy('thu_tu', 'ASC')
+            $g = $this->dbal->database()->select()->from('media')
+                ->where('entity_type', 'product')
+                ->where('entity_id', (int) ($p['id_product'] ?? 0))
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'ASC')
                 ->fetchAll();
+            $g = \App\Support\Legacy::mapAll($g, 'sys_image');
             foreach ($g as $row) {
                 $src = (string) ($row['image'] ?? '');
                 if ($src === '') {
@@ -154,12 +155,13 @@ class PagesController extends AbstractController
         // ---- related: cùng id_category, thu_tu DESC, name ASC, 8, loại self ----
         $rel = [];
         try {
-            $rel = $this->dbal->database()->select()->from('product')
-                ->where('id_category', $idc)
-                ->where('active', 1)
-                ->orderBy('thu_tu', 'DESC')
-                ->orderBy('name', 'ASC')
+            $rel = $this->dbal->database()->select()->from('products')
+                ->where('category_id', $idc)
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'DESC')
+                ->orderBy('title', 'ASC')
                 ->fetchAll();
+            $rel = \App\Support\Legacy::mapAll($rel, 'product');
         } catch (\Throwable) {
         }
         $cards = [];
@@ -449,8 +451,9 @@ class PagesController extends AbstractController
 
         $url = '/' . trim($alias, '/') . '/';
         try {
-            $rows = $this->dbal->database()->select()->from('category')
-                ->where('url', $url)->where('active', 1)->limit(1)->fetchAll();
+            $rows = $this->dbal->database()->select()->from('categories')
+                ->where('url', $url)->where('is_active', 1)->limit(1)->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'category');
             return $rows[0] ?? null;
         } catch (\Throwable) {
             return null;
@@ -521,14 +524,15 @@ class PagesController extends AbstractController
         $sub = $this->subtreeIds($idc, $index);
         $rows = [];
         try {
-            $rows = $this->dbal->database()->select()->from('product')
-                ->where('id_category', 'IN', $sub)
-                ->orWhere('groupcat', 'LIKE', '%:' . $idc . ':%')
+            $rows = $this->dbal->database()->select()->from('products')
+                ->where('category_id', 'IN', $sub)
+                ->orWhere('group_category_ids', 'LIKE', '%:' . $idc . ':%')
                 ->wrapWhere()
-                ->where('active', 1)
-                ->orderBy('thu_tu', 'DESC')
-                ->orderBy('name', 'ASC')
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'DESC')
+                ->orderBy('title', 'ASC')
                 ->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'product');
         } catch (\Throwable) {
             $rows = [];
         }
@@ -589,14 +593,16 @@ class PagesController extends AbstractController
         $sub = $this->subtreeIds($idc, $index);
 
         try {
-            $rows = $this->dbal->database()->select()->from('news')
-                ->where('id_category', 'IN', $sub)
-                ->orWhere('groupcat', 'LIKE', '%:' . $idc . ':%')
+            $rows = $this->dbal->database()->select()->from('content')
+                ->where('category_id', 'IN', $sub)
+                ->orWhere('group_category_ids', 'LIKE', '%:' . $idc . ':%')
                 ->wrapWhere()
-                ->where('active', 1)
-                ->orderBy('thu_tu', 'DESC')
-                ->orderBy('name', 'ASC')
+                ->where('type', 'news')
+                ->where('is_active', 1)
+                ->orderBy('sort_order', 'DESC')
+                ->orderBy('title', 'ASC')
                 ->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'content');
         } catch (\Throwable) {
             $rows = [];
         }
@@ -665,7 +671,8 @@ class PagesController extends AbstractController
         $byId = [];
         $children = [];
         try {
-            $rows = $this->dbal->database()->select()->from('category')->fetchAll();
+            $rows = $this->dbal->database()->select()->from('categories')->fetchAll();
+            $rows = \App\Support\Legacy::mapAll($rows, 'category');
             foreach ($rows as $r) {
                 $id = (int) $r['id_category'];
                 $byId[$id] = $r;
@@ -864,12 +871,12 @@ class PagesController extends AbstractController
         }
         try {
             $db = $this->dbal->database();
-            $rows = $db->select()->from('category')
-                ->where('active', 1)->where('id_category', $idc)->limit(1)->fetchAll();
+            $rows = $db->select()->from('categories')
+                ->where('is_active', 1)->where('id', $idc)->limit(1)->fetchAll();
             if ($rows === []) {
                 return '';
             }
-            $rs = $rows[0];
+            $rs = \App\Support\Legacy::map($rows[0], 'category');
             $ids[] = $idc;
             $str = "<a href='/" . ltrim((string) ($rs['url'] ?? ''), '/') . "'>"
                 . strip_tags((string) ($rs['name'] ?? '')) . '</a>';
@@ -877,8 +884,8 @@ class PagesController extends AbstractController
             // => đệ quy trả '' → crumb có phần giữa rỗng (vd. binh-hoa-gom-su).
             $pid = (int) ($rs['parentid'] ?? 0);
             if ($pid > 0) {
-                $parents = $db->select()->from('category')
-                    ->where('id_category', $pid)->limit(1)->fetchAll();
+                $parents = $db->select()->from('categories')
+                    ->where('id', $pid)->limit(1)->fetchAll();
                 if ($parents !== []) {
                     $str = $this->crumbCat($pid, $ids)
                         . "&nbsp;<i class='fa fa-angle-right'></i>&nbsp;" . $str;
@@ -912,9 +919,10 @@ class PagesController extends AbstractController
         $active = array_flip($activeIds);
         try {
             $db = $this->dbal->database();
-            $roots = $db->select()->from('category')
-                ->where('active', 1)->where('vitri', 'LIKE', '%:menutop:%')
-                ->orderBy('thu_tu', 'ASC')->orderBy('name', 'ASC')->fetchAll();
+            $roots = $db->select()->from('categories')
+                ->where('is_active', 1)->where('position', 'LIKE', '%:menutop:%')
+                ->orderBy('sort_order', 'ASC')->orderBy('name', 'ASC')->fetchAll();
+            $roots = \App\Support\Legacy::mapAll($roots, 'category');
         } catch (\Throwable) {
             return "\n";
         }
@@ -926,9 +934,10 @@ class PagesController extends AbstractController
                 . '<ul class="menuleft">' . "\n";
 
             try {
-                $children = $db->select()->from('category')
-                    ->where('active', 1)->where('parentid', (int) $root['id_category'])
-                    ->orderBy('thu_tu', 'ASC')->orderBy('name', 'ASC')->fetchAll();
+                $children = $db->select()->from('categories')
+                    ->where('is_active', 1)->where('parent_id', (int) $root['id_category'])
+                    ->orderBy('sort_order', 'ASC')->orderBy('name', 'ASC')->fetchAll();
+                $children = \App\Support\Legacy::mapAll($children, 'category');
             } catch (\Throwable) {
                 $children = [];
             }
@@ -939,9 +948,10 @@ class PagesController extends AbstractController
                 $act = isset($active[$cid]) ? 'actived' : '';
                 $mnu = $mnuMap[$url] ?? $cid;
                 try {
-                    $subs = $db->select()->from('category')
-                        ->where('active', 1)->where('parentid', $cid)
-                        ->orderBy('thu_tu', 'ASC')->orderBy('name', 'ASC')->fetchAll();
+                    $subs = $db->select()->from('categories')
+                        ->where('is_active', 1)->where('parent_id', $cid)
+                        ->orderBy('sort_order', 'ASC')->orderBy('name', 'ASC')->fetchAll();
+                    $subs = \App\Support\Legacy::mapAll($subs, 'category');
                 } catch (\Throwable) {
                     $subs = [];
                 }
@@ -1071,9 +1081,11 @@ HTML;
     private function children(int $idc): array
     {
         try {
-            return $this->dbal->database()->select()->from('category')
-                ->where('parentid', $idc)->where('active', 1)
-                ->orderBy('thu_tu')->fetchAll();
+            $rows = $this->dbal->database()->select()->from('categories')
+                ->where('parent_id', $idc)->where('is_active', 1)
+                ->orderBy('sort_order')->fetchAll();
+
+            return \App\Support\Legacy::mapAll($rows, 'category');
         } catch (\Throwable) {
             return [];
         }

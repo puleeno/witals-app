@@ -45,8 +45,10 @@ class StaticPagesController extends AbstractController
     private function findCategoryByUrl(string $alias): ?array
     {
         $url = trim($alias, '/') . '/';
-        $rows = $this->dbal->database()->select()->from('category')
+        $rows = $this->dbal->database()->select()->from('categories')
             ->where('url', $url)->where('data_type', 'info')->limit(1)->fetchAll();
+        $rows = \App\Support\Legacy::mapAll($rows, 'category');
+
         return $rows[0] ?? null;
     }
 

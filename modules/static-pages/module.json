@@ -1,7 +1,7 @@
 {
     "name": "static-pages",
     "version": "1.0.0",
-    "description": "Trang tĩnh (static pages) — tái dùng category (data_type=info) + bảng info. CRUD dashboard + render frontend thay legacy info.php.",
+    "description": "Trang tĩnh (content type=page) — chính sách/giới thiệu; data trong bảng `content`.",
     "type": "data",
     "priority": 46,
     "enabled": true,
@@ -27,29 +27,30 @@
             "icon": "📄"
         },
         "crud": {
-            "table": "info",
-            "pk": "id_info",
+            "table": "content",
+            "pk": "id",
             "title": "Trang tĩnh",
-            "title_field": "name",
+            "title_field": "title",
+            "filters": {
+                "type": "page"
+            },
             "list_fields": [
-                "name",
-                "url",
-                "id_category",
-                "active",
-                "thu_tu"
-            ],
-            "form_fields": [
-                "name",
                 "title",
                 "url",
-                "id_category",
-                "active",
-                "intro",
-                "content",
-                "keywords",
-                "description",
-                "image",
-                "thu_tu"
+                "category_id",
+                "is_active"
+            ],
+            "form_fields": [
+                "title",
+                "seo_title",
+                "url",
+                "category_id",
+                "is_active",
+                "excerpt",
+                "body",
+                "seo_keywords",
+                "seo_description",
+                "sort_order"
             ]
         }
     }

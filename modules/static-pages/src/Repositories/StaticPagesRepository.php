@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\StaticPages\Repositories;
 
+use App\Support\Legacy;
 use Cycle\Database\DatabaseProviderInterface;
 
 /**
- * StaticPagesRepository — đọc category (data_type=info) + bảng info,
- * render block nội dung trang tĩnh (markup y hệt legacy info.htm).
+ * StaticPagesRepository — đọc categories (data_type=info) + bảng `content`
+ * (type='page', dữ liệu legacy `info`), render block nội dung trang tĩnh
+ * (markup y hệt legacy info.htm).
  */
 final class StaticPagesRepository
 {
@@ -28,8 +30,10 @@ final class StaticPagesRepository
         if ($idc <= 0) {
             return null;
         }
-        $rows = $this->db()->select()->from('category')
-            ->where('id_category', $idc)->limit(1)->fetchAll();
+        $rows = $this->db()->select()->from('categories')
+            ->where('id', $idc)->limit(1)->fetchAll();
+        $rows = Legacy::mapAll($rows, 'category');
+
         return $rows[0] ?? null;
     }
 
@@ -39,8 +43,11 @@ final class StaticPagesRepository
         if ($id <= 0) {
             return null;
         }
-        $rows = $this->db()->select()->from('info')
-            ->where('id_info', $id)->where('active', 1)->limit(1)->fetchAll();
+        $rows = $this->db()->select()->from('content')
+            ->where('id', $id)->where('type', 'page')->where('is_active', 1)
+            ->limit(1)->fetchAll();
+        $rows = Legacy::mapAll($rows, 'content');
+
         return $rows[0] ?? null;
     }
 
@@ -51,16 +58,19 @@ final class StaticPagesRepository
      */
     public function resolveInfo(int $idc): ?array
     {
-        $rows = $this->db()->select()->from('info')
-            ->where('id_category', $idc)->where('active', 1)
-            ->orderBy('thu_tu')->limit(1)->fetchAll();
+        $rows = $this->db()->select()->from('content')
+            ->where('type', 'page')
+            ->where('category_id', $idc)->where('is_active', 1)
+            ->orderBy('sort_order')->limit(1)->fetchAll();
+        $rows = Legacy::mapAll($rows, 'content');
         if ($rows) {
             return $rows[0];
         }
 
-        $children = $this->db()->select()->from('category')
-            ->where('parentid', $idc)->where('active', 1)
-            ->orderBy('thu_tu')->limit(1)->fetchAll();
+        $children = $this->db()->select()->from('categories')
+            ->where('parent_id', $idc)->where('is_active', 1)
+            ->orderBy('sort_order')->limit(1)->fetchAll();
+        $children = Legacy::mapAll($children, 'category');
         if ($children) {
             return $this->resolveInfo((int) $children[0]['id_category']);
         }
@@ -75,23 +85,20 @@ final class StaticPagesRepository
     public function otherArticles(int $idc, int $excludeId): array
     {
         $parentIds = $this->parentIds($idc);
-        $rows = $this->db()->select()->from('info')
-            ->where('active', 1)
-            ->where('id_info', '!=', $excludeId);
 
         $or = [];
         if ($parentIds !== '') {
-            $or[] = 'id_category IN (' . $parentIds . ')';
+            $or[] = 'category_id IN (' . $parentIds . ')';
         }
-        $or[] = "groupcat LIKE '%:" . $idc . ":%'";
+        $or[] = "group_category_ids LIKE '%:" . $idc . ":%'";
 
         // where('col','IN',...) không có; dùng raw condition.
         $cond = '(' . implode(' OR ', $or) . ')';
         $rows = $this->db()->query(
-            'SELECT * FROM info WHERE active=1 AND id_info<>' . $excludeId . ' AND ' . $cond . ' ORDER BY thu_tu ASC, name ASC'
+            "SELECT * FROM content WHERE type='page' AND is_active=1 AND id<>" . $excludeId . ' AND ' . $cond . ' ORDER BY sort_order ASC, title ASC'
         )->fetchAll();
 
-        return $rows;
+        return Legacy::mapAll($rows, 'content');
     }
 
     /** @return string */
@@ -101,12 +108,12 @@ final class StaticPagesRepository
         $seen = [];
         while ($idc > 0 && !isset($seen[$idc])) {
             $seen[$idc] = true;
-            $rows = $this->db()->select()->from('category')
-                ->where('id_category', $idc)->limit(1)->fetchAll();
+            $rows = $this->db()->select()->from('categories')
+                ->where('id', $idc)->limit(1)->fetchAll();
             if (!$rows) {
                 break;
             }
-            $idc = (int) ($rows[0]['parentid'] ?? 0);
+            $idc = (int) ($rows[0]['parent_id'] ?? 0);
             if ($idc > 0) {
                 $ids[] = $idc;
             }
@@ -166,8 +173,8 @@ final class StaticPagesRepository
 
     private function categoryUrl(int $idc): string
     {
-        $rows = $this->db()->select()->from('category')
-            ->where('id_category', $idc)->limit(1)->fetchAll();
+        $rows = $this->db()->select()->from('categories')
+            ->where('id', $idc)->limit(1)->fetchAll();
         return (string) ($rows[0]['url'] ?? '');
     }
 }

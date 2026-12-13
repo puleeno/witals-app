@@ -100,7 +100,7 @@ class RewriteUrlServiceProvider extends ServiceProvider
 
         // category (taxonomy term): stored url IS the full public path.
         $type('category')
-            ->table('category')->pk('id_category')->pathColumn('url')
+            ->table('categories')->pk('id')->pathColumn('url')->activeColumn('is_active')
             ->handler([PagesController::class, 'show'])
             ->format('/{alias}', [PagesController::class, 'show'])
             ->format('/{alias}/', [PagesController::class, 'show'])
@@ -110,8 +110,9 @@ class RewriteUrlServiceProvider extends ServiceProvider
 
         // product: slug inside a category -> category.url + slug.
         $type('product')
-            ->table('product')->pk('id_product')
-            ->slugColumn('url')->category('category', 'id_category')
+            ->table('products')->pk('id')
+            ->slugColumn('url')->category('categories', 'category_id', 'id')
+            ->activeColumn('is_active')
             ->handler([PagesController::class, 'showDetail'])
             ->format('/{cat}/{slug}')
             ->build();
@@ -119,9 +120,11 @@ class RewriteUrlServiceProvider extends ServiceProvider
         // News detail shares the '/{cat}/{slug}' shape with product, so its
         // format is generation-only: tier-2 object resolution routes news
         // objects to NewsController; a generic tier-3 route would be ambiguous.
+        // Bảng `content` gộp news/page/service — không có đụng url khác type.
         $type('news')
-            ->table('news')->pk('id_news')
-            ->slugColumn('url')->category('category', 'id_category')
+            ->table('content')->pk('id')
+            ->slugColumn('url')->category('categories', 'category_id', 'id')
+            ->activeColumn('is_active')
             ->handler([NewsController::class, 'show'])
             ->format('/{cat}/{slug}', null, route: false)
             ->build();
