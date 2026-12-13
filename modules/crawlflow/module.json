@@ -1,0 +1,20 @@
+{
+    "name": "crawlflow",
+    "version": "1.0.0",
+    "description": "Reimplementation of the wp-crawlflow Flow-based crawl tool on the Witals architecture (rake-php core, sitemap/urls.txt sources, worker filtering, html-data-extractor, save processor).",
+    "type": "data",
+    "priority": 50,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\CrawlFlow\\Providers\\CrawlFlowServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\CrawlFlow\\": "src/"
+        }
+    },
+    "provides": [
+        "data.crawlflow"
+    ]
+}
