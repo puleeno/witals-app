@@ -51,11 +51,12 @@ class ModuleCrudController extends AdminController
             return Response::html($this->adminPage('Không tìm thấy', '<p>Module không hợp lệ.</p>'), 404);
         }
 
-        $rows = $this->rows($def['table']);
+        $rows = $this->rows($def['table'], $def['filters'] ?? []);
         $cols = $def['list_fields'];
 
         $imageCol = $this->imageColumn($def);
-        $parentCol = $this->hasColumn($def, 'parentid') ? 'parentid' : null;
+        $parentCol = $this->hasColumn($def, 'parent_id') ? 'parent_id'
+            : ($this->hasColumn($def, 'parentid') ? 'parentid' : null);
         $titleField = (string) ($def['title_field'] ?? ($cols[0] ?? 'name'));
         $depths = $parentCol !== null ? $this->depthMap($rows, $parentCol) : [];
 
@@ -244,6 +245,7 @@ HTML;
             return Response::html('<p>Module không hợp lệ.</p>', 404);
         }
         $data = $this->filterData($def, (array) $request->post());
+        $data = $this->applyFilters($def, $data);
         if ($this->hasColumn($def, 'created_at')) {
             $data['created_at'] = new \DateTimeImmutable('now');
         }
@@ -259,6 +261,7 @@ HTML;
             return Response::html('<p>Module không hợp lệ.</p>', 404);
         }
         $data = $this->filterData($def, (array) $request->post());
+        $data = $this->applyFilters($def, $data);
         if ($this->hasColumn($def, 'updated_at')) {
             $data['updated_at'] = new \DateTimeImmutable('now');
         }
@@ -325,8 +328,10 @@ HTML;
             'table'       => $table,
             'pk'          => (string) ($crud['pk'] ?? 'id'),
             'title'       => (string) ($crud['title'] ?? $meta['admin']['nav']['label'] ?? $module),
+            'title_field' => (string) ($crud['title_field'] ?? ''),
             'list_fields' => $listFields,
             'form_fields' => $crud['form_fields'] ?? null,
+            'filters'     => is_array($crud['filters'] ?? null) ? $crud['filters'] : [],
             'columns'     => $columns,
         ];
     }
@@ -369,6 +374,27 @@ HTML;
             }
         }
 
+        // The module manages a table owned by another module (e.g. news →
+        // content): fall back to the live table columns so the form still
+        // renders every field.
+        try {
+            $inspector = $this->app->make(ModuleSchemaManager::class)->inspector();
+            $live = $inspector->inspect([$logical])[$logical] ?? null;
+            if ($live !== null) {
+                $columns = [];
+                foreach ($live->columns as $column) {
+                    $columns[] = [
+                        'name' => $column->name,
+                        'type' => self::formType($column->type),
+                    ];
+                }
+
+                return $columns;
+            }
+        } catch (\Throwable) {
+            // fall through
+        }
+
         return [];
     }
 
@@ -384,18 +410,54 @@ HTML;
         };
     }
 
-    /** @return array<int, array<string, mixed>> */
-    private function rows(string $table): array
+    /**
+     * Rows for the list view: configured filters (e.g. {type: news}) plus
+     * the legacy ordering column of the table (sort_order → thu_tu → none).
+     *
+     * @param  array<string, mixed> $filters
+     * @return array<int, array<string, mixed>>
+     */
+    private function rows(string $table, array $filters = []): array
     {
-        try {
-            return $this->dbal->database()->select()->from($table)->orderBy('thu_tu', 'ASC')->fetchAll();
-        } catch (\Throwable) {
+        $build = function () use ($table, $filters) {
+            $q = $this->dbal->database()->select()->from($table);
+            foreach ($filters as $col => $value) {
+                $q = $q->where((string) $col, $value);
+            }
+
+            return $q;
+        };
+
+        foreach (['sort_order', 'thu_tu'] as $orderCol) {
             try {
-                return $this->dbal->database()->select()->from($table)->fetchAll();
+                return $build()->orderBy($orderCol, 'ASC')->fetchAll();
             } catch (\Throwable) {
-                return [];
+                // column missing on this table — try the next one
             }
         }
+
+        try {
+            return $build()->fetchAll();
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
+    /**
+     * Inject configured filters into insert/update payloads so every row of
+     * a filtered CRUD (news → content, contact → form_submissions …) keeps
+     * its discriminator value.
+     *
+     * @param  array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    private function applyFilters(array $def, array $data): array
+    {
+        foreach (($def['filters'] ?? []) as $col => $value) {
+            $data[(string) $col] = $value;
+        }
+
+        return $data;
     }
 
     /** @return array<string, mixed>|null */

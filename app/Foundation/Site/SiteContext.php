@@ -31,13 +31,13 @@ class SiteContext
     {
         try {
             foreach ($this->dbal->database()->select()->from('settings')->fetchAll() as $r) {
-                $this->settings[$r['setting_name']] = $r['setting_value'];
+                $this->settings[(string) $r['name']] = (string) $r['value'];
             }
         } catch (\Throwable) {
         }
         try {
-            $rows = $this->dbal->database()->select()->from('settingshow')->limit(1)->fetchAll();
-            $j = json_decode((string) ($rows[0]['content'] ?? ''), true);
+            // legacy `settingshow` (JSON) → settings key `site_options`
+            $j = json_decode((string) ($this->settings['site_options'] ?? ''), true);
             if (is_array($j)) {
                 $this->settingshow = $j;
             }
@@ -118,19 +118,19 @@ class SiteContext
         $row = null;
         try {
             $db = $this->dbal->database();
-            $cats = $db->select()->from('category')
-                ->where('vitri', 'LIKE', '%:logosite:%')
+            $cats = $db->select()->from('categories')
+                ->where('position', 'LIKE', '%:logosite:%')
                 ->fetchAll();
-            $catIds = array_map(static fn ($c) => (int) $c['id_category'], $cats);
+            $catIds = array_map(static fn ($c) => (int) $c['id'], $cats);
             if ($catIds !== []) {
-                $rows = $db->select()->from('logo')
-                    ->where('active', 1)
-                    ->where('id_category', 'IN', $catIds)
-                    ->orderBy('thu_tu', 'ASC')
-                    ->orderBy('name', 'ASC')
+                $rows = $db->select()->from('banners')
+                    ->where('is_active', 1)
+                    ->where('category_id', 'IN', $catIds)
+                    ->orderBy('sort_order', 'ASC')
+                    ->orderBy('title', 'ASC')
                     ->limit(1)
                     ->fetchAll();
-                $row = $rows[0] ?? null;
+                $row = isset($rows[0]) ? \App\Support\Legacy::map($rows[0], 'logo') : null;
             }
         } catch (\Throwable) {
             $row = null;
@@ -155,12 +155,13 @@ class SiteContext
     {
         try {
             $items = $this->dbal->database()
-                ->select()->from('category')
-                ->where('active', 1)
-                ->where('vitri', 'LIKE', '%:menubar:%')
-                ->orderBy('thu_tu', 'ASC')
+                ->select()->from('categories')
+                ->where('is_active', 1)
+                ->where('position', 'LIKE', '%:menubar:%')
+                ->orderBy('sort_order', 'ASC')
                 ->orderBy('name', 'ASC')
                 ->fetchAll();
+            $items = \App\Support\Legacy::mapAll($items, 'category');
         } catch (\Throwable) {
             return '';
         }
@@ -208,12 +209,13 @@ class SiteContext
     {
         try {
             $items = $this->dbal->database()
-                ->select()->from('category')
-                ->where('active', 1)
-                ->where('vitri', 'LIKE', '%:menubar:%')
-                ->orderBy('thu_tu', 'ASC')
+                ->select()->from('categories')
+                ->where('is_active', 1)
+                ->where('position', 'LIKE', '%:menubar:%')
+                ->orderBy('sort_order', 'ASC')
                 ->orderBy('name', 'ASC')
                 ->fetchAll();
+            $items = \App\Support\Legacy::mapAll($items, 'category');
         } catch (\Throwable) {
             return '';
         }
@@ -338,14 +340,14 @@ class SiteContext
         }
         try {
             $rows = $this->dbal->database()
-                ->select()->from('category')
+                ->select()->from('categories')
                 ->where('url', '/' . $seg . '/')
                 ->limit(1)
                 ->fetchAll();
         } catch (\Throwable) {
             return [];
         }
-        $id = (int) ($rows[0]['id_category'] ?? 0);
+        $id = (int) ($rows[0]['id'] ?? 0);
 
         $chain = [];
         $guard = 0;
@@ -353,32 +355,34 @@ class SiteContext
             $chain[] = $id;
             try {
                 $rows = $this->dbal->database()
-                    ->select()->from('category')
-                    ->where('id_category', $id)
+                    ->select()->from('categories')
+                    ->where('id', $id)
                     ->limit(1)
                     ->fetchAll();
             } catch (\Throwable) {
                 break;
             }
-            $id = (int) ($rows[0]['parentid'] ?? 0);
+            $id = (int) ($rows[0]['parent_id'] ?? 0);
         }
 
         return $chain;
     }
 
     /**
-     * Read a row from the `static` table by inwhere + column.
+     * Read a value from the merged `settings` KV table (legacy `static` rows
+     * were stored as a JSON object per key).
      */
     private function staticValue(string $inwhere, string $column): string
     {
         try {
             $rows = $this->dbal->database()
-                ->select()->from('static')
-                ->where('inwhere', $inwhere)
+                ->select()->from('settings')
+                ->where('name', $inwhere)
                 ->limit(1)
                 ->fetchAll();
+            $j = json_decode((string) ($rows[0]['value'] ?? ''), true);
 
-            return (string) ($rows[0][$column] ?? '');
+            return is_array($j) ? (string) ($j[$column] ?? '') : '';
         } catch (\Throwable) {
             return '';
         }
@@ -388,14 +392,16 @@ class SiteContext
     private function menuChildren(int $idc): array
     {
         try {
-            return $this->dbal->database()
-                ->select()->from('category')
-                ->where('active', 1)
-                ->where('parentid', $idc)
-                ->orderBy('thu_tu', 'ASC')
+            $rows = $this->dbal->database()
+                ->select()->from('categories')
+                ->where('is_active', 1)
+                ->where('parent_id', $idc)
+                ->orderBy('sort_order', 'ASC')
                 ->orderBy('name', 'ASC')
                 ->limit(100)
                 ->fetchAll();
+
+            return \App\Support\Legacy::mapAll($rows, 'category');
         } catch (\Throwable) {
             return [];
         }
