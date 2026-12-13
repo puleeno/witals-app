@@ -1,0 +1,52 @@
+{
+    "name": "media",
+    "version": "1.0.0",
+    "description": "Thư viện ảnh đa hình (media) — thay cho legacy sys_image, gắn ảnh vào bất kỳ entity nào.",
+    "type": "data",
+    "priority": 41,
+    "enabled": true,
+    "depends": [],
+    "providers": [],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Media\\": "src/"
+        }
+    },
+    "provides": [
+        "media.data"
+    ],
+    "admin": {
+        "data_type": "Media",
+        "group": "Nội dung",
+        "group_icon": "🖼️",
+        "nav": {
+            "label": "Thư viện ảnh",
+            "url": "/dashboard/media",
+            "icon": "🖼️"
+        },
+        "crud": {
+            "table": "media",
+            "pk": "id",
+            "title": "Thư viện ảnh",
+            "title_field": "title",
+            "list_fields": [
+                "title",
+                "entity_type",
+                "path",
+                "sort_order",
+                "is_active"
+            ],
+            "form_fields": [
+                "entity_type",
+                "entity_id",
+                "category_id",
+                "title",
+                "caption",
+                "path",
+                "type_code",
+                "sort_order",
+                "is_active"
+            ]
+        }
+    }
+}
