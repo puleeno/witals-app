@@ -48,7 +48,7 @@ abstract class AdminController
         $breadcrumbs = $options['breadcrumbs'] ?? [];
 
         $addBtn  = $newUrl
-            ? "<a href=\"{$newUrl}\" class=\"admin-btn admin-btn-primary\">{$newLabel}</a>"
+            ? "<a href=\"{$newUrl}\" class=\"admin-btn admin-btn-primary\">" . AdminIcon::render('plus', 16) . "{$newLabel}</a>"
             : '';
 
         $breadcrumbHtml = '';
@@ -100,8 +100,8 @@ abstract class AdminController
                                 <span class="name">Admin Xanhvina</span>
                                 <span class="role">Quản trị viên</span>
                             </div>
-                            <button class="logout-btn">
-                                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <button class="logout-btn" title="Đăng xuất">
+                                {$this->icon('log-out', 18)}
                             </button>
                         </div>
                     </div>
@@ -113,13 +113,13 @@ abstract class AdminController
                         </div>
                         <div class="header-actions">
                             <div class="header-search">
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                {$this->icon('search', 18)}
                                 <input type="text" placeholder="Tìm kiếm License key, tên khách hàng...">
                             </div>
-                            <div class="header-notif">
-                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <button class="header-notif" title="Thông báo">
+                                {$this->icon('bell', 20)}
                                 <span class="pulse"></span>
-                            </div>
+                            </button>
                             {$addBtn}
                         </div>
                     </header>
@@ -183,7 +183,7 @@ abstract class AdminController
             if (isset($data['url'])) {
                 $active = ($current === $data['url'] || str_starts_with($current, $data['url'] . '?')) ? ' active' : '';
                 $html .= "<a href=\"{$data['url']}\" class=\"admin-nav-item{$active}\">";
-                $html .= "  <span class='nav-icon'>{$data['icon']}</span> <span class='nav-label'>{$data['label']}</span>";
+                $html .= "  <span class='nav-icon'>{$this->icon((string) $data['icon'], 18)}</span> <span class='nav-label'>{$data['label']}</span>";
                 $html .= $this->navBadge($data['badge'] ?? null);
                 $html .= "</a>";
                 continue;
@@ -212,19 +212,19 @@ abstract class AdminController
             
             $html .= "<div class=\"admin-nav-group-wrapper{$openClass}\">";
             $html .= "  <div class=\"admin-nav-item has-children{$activeParentClass}\" data-toggle=\"submenu\">";
-            $html .= "      <span class='nav-icon'>{$data['icon']}</span>";
+            $html .= "      <span class='nav-icon'>{$this->icon((string) $data['icon'], 18)}</span>";
             $html .= "      <span class='nav-label'>{$groupLabel}</span>";
             if ($groupBadge > 0) {
                 $html .= "  <span class='admin-nav-badge'>" . $groupBadge . "</span>";
             }
-            $html .= "      <span class='nav-chevron'><svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg></span>";
+            $html .= "      <span class='nav-chevron'>{$this->icon('chevron-down', 14)}</span>";
             $html .= "  </div>";
             $html .= "  <div class=\"admin-submenu\">";
             
             foreach ($data['children'] as $child) {
                 $childActive = ($current === $child['url'] || str_starts_with($current, $child['url'] . '?')) ? ' active' : '';
                 $html .= "      <a href=\"{$child['url']}\" class=\"admin-submenu-item{$childActive}\">";
-                $html .= "          <span class='sub-icon'>{$child['icon']}</span> <span class='sub-label'>{$child['label']}</span>";
+                $html .= "          <span class='sub-icon'>{$this->icon((string) $child['icon'], 15)}</span> <span class='sub-label'>{$child['label']}</span>";
                 $html .= $this->navBadge($child['badge'] ?? null);
                 $html .= "      </a>";
             }
@@ -269,14 +269,29 @@ abstract class AdminController
     }
 
     // =========================================================================
+    // Icons
+    // =========================================================================
+
+    /**
+     * Inline SVG icon (see AdminIcon). Accepts an icon key or a legacy emoji.
+     */
+    protected function icon(?string $icon, int $size = 18, string $class = ''): string
+    {
+        return AdminIcon::render($icon, $size, $class);
+    }
+
+    // =========================================================================
     // Notices
     // =========================================================================
 
     protected function notice(string $message, string $type = 'info'): string
     {
-        $icons = ['success' => '✅', 'error' => '❌', 'warning' => '⚠️', 'info' => 'ℹ️'];
-        $icon  = $icons[$type] ?? 'ℹ️';
-        return "<div class=\"admin-notice admin-notice-{$type}\">{$icon} {$message}</div>";
+        $icons = ['success' => 'check-circle', 'error' => 'x-circle', 'warning' => 'alert-triangle', 'info' => 'info'];
+        $icon  = $icons[$type] ?? 'info';
+
+        return "<div class=\"admin-notice admin-notice-{$type}\">"
+            . AdminIcon::render($icon, 18, 'notice-icon')
+            . " <span>{$message}</span></div>";
     }
 
     // =========================================================================
@@ -470,7 +485,9 @@ HTML;
         .admin-nav-item:hover { background: rgba(0,0,0,0.04); color: var(--ant-text); }
         .admin-nav-item.active { background: #e6f4ff; color: var(--ant-primary); font-weight: 600; }
         .active-parent { color: var(--ant-text) !important; }
-        .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+        .nav-icon { width: 24px; display: inline-flex; align-items: center; justify-content: center; color: var(--ant-text-tertiary); transition: color .2s; flex-shrink: 0; }
+        .admin-nav-item:hover .nav-icon { color: var(--ant-text-secondary); }
+        .admin-nav-item.active .nav-icon, .active-parent .nav-icon { color: var(--ant-primary); }
         .nav-chevron { margin-left: auto; opacity: .5; transition: transform .2s; }
         .is-open .nav-chevron { transform: rotate(180deg); }
         .admin-submenu { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
@@ -478,7 +495,9 @@ HTML;
         .admin-submenu-item { display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 38px; border-radius: var(--ant-radius); color: var(--ant-text-secondary); font-size: 13.5px; transition: all .2s; }
         .admin-submenu-item:hover { background: rgba(0,0,0,0.04); color: var(--ant-text); }
         .admin-submenu-item.active { color: var(--ant-primary); background: #e6f4ff; font-weight: 600; }
-        .sub-icon { width: 18px; text-align: center; opacity: .8; }
+        .sub-icon { width: 20px; display: inline-flex; align-items: center; justify-content: center; color: var(--ant-text-tertiary); flex-shrink: 0; }
+        .admin-submenu-item:hover .sub-icon { color: var(--ant-text-secondary); }
+        .admin-submenu-item.active .sub-icon { color: var(--ant-primary); }
         .admin-nav-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #ff4d4f; color: #fff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
         .sidebar-footer { padding: 16px; border-top: 1px solid var(--ant-border-secondary); }
         .nav-user-profile { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--ant-radius); background: var(--ant-bg); }
@@ -500,8 +519,9 @@ HTML;
         .header-search svg { position: absolute; left: 12px; color: var(--ant-text-tertiary); }
         .header-search input { width: 260px; background: var(--ant-bg); border: 1px solid var(--ant-border); border-radius: var(--ant-radius); padding: 8px 12px 8px 38px; color: var(--ant-text); outline: none; transition: all .2s; }
         .header-search input:focus { border-color: var(--ant-primary); box-shadow: 0 0 0 2px rgba(22,119,255,0.1); background: #fff; }
-        .header-notif { position: relative; color: var(--ant-text-secondary); cursor: pointer; }
-        .header-notif .pulse { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--ant-error); border-radius: 50%; border: 2px solid #fff; }
+        .header-notif { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: none; border-radius: 10px; background: transparent; color: var(--ant-text-secondary); cursor: pointer; transition: all .2s; }
+        .header-notif:hover { background: rgba(0,0,0,0.05); color: var(--ant-text); }
+        .header-notif .pulse { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; background: var(--ant-error); border-radius: 50%; border: 2px solid #fff; }
         .admin-content-area { padding: 24px 32px; }
         .page-title { font-size: 20px; font-weight: 600; margin-bottom: 20px; color: var(--ant-text); }
         .section-title { font-size: 16px; font-weight: 600; margin: 24px 0 16px; }
@@ -518,25 +538,47 @@ HTML;
 
         /* Cards */
         .admin-card { background: var(--ant-bg-container); border-radius: var(--ant-radius-lg); box-shadow: var(--shadow-card); margin-bottom: 20px; overflow: hidden; }
-        .admin-card-header { padding: 16px 24px; border-bottom: 1px solid var(--ant-border-secondary); }
+        .admin-card-header { padding: 16px 24px; border-bottom: 1px solid var(--ant-border-secondary); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
         .admin-card-title { font-size: 16px; font-weight: 600; margin: 0; }
         .admin-card-body { padding: 24px; }
 
         /* Dashboard stat cards */
-        .admin-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
-        .admin-stat-card { background: var(--ant-bg-container); border-radius: var(--ant-radius-lg); box-shadow: var(--shadow-card); padding: 20px 24px; display: flex; align-items: center; gap: 16px; }
-        .stat-icon { width: 48px; height: 48px; border-radius: 12px; background: #e6f4ff; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-        .stat-value { font-size: 24px; font-weight: 700; line-height: 1.2; }
+        .admin-dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 20px; }
+        .admin-stat-card { position: relative; background: var(--ant-bg-container); border-radius: var(--ant-radius-lg); box-shadow: var(--shadow-card); padding: 20px 22px; display: flex; align-items: center; gap: 16px; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; }
+        .admin-stat-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--stat-accent, var(--ant-primary)); }
+        .admin-stat-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgba(15,23,42,.35); }
+        .stat-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--stat-accent, var(--ant-primary)); background: var(--stat-accent-soft, #e8f1ff); }
+        .stat-icon svg { width: 24px; height: 24px; }
+        .stat-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .stat-value { font-size: 25px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .stat-label { font-size: 13px; color: var(--ant-text-secondary); }
+        .stat-tone-blue { --stat-accent: #1677ff; --stat-accent-soft: #e8f1ff; }
+        .stat-tone-violet { --stat-accent: #7c3aed; --stat-accent-soft: #f2ecff; }
+        .stat-tone-green { --stat-accent: #12a150; --stat-accent-soft: #e6f8ef; }
+        .stat-tone-amber { --stat-accent: #d98207; --stat-accent-soft: #fff3e0; }
 
         /* Tables */
         .admin-table-wrap { background: var(--ant-bg-container); border-radius: var(--ant-radius-lg); box-shadow: var(--shadow-card); overflow: auto; }
         .admin-table { width: 100%; border-collapse: collapse; }
-        .admin-table th { text-align: left; padding: 12px 16px; background: var(--ant-bg); font-weight: 600; font-size: 13px; color: var(--ant-text-secondary); border-bottom: 1px solid var(--ant-border-secondary); white-space: nowrap; }
+        .admin-table th { text-align: left; padding: 12px 16px; background: var(--ant-bg); font-weight: 600; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ant-text-tertiary); border-bottom: 1px solid var(--ant-border-secondary); white-space: nowrap; }
         .admin-table td { padding: 12px 16px; border-bottom: 1px solid var(--ant-border-secondary); }
-        .admin-table tbody tr:hover { background: var(--ant-bg); }
+        .admin-table tbody tr:last-child td { border-bottom: none; }
+        .admin-table tbody tr { transition: background .15s; }
+        .admin-table tbody tr:hover { background: #fafcff; }
         .admin-row-actions { display: flex; gap: 8px; }
+        .admin-cell-actions { width: 1%; white-space: nowrap; text-align: right; }
         .admin-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--ant-border-secondary); background: var(--ant-bg); display: block; }
+
+        /* Status badges */
+        .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.6; border: 1px solid transparent; }
+        .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        .badge-success { background: #eaf8ef; color: #0f8a44; border-color: #c2e8d3; }
+        .badge-muted { background: #eef2f7; color: #5b6b7f; border-color: #dce4ee; }
+        .badge-info { background: #e8f1ff; color: #1568d8; border-color: #c6defb; }
+
+        /* Compact icon action button */
+        .admin-btn-icon { width: 34px; height: 34px; padding: 0; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ant-border); background: #fff; color: var(--ant-text-secondary); cursor: pointer; transition: all .2s; }
+        .admin-btn-icon:hover { border-color: var(--ant-primary); color: var(--ant-primary); background: #f0f7ff; }
 
         /* Forms */
         .admin-form { display: flex; flex-direction: column; gap: 16px; }
@@ -552,7 +594,8 @@ HTML;
         .admin-form-actions, .admin-submit-bar { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
 
         /* Notices */
-        .admin-notice { padding: 10px 16px; border-radius: var(--ant-radius); margin-bottom: 16px; font-weight: 500; border: 1px solid; }
+        .admin-notice { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--ant-radius); margin-bottom: 16px; font-weight: 500; border: 1px solid; }
+        .admin-notice .notice-icon { flex-shrink: 0; }
         .admin-notice-success { background: #f6ffed; border-color: #b7eb8f; color: #389e0d; }
         .admin-notice-error { background: #fff2f0; border-color: #ffccc7; color: #cf1322; }
         .admin-notice-warning { background: #fffbe6; border-color: #ffe58f; color: #d48806; }
