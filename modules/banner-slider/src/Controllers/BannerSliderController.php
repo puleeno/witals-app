@@ -429,7 +429,7 @@ class BannerSliderController extends AdminController
     {
         $content = $this->render('banner-slider/list', ['rows' => $this->all()]);
 
-        return Response::html($this->adminPage('Banner Slider', $content, [
+        return Response::html($this->adminPage('Slider builder', $content, [
             'new_url'   => '/dashboard/banner-slider/create',
             'new_label' => 'Thêm slide',
         ]));
@@ -445,7 +445,7 @@ class BannerSliderController extends AdminController
         ]);
 
         return Response::html($this->adminPage('Thêm slide', $content, $this->builderAssets() + [
-            'breadcrumbs' => ['Banner Slider' => '/dashboard/banner-slider', 'Tạo mới' => ''],
+            'breadcrumbs' => ['Slider builder' => '/dashboard/banner-slider', 'Tạo mới' => ''],
         ]));
     }
 
@@ -463,7 +463,7 @@ class BannerSliderController extends AdminController
             'seed'  => $seed === null ? null : $this->encodeSeed($seed),
         ]);
         return Response::html($this->adminPage('Sửa slider', $content, $this->builderAssets() + [
-            'breadcrumbs' => ['Banner Slider' => '/dashboard/banner-slider', (string) ($row['name'] ?? '') => ''],
+            'breadcrumbs' => ['Slider builder' => '/dashboard/banner-slider', (string) ($row['name'] ?? '') => ''],
         ]));
     }
 
@@ -502,7 +502,7 @@ class BannerSliderController extends AdminController
                 'Lỗi',
                 '<p>Không nhận được cấu hình từ builder. Hãy kiểm tra trình duyệt (JavaScript) rồi thử lại.</p>'
                 . '<p><a class="admin-btn" href="/dashboard/banner-slider">Quay lại</a></p>',
-                ['breadcrumbs' => ['Banner Slider' => '/dashboard/banner-slider', 'Lỗi' => '']]
+                ['breadcrumbs' => ['Slider builder' => '/dashboard/banner-slider', 'Lỗi' => '']]
             ), 400);
         }
 

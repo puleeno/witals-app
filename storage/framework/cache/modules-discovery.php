@@ -56,7 +56,7 @@
       'type' => 'data',
       'priority' => 5,
       'enabled' => true,
-      'description' => 'Banner slider trang chủ — CRUD slide trên table logo (category slideshow) như legacy, render Swiper.',
+      'description' => 'Slider builder — CRUD nhiều slider (bảng sliders + slider_slides), nhúng vào trang con qua token [slider:slug].',
       'namespace' => '',
       'entry' => 'Module.php',
       'providers' => 
@@ -99,14 +99,11 @@
       ),
       'admin' => 
       array (
-        'data_type' => 'Nội dung',
-        'group' => 'Nội dung',
-        'group_icon' => '📄',
         'nav' => 
         array (
-          'label' => 'Banner Slider',
+          'label' => 'Slider builder',
           'url' => '/dashboard/banner-slider',
-          'icon' => '🖼️',
+          'icon' => '🎞️',
         ),
       ),
       '_type' => 'data',
