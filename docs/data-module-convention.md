@@ -10,7 +10,7 @@ Một module có thể đảm nhận trọn vẹn một feature:
 
 | Thành phần | Vai trò | Khai báo |
 |------------|---------|----------|
-| `schema.json` | Bảng dữ liệu (tự tạo/đồng bộ) | bắt buộc nếu có data |
+| `schema.php` | Bảng dữ liệu (tự tạo/đồng bộ) | bắt buộc nếu có data |
 | `admin` block | CRUD + nav trên dashboard | trong `module.json` |
 | Controller + routes | **Thay thế trang/route legacy** | provider hoặc `module.json.routes` |
 | Hooks (`render.head`...) | Nhúng vào trang khác | `ModuleContext` |
@@ -23,14 +23,14 @@ Khi `/legacy` bị gỡ, mọi URL public sẽ do controller của module phục
 ```
 modules/<name>/
 ├── module.json                       # khai báo + admin block + providers
-├── schema.json                       # bảng dữ liệu
+├── schema.php                        # bảng dữ liệu (Schema::make + TableDefinition)
 └── src/
     ├── Providers/<Name>ServiceProvider.php   # đăng ký route public (thay legacy)
     └── Controllers/<Name>Controller.php      # controller public
 ```
 
 Nếu **chỉ cần quản lý data** (không có route public riêng): bỏ `providers`,
-chỉ cần `module.json` (có `admin.crud`) + `schema.json` — CRUD tự sinh.
+chỉ cần `module.json` (có `admin.crud`) + `schema.php` — CRUD tự sinh.
 
 ## 2. module.json
 
@@ -57,39 +57,41 @@ chỉ cần `module.json` (có `admin.crud`) + `schema.json` — CRUD tự sinh.
 
 - `admin.group`: nhóm nav trên dashboard (gộp theo tên). Bỏ trống → link top-level.
 - `admin.nav`: item menu (label, url, icon).
-- `admin.crud.table`: tên **logical** của bảng (đặt trong `schema.json`).
+- `admin.crud.table`: tên **bảng** (khớp `->table(...)` trong `schema.php`).
   Có thể override tên vật lý qua config `database.tables.<table>`.
-- `admin.crud.pk`: tên cột khoá chính (mặc định `id`). Bảng legacy hay dùng
-  `id_product`, `id_news`, `id_category`... — khai báo đúng để CRUD chạy.
+- `admin.crud.pk`: tên cột khoá chính (mặc định `id`) — bảng chuẩn hoá đều dùng `id`.
+- `admin.crud.filters` (tuỳ chọn): object {cột: giá trị} lọc + luôn ghi kèm
+  khi thêm/sửa (vd `{ "type": "news" }` cho CRUD trên bảng gộp `content`,
+  `{ "form": "contact" }` cho `form_submissions`).
 - `admin.crud.list_fields`: các cột hiển thị ở màn list.
 - `admin.crud.form_fields` (tuỳ chọn): giới hạn trường trong form thêm/sửa
   (mặc định mọi cột trừ khoá chính + created_at/updated_at).
 
-## 3. schema.json
+## 3. schema.php
 
-Khai báo bảng theo format của `ModuleSchemaManager`:
+Khai báo bảng bằng builder PHP của `App\Foundation\Schema\Schema`:
 
-```json
-{
-  "version": "1.0.0",
-  "tables": [
-    {
-      "name": "newsletter_subscribers",
-      "columns": [
-        { "name": "id",         "type": "primary" },
-        { "name": "email",      "type": "string", "size": 255, "nullable": false },
-        { "name": "name",       "type": "string", "size": 255, "nullable": true },
-        { "name": "created_at", "type": "datetime", "nullable": true }
-      ],
-      "indexes": [
-        { "name": "uq_email", "columns": ["email"], "unique": true }
-      ]
-    }
-  ]
-}
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Foundation\Schema\Schema;
+use App\Foundation\Schema\TableDefinition;
+
+return Schema::make('newsletter')
+    ->version('1.0.0')
+    ->table('newsletter_subscribers', function (TableDefinition $t): void {
+        $t->id('id');
+        $t->string('email', 255);
+        $t->string('name', 255)->nullable();
+        $t->datetime('created_at')->nullable();
+        $t->unique(['email']);
+    });
 ```
 
-Bảng được **tự tạo/đồng bộ** khi khởi động (chỉ chạy khi hash schema đổi).
+Bảng được **tự tạo** bởi `php witals schema:sync` (chỉ tạo bảng thiếu;
+`schema:status` / `schema:diff` để xem drift).
 
 ## 4. Route tự sinh (không cần code)
 
@@ -103,17 +105,23 @@ Bảng được **tự tạo/đồng bộ** khi khởi động (chỉ chạy khi
 | POST | `/dashboard/{module}/{id}/delete` | Xóa |
 | GET  | `/api/{module}` | JSON list |
 
-Form thêm/sửa được sinh tự động từ cột trong `schema.json`
+Form thêm/sửa được sinh tự động từ cột trong `schema.php`
 (bỏ qua `id`, `created_at`, `updated_at`).
 
 ## 5. Khi module-hoá feature từ web cũ
 
-- **Bảng legacy đã tồn tại** (vd `newsletter`, `product`, `article`):
-  khai báo `schema.json` **mirror đúng schema legacy** (đủ cột NOT NULL) để
-  `ModuleSchemaManager` không phá dữ liệu cũ, và form CRUD có đủ trường.
-  - *Lưu ý:* tránh trùng tên với bảng legacy nếu module cần schema riêng —
-    đặt tên khác hoặc dùng override `database.tables.<logical>`.
-- **Dữ liệu mới**: đặt tên bảng riêng, khai báo tự do.
+- **Bảng đã chuẩn hoá** (post-redesign, xem `docs/database-redesign.md`):
+  toàn bộ schema dùng tên bảng/cột tiếng Anh số nhiều (`categories`,
+  `content`, `products`, `media`, `settings`, `banners`, `form_submissions`,
+  `newsletter_subscribers`, `comments`, `orders`, `search_index`,
+  `seo_meta`, `index_requests`, `url_rewrites`, `users`). **Không** đặt tên
+  trùng bảng legacy — mọi bảng legacy đã bị xoá khỏi DB.
+- **Query theo tên mới, trả row legacy cho view**: logic/controller viết
+  query bằng tên bảng/cột mới rồi bọc fetch bằng
+  `\App\Support\Legacy::map($row, $source)` / `mapAll(...)` để controller
+  logic và Stempler view đọc đúng key legacy (`id_category`, `thu_tu`,
+  `name`, `intro`, `price`…) → markup giữ nguyên 100%.
+- **Dữ liệu mới**: đặt tên bảng riêng, khai báo trong `schema.php`.
 - **Controller thay legacy**: đăng ký route public trong provider của module
   (vd `POST /newsletter/subscribe`). Witals router được ưu tiên hơn fallback
   `legacy/site.php`, nên route mới sẽ thay thế hành vi legacy.
