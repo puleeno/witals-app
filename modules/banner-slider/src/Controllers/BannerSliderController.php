@@ -10,28 +10,26 @@ use Witals\Framework\Http\Request;
 use Witals\Framework\Http\Response;
 
 /**
- * Banner slider admin.
+ * Slider builder admin — multi-slider trên bảng mới.
  *
- * The editor UI is the slider-builder workspace (ComposeBuilder +
- * FrontendPreview), but the data model stays the legacy `logo` table:
+ * Data model:
  *
- *   slide  (SlideItem)  →  1 row in `logo` (category = slideshow)
- *     imageUrl  → logo.image
- *     ctaHref   → logo.link
- *     headline  → logo.name
- *     position  → logo.thu_tu (10, 20, 30 …)
- *     everything else (alt, kicker, description, kind, align …) → logo.comment (JSON)
- *     logo.id_logo is carried in the posted config as `logoId` so reorder /
- *     insert / delete can be synced back safely. logo.active is never touched
- *     by the builder (use the list toggle).
+ *   slider  →  1 row trong `sliders`
+ *     name / slug            → sliders.name / sliders.slug
+ *     layout, transition …   → sliders.config (JSON SliderConfig, không có slides)
+ *     is_active              → toggle từ list
  *
- *   slider-level config (layout, transition, autoplay …) → `banner_slider` row 1.
+ *   slide   →  1 row trong `slider_slides`
+ *     SlideItem JSON đầy đủ → slider_slides.config
+ *     thứ tự hiển thị        → slider_slides.sort_order (ASC: 10, 20, 30 …)
+ *
+ * Builder UI (ComposeBuilder + FrontendPreview) giữ nguyên contract:
+ * seed = SliderConfig + slides qua <script id="bsSeed">, submit = JSON trong
+ * input[name=config] (#bsConfig) → controller parse và ghi xuống 2 bảng.
+ * Token nhúng frontend: [slider:slug].
  */
 class BannerSliderController extends AdminController
 {
-    /** banner_slider row holding the slider-level (non-slide) config. */
-    private const CONFIG_ROW = 1;
-
     private const KINDS = ['hero', 'split', 'promo', 'video', 'testimonial', 'image-only'];
     private const ALIGNMENTS = ['left', 'center', 'right'];
     private const FOCALS = ['center', 'top', 'bottom', 'left', 'right'];
@@ -67,55 +65,6 @@ class BannerSliderController extends AdminController
         ];
     }
 
-    // =========================================================================
-    // Legacy data access (logo / slideshow category)
-    // =========================================================================
-
-    private function catId(): int
-    {
-        try {
-            $rows = $this->db()->select()->from('categories')
-                ->where('position', 'LIKE', '%:slideshow:%')
-                ->where('is_active', 1)
-                ->orderBy('sort_order', 'ASC')
-                ->limit(1)
-                ->fetchAll();
-
-            return (int) ($rows[0]['id'] ?? 3);
-        } catch (\Throwable) {
-            return 3;
-        }
-    }
-
-    /** @return array<int, array<string, mixed>> */
-    private function all(): array
-    {
-        try {
-            $rows = $this->db()->select()->from('banners')
-                ->where('category_id', $this->catId())
-                ->orderBy('sort_order', 'ASC')
-                ->orderBy('id', 'ASC')
-                ->fetchAll();
-
-            return \App\Support\Legacy::mapAll($rows, 'logo');
-        } catch (\Throwable) {
-            return [];
-        }
-    }
-
-    private function find(int $id): ?array
-    {
-        try {
-            $rows = $this->db()->select()->from('banners')
-                ->where('id', $id)->limit(1)->fetchAll();
-            $rows = \App\Support\Legacy::mapAll($rows, 'logo');
-
-            return $rows[0] ?? null;
-        } catch (\Throwable) {
-            return null;
-        }
-    }
-
     private function render(string $view, array $data): string
     {
         $factory = $this->app->make(\Witals\Framework\Contracts\View\Factory::class);
@@ -124,15 +73,112 @@ class BannerSliderController extends AdminController
     }
 
     // =========================================================================
-    // Slider-level config (banner_slider row 1)
+    // sliders / slider_slides access
+    // =========================================================================
+
+    /** @return array<int, array<string, mixed>> */
+    private function allSliders(): array
+    {
+        try {
+            $rows = $this->db()->select()->from('sliders')->orderBy('id', 'ASC')->fetchAll();
+        } catch (\Throwable) {
+            return [];
+        }
+
+        $counts = [];
+        try {
+            foreach ($this->db()->select()->from('slider_slides')->fetchAll() as $slide) {
+                $sid = (int) ($slide['slider_id'] ?? 0);
+                $counts[$sid] = ($counts[$sid] ?? 0) + 1;
+            }
+        } catch (\Throwable) {
+        }
+
+        foreach ($rows as $i => $row) {
+            $rows[$i]['slide_count'] = $counts[(int) $row['id']] ?? 0;
+        }
+
+        return $rows;
+    }
+
+    private function findSlider(int $id): ?array
+    {
+        try {
+            $rows = $this->db()->select()->from('sliders')->where('id', $id)->limit(1)->fetchAll();
+
+            return $rows[0] ?? null;
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /** @return array<int, array<string, mixed>> SlideItem đã decode, thứ tự ASC */
+    private function slidesOf(int $sliderId): array
+    {
+        try {
+            $rows = $this->db()->select()->from('slider_slides')
+                ->where('slider_id', $sliderId)
+                ->orderBy('sort_order', 'ASC')
+                ->orderBy('id', 'ASC')
+                ->fetchAll();
+        } catch (\Throwable) {
+            return [];
+        }
+
+        $out = [];
+        foreach ($rows as $row) {
+            $decoded = json_decode((string) ($row['config'] ?? ''), true);
+            if (is_array($decoded) && $decoded !== []) {
+                $decoded['_rowId'] = (int) $row['id'];
+                $decoded['_active'] = (int) ($row['is_active'] ?? 1);
+                $out[] = $decoded;
+            }
+        }
+
+        return $out;
+    }
+
+    private function slugTaken(string $slug, int $exceptId): bool
+    {
+        try {
+            $rows = $this->db()->select()->from('sliders')->where('slug', $slug)->limit(5)->fetchAll();
+            foreach ($rows as $row) {
+                if ((int) $row['id'] !== $exceptId) {
+                    return true;
+                }
+            }
+        } catch (\Throwable) {
+        }
+
+        return false;
+    }
+
+    private function slugify(string $text): string
+    {
+        $text = trim($text);
+        if ($text !== '' && function_exists('iconv')) {
+            $ascii = @iconv('UTF-8', 'ASCII//TRANSLIT//', $text);
+            if (is_string($ascii) && trim($ascii, '? ') !== '') {
+                $text = $ascii;
+            }
+        }
+        $text = strtolower($text);
+        $text = preg_replace('/[^a-z0-9]+/', '-', $text) ?? '';
+        $text = trim($text, '-');
+
+        return $text !== '' ? $text : 'slider-' . date('YmdHis');
+    }
+
+    // =========================================================================
+    // Slider-level config (sliders.config)
     // =========================================================================
 
     /** @return array<string, mixed> */
     private function sliderDefaults(): array
     {
         return [
-            'id'              => 'homepage-slider',
-            'title'           => 'Homepage Slideshow',
+            'id'              => 'slider',
+            'title'           => 'Slider',
             'layout'          => 'hero',
             'aspectRatio'     => '16/9',
             'transition'      => 'parallax',
@@ -146,24 +192,6 @@ class BannerSliderController extends AdminController
             'showThumbnails'  => true,
             'showProgress'    => true,
         ];
-    }
-
-    /** @return array<string, mixed> */
-    private function storedSliderConfig(): array
-    {
-        try {
-            $rows = $this->db()->select()->from('settings')
-                ->where('name', 'slideshow')->limit(1)->fetchAll();
-            $decoded = json_decode((string) ($rows[0]['value'] ?? ''), true);
-            if (is_array($decoded)) {
-                unset($decoded['slides']);
-
-                return $decoded;
-            }
-        } catch (\Throwable) {
-        }
-
-        return [];
     }
 
     /**
@@ -205,30 +233,8 @@ class BannerSliderController extends AdminController
         return $out;
     }
 
-    private function saveSliderConfig(array $cfg): void
-    {
-        $config = $this->normalizeSliderConfig($cfg);
-        unset($config['slides']);
-        $json = json_encode($config, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-
-        $db = $this->db();
-        $rows = $db->select()->from('settings')->where('name', 'slideshow')->limit(1)->fetchAll();
-        if ($rows === []) {
-            $db->insert()->into('settings')->values([
-                'name'       => 'slideshow',
-                'value'      => $json,
-                'updated_at' => date('Y-m-d H:i:s'),
-            ])->run();
-        } else {
-            $db->update()->in('settings')->where('name', 'slideshow')->values([
-                'value'      => $json,
-                'updated_at' => date('Y-m-d H:i:s'),
-            ])->run();
-        }
-    }
-
     // =========================================================================
-    // Slide mapping (SlideItem ⇄ logo row)
+    // Slide normalization (SlideItem)
     // =========================================================================
 
     /**
@@ -265,158 +271,100 @@ class BannerSliderController extends AdminController
                 $out[$key] = $s[$key];
             }
         }
-        if (isset($s['logoId']) && (int) $s['logoId'] > 0) {
-            $out['logoId'] = (int) $s['logoId'];
-        }
 
         return $out;
     }
 
     /**
-     * Rebuild a full SlideItem from a legacy `logo` row.
+     * Build the config seed for the workspace: SliderConfig + slides của
+     * đúng slider đó. Slide rỗng → seed vẫn trả về (canvas trống, không
+     * fallback demo config).
      *
-     * @param  array<string, mixed> $row
-     * @return array<string, mixed>
+     * @return array<string, mixed>|null null khi không tìm thấy slider
      */
-    private function slideFromRow(array $row, int $i): array
+    private function buildSeed(int $sliderId): ?array
     {
-        $stored = [];
-        $raw = trim((string) ($row['comment'] ?? ''));
-        if ($raw !== '' && str_starts_with($raw, '{')) {
-            $decoded = json_decode($raw, true);
-            if (is_array($decoded)) {
-                $stored = $decoded;
-            }
-        }
-
-        $name = (string) ($row['name'] ?? '');
-        $base = [
-            'kind'           => 'hero',
-            'imageUrl'       => (string) ($row['image'] ?? ''),
-            'alt'            => $name,
-            'kicker'         => '',
-            'headline'       => $name,
-            'description'    => '',
-            'ctaLabel'       => '',
-            'ctaHref'        => (string) ($row['link'] ?? ''),
-            'align'          => 'left',
-            'focalPoint'     => 'center',
-            'layerAnimation' => 'rise',
-            'scrimStrength'  => 50,
-        ];
-
-        $merged = array_merge($base, $stored);
-
-        // The mapped columns are authoritative for the legacy fields.
-        $merged['imageUrl'] = (string) ($row['image'] ?? '');
-        $merged['ctaHref']  = (string) ($row['link'] ?? '');
-        if (trim((string) ($merged['headline'] ?? '')) === '') {
-            $merged['headline'] = $name;
-        }
-        if (trim((string) ($merged['alt'] ?? '')) === '') {
-            $merged['alt'] = $name;
-        }
-
-        $logoId = (int) ($row['id_logo'] ?? 0);
-        $merged['logoId'] = $logoId;
-        $merged['id']     = 'slide-' . $logoId;
-
-        return $this->normalizeSlide($merged, $i);
-    }
-
-    /**
-     * Build the config seed for the workspace, or null when there is nothing
-     * to edit yet (the JS falls back to the bundled demo config).
-     *
-     * @return array<string, mixed>|null
-     */
-    private function buildSeed(): ?array
-    {
-        $slides = [];
-        foreach ($this->all() as $i => $row) {
-            $slides[] = $this->slideFromRow($row, $i + 1);
-        }
-
-        if ($slides === []) {
+        $row = $this->findSlider($sliderId);
+        if ($row === null) {
             return null;
         }
 
-        $config = $this->normalizeSliderConfig($this->storedSliderConfig());
+        $stored = json_decode((string) ($row['config'] ?? ''), true);
+        $config = $this->normalizeSliderConfig(is_array($stored) ? $stored : []);
+
+        $slides = [];
+        foreach ($this->slidesOf($sliderId) as $i => $slide) {
+            unset($slide['_rowId'], $slide['_active']);
+            $slides[] = $this->normalizeSlide($slide, $i + 1);
+        }
         $config['slides'] = $slides;
 
         return $config;
     }
 
     /**
-     * Sync config.slides back onto the logo table: update matched rows (by
-     * logoId), insert new ones, delete rows whose slide disappeared.
+     * Rebuild slider_slides của một slider theo posted slides:
+     * - slide có `id` trùng slide đang lưu → update config + sort_order,
+     *   giữ nguyên is_active (builder không bật/tắt per-slide);
+     * - slide mới → insert (is_active = 1);
+     * - slide biến mất → delete row.
      *
-     * @param  array<int, mixed> $slides
+     * @param array<int, mixed> $slides
      */
-    private function syncSlides(array $slides): void
+    private function syncSlides(int $sliderId, array $slides): void
     {
-        $db  = $this->db();
-        $cat = $this->catId();
+        $db = $this->db();
 
-        $existing = $this->all();
-        $byId     = [];
-        foreach ($existing as $row) {
-            $byId[(int) $row['id_logo']] = $row;
+        $existing = [];
+        try {
+            $rows = $db->select()->from('slider_slides')->where('slider_id', $sliderId)->fetchAll();
+            foreach ($rows as $row) {
+                $decoded = json_decode((string) ($row['config'] ?? ''), true);
+                $sid = is_array($decoded) ? (string) ($decoded['id'] ?? '') : '';
+                if ($sid !== '') {
+                    $existing[$sid] = (int) $row['id'];
+                }
+            }
+        } catch (\Throwable) {
         }
 
-        // Keep the legacy thu_tu values when the slide count is unchanged
-        // (they are only meaningful as an ordering); otherwise fall back to
-        // 10, 20, 30 … so inserted slides slot in cleanly.
-        $valid = array_values(array_filter($slides, 'is_array'));
-        $legacyOrder = array_map(
-            static fn (array $row): int => (int) ($row['thu_tu'] ?? 0),
-            $existing
-        );
-        sort($legacyOrder);
-        $preserveOrder = count($legacyOrder) === count($valid);
-
-        $keep  = [];
+        $now = date('Y-m-d H:i:s');
+        $keep = [];
         $index = 0;
-        foreach ($valid as $slide) {
-            $index++;
-            $slide  = $this->normalizeSlide($slide, $index);
-            $thuTu  = $preserveOrder ? (int) $legacyOrder[$index - 1] : $index * 10;
-            $name   = trim($slide['headline']) !== '' ? $slide['headline'] : trim($slide['alt']);
-            if ($name === '') {
-                $name = 'Slide ' . $index;
-            }
-            $comment = json_encode($slide, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-            $logoId = (int) ($slide['logoId'] ?? 0);
-            if ($logoId > 0 && isset($byId[$logoId])) {
-                $db->update()->in('banners')->where('id', $logoId)->values([
-                    'title'      => $name,
-                    'image'      => $slide['imageUrl'],
-                    'link'       => $slide['ctaHref'],
-                    'sort_order' => $thuTu,
-                    'meta'       => $comment,
-                    // banners.is_active is intentionally untouched.
+        foreach ($slides as $raw) {
+            if (!is_array($raw)) {
+                continue;
+            }
+            $index++;
+            $slide = $this->normalizeSlide($raw, $index);
+            $json = json_encode($slide, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $sort = $index * 10;
+            $sid = (string) $slide['id'];
+
+            if (isset($existing[$sid])) {
+                $db->update()->in('slider_slides')->where('id', $existing[$sid])->values([
+                    'config'     => $json,
+                    'sort_order' => $sort,
+                    'updated_at' => $now,
                 ])->run();
-                $keep[$logoId] = true;
+                $keep[$existing[$sid]] = true;
             } else {
-                $db->insert()->into('banners')->values([
-                    'id_category' => $cat,
-                    'title'       => $name,
-                    'image'       => $slide['imageUrl'],
-                    'link'        => $slide['ctaHref'],
-                    'sort_order'  => $thuTu,
-                    'is_active'   => 1,
-                    'target'      => '',
-                    'meta'        => $comment,
+                $db->insert()->into('slider_slides')->values([
+                    'slider_id'  => $sliderId,
+                    'config'     => $json,
+                    'sort_order' => $sort,
+                    'is_active'  => 1,
+                    'created_at' => $now,
+                    'updated_at' => $now,
                 ])->run();
             }
         }
 
-        // Slides removed from the workspace → remove their rows.
-        foreach ($existing as $row) {
-            $logoId = (int) $row['id_logo'];
-            if (!isset($keep[$logoId])) {
-                $db->delete()->from('banners')->where('id', $logoId)->run();
+        // Slide xoá trong builder → xoá row.
+        foreach ($existing as $rowId) {
+            if (!isset($keep[$rowId])) {
+                $db->delete()->from('slider_slides')->where('id', $rowId)->run();
             }
         }
     }
@@ -427,41 +375,45 @@ class BannerSliderController extends AdminController
 
     public function index(Request $request): Response
     {
-        $content = $this->render('banner-slider/list', ['rows' => $this->all()]);
+        $content = $this->render('banner-slider/list', ['rows' => $this->allSliders()]);
 
         return Response::html($this->adminPage('Slider builder', $content, [
             'new_url'   => '/dashboard/banner-slider/create',
-            'new_label' => 'Thêm slide',
+            'new_label' => 'Thêm slider',
         ]));
     }
 
     public function create(Request $request): Response
     {
-        $seed = $this->buildSeed();
         $content = $this->render('banner-slider/edit', [
             'id'    => 0,
             'isNew' => true,
-            'seed'  => $seed === null ? null : $this->encodeSeed($seed),
+            'name'  => '',
+            'slug'  => '',
+            'seed'  => null, // builder fallback → demo config
         ]);
 
-        return Response::html($this->adminPage('Thêm slide', $content, $this->builderAssets() + [
+        return Response::html($this->adminPage('Thêm slider', $content, $this->builderAssets() + [
             'breadcrumbs' => ['Slider builder' => '/dashboard/banner-slider', 'Tạo mới' => ''],
         ]));
     }
 
     public function edit(Request $request, string $id): Response
     {
-        $row = $this->find((int) $id);
+        $row = $this->findSlider((int) $id);
         if ($row === null) {
-            return Response::html($this->adminPage('Không tìm thấy', '<p>Slide không tồn tại.</p>'), 404);
+            return Response::html($this->adminPage('Không tìm thấy', '<p>Slider không tồn tại.</p>'), 404);
         }
 
-        $seed = $this->buildSeed();
+        $seed = $this->buildSeed((int) $row['id']);
         $content = $this->render('banner-slider/edit', [
-            'id'    => (int) $row['id_logo'],
+            'id'    => (int) $row['id'],
             'isNew' => false,
+            'name'  => (string) $row['name'],
+            'slug'  => (string) $row['slug'],
             'seed'  => $seed === null ? null : $this->encodeSeed($seed),
         ]);
+
         return Response::html($this->adminPage('Sửa slider', $content, $this->builderAssets() + [
             'breadcrumbs' => ['Slider builder' => '/dashboard/banner-slider', (string) ($row['name'] ?? '') => ''],
         ]));
@@ -482,15 +434,15 @@ class BannerSliderController extends AdminController
 
     public function store(Request $request): Response
     {
-        return $this->save($request);
+        return $this->save($request, null);
     }
 
     public function update(Request $request, string $id): Response
     {
-        return $this->save($request);
+        return $this->save($request, (int) $id);
     }
 
-    private function save(Request $request): Response
+    private function save(Request $request, ?int $sliderId): Response
     {
         $raw    = (string) ($request->input('config') ?? '');
         $config = json_decode($raw, true);
@@ -506,9 +458,54 @@ class BannerSliderController extends AdminController
             ), 400);
         }
 
+        $name = trim((string) ($request->input('name') ?? ''));
+        $slug = trim((string) ($request->input('slug') ?? ''));
+        if ($name === '') {
+            $name = $sliderId !== null ? (string) ($this->findSlider($sliderId)['name'] ?? 'Slider') : 'Slider';
+        }
+        $slug = $this->slugify($slug !== '' ? $slug : $name);
+
+        if ($this->slugTaken($slug, $sliderId ?? 0)) {
+            return Response::html($this->adminPage(
+                'Lỗi',
+                '<p>Slug <code>' . htmlspecialchars($slug, ENT_QUOTES) . '</code> đã tồn tại. Chọn slug khác.</p>'
+                . '<p><a class="admin-btn" href="/dashboard/banner-slider">Quay lại</a></p>',
+                ['breadcrumbs' => ['Slider builder' => '/dashboard/banner-slider', 'Lỗi' => '']]
+            ), 400);
+        }
+
+        $sliderConfig = $this->normalizeSliderConfig($config);
+        unset($sliderConfig['slides']);
+        $json = json_encode($sliderConfig, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $now  = date('Y-m-d H:i:s');
+
         try {
-            $this->saveSliderConfig($config);
-            $this->syncSlides($config['slides']);
+            $db = $this->db();
+            if ($sliderId === null) {
+                $db->insert()->into('sliders')->values([
+                    'name'       => $name,
+                    'slug'       => $slug,
+                    'config'     => $json,
+                    'is_active'  => 1,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ])->run();
+
+                $rows = $db->select()->from('sliders')->where('slug', $slug)->limit(1)->fetchAll();
+                $sliderId = (int) ($rows[0]['id'] ?? 0);
+                if ($sliderId === 0) {
+                    throw new \RuntimeException('Không tạo được slider.');
+                }
+            } else {
+                $db->update()->in('sliders')->where('id', $sliderId)->values([
+                    'name'       => $name,
+                    'slug'       => $slug,
+                    'config'     => $json,
+                    'updated_at' => $now,
+                ])->run();
+            }
+
+            $this->syncSlides($sliderId, $config['slides']);
         } catch (\Throwable $e) {
             return Response::html($this->adminPage('Lỗi', '<p>Không lưu được: ' . htmlspecialchars($e->getMessage()) . '</p>'), 500);
         }
@@ -518,8 +515,11 @@ class BannerSliderController extends AdminController
 
     public function destroy(Request $request, string $id): Response
     {
+        $sliderId = (int) $id;
         try {
-            $this->db()->delete()->from('banners')->where('id', (int) $id)->run();
+            $db = $this->db();
+            $db->delete()->from('slider_slides')->where('slider_id', $sliderId)->run();
+            $db->delete()->from('sliders')->where('id', $sliderId)->run();
         } catch (\Throwable) {
         }
 
@@ -528,11 +528,14 @@ class BannerSliderController extends AdminController
 
     public function toggle(Request $request, string $id): Response
     {
-        $row = $this->find((int) $id);
+        $row = $this->findSlider((int) $id);
         if ($row !== null) {
             try {
-                $this->db()->update()->in('banners')->where('id', (int) $id)
-                    ->values(['is_active' => (int) ($row['active'] ?? 1) === 1 ? 0 : 1])->run();
+                $this->db()->update()->in('sliders')->where('id', (int) $id)
+                    ->values([
+                        'is_active'  => (int) ($row['is_active'] ?? 1) === 1 ? 0 : 1,
+                        'updated_at' => date('Y-m-d H:i:s'),
+                    ])->run();
             } catch (\Throwable) {
             }
         }
