@@ -12,6 +12,22 @@ class BannerSliderServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // Content token [slider:slug] → render slider nhúng vào bài/trang.
+        $app = $this->app;
+        \App\Support\ContentTokens::register('slider', static function (string $slug) use ($app): string {
+            try {
+                $db = $app->make(\Cycle\Database\DatabaseProviderInterface::class)->database();
+                $slider = (new \Modules\BannerSlider\Render\SliderRepository($db))->findBySlug($slug);
+                if ($slider === null || $slider['slides'] === []) {
+                    return '';
+                }
+
+                return (new \Modules\BannerSlider\Render\SliderRenderer())
+                    ->render($slider['config'], $slider['slides']);
+            } catch (\Throwable) {
+                return '';
+            }
+        });
     }
 
     public function boot(): void

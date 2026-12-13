@@ -6,6 +6,8 @@ namespace Modules\Home\Sections;
 
 use App\Foundation\Application;
 use Cycle\Database\DatabaseProviderInterface;
+use Modules\BannerSlider\Render\SliderRenderer;
+use Modules\BannerSlider\Render\SliderRepository;
 
 class SlideshowSection implements SectionInterface
 {
@@ -23,47 +25,18 @@ class SlideshowSection implements SectionInterface
         if ($this->app === null) {
             return '';
         }
-        $db = $this->app->make(DatabaseProviderInterface::class)->database();
 
-        // Banner slider dùng bảng banners (category slideshow) như legacy.
-        $cat = null;
         try {
-            $rows = $db->select()->from('categories')
-                ->where('is_active', 1)
-                ->where('position', 'LIKE', '%:slideshow:%')
-                ->orderBy('sort_order', 'ASC')
-                ->orderBy('name', 'ASC')
-                ->limit(1)
-                ->fetchAll();
-            $rows = \App\Support\Legacy::mapAll($rows, 'category');
-            $cat = $rows[0] ?? null;
-        } catch (\Throwable) {
-            $cat = null;
-        }
-
-        $slides = [];
-        if ($cat !== null) {
-            try {
-                $slides = $db->select()->from('banners')
-                    ->where('is_active', 1)
-                    ->where('image', '!=', '')
-                    ->where('category_id', (int) ($cat['id_category'] ?? 0))
-                    ->orderBy('sort_order', 'DESC')
-                    ->orderBy('title', 'ASC')
-                    ->limit(5)
-                    ->fetchAll();
-                $slides = \App\Support\Legacy::mapAll($slides, 'logo');
-            } catch (\Throwable) {
-                $slides = [];
+            $db = $this->app->make(DatabaseProviderInterface::class)->database();
+            $slug = (string) ($data['slug'] ?? 'trang-chu');
+            $slider = (new SliderRepository($db))->findBySlug($slug);
+            if ($slider === null || $slider['slides'] === []) {
+                return '';
             }
-        }
 
-        if ($slides === []) {
+            return (new SliderRenderer())->render($slider['config'], $slider['slides']);
+        } catch (\Throwable) {
             return '';
         }
-
-        $factory = $this->app->make(\Witals\Framework\Contracts\View\Factory::class);
-
-        return $factory->make('home/slideshow', array_merge($context, ['slides' => $slides]))->render();
     }
 }

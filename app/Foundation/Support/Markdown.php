@@ -18,6 +18,9 @@ class Markdown
     public static function render(string $text): string
     {
         $text = str_replace(["\r\n", "\r"], "\n", $text);
+        // Content tokens ([slider:slug]…) → HTML trước khi parse markdown,
+        // để output block-level pass through nguyên vẹn.
+        $text = \App\Support\ContentTokens::process($text);
         $lines = explode("\n", $text);
         $out = [];
         $i = 0;
