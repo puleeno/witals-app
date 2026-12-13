@@ -580,6 +580,23 @@ HTML;
         .admin-btn-icon { width: 34px; height: 34px; padding: 0; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ant-border); background: #fff; color: var(--ant-text-secondary); cursor: pointer; transition: all .2s; }
         .admin-btn-icon:hover { border-color: var(--ant-primary); color: var(--ant-primary); background: #f0f7ff; }
 
+        /* Anchor-based components carry a class on the <a> itself, so they lose
+           to the generic `.admin-admin a` link colour (equal-or-higher
+           specificity). Re-assert their own colours, otherwise a
+           `.admin-btn-primary` link renders blue text on blue background. */
+        .admin-admin a.admin-nav-item { color: var(--ant-text-secondary); }
+        .admin-admin a.admin-nav-item:hover { color: var(--ant-text); }
+        .admin-admin a.admin-nav-item.active { color: var(--ant-primary); }
+        .admin-admin a.admin-submenu-item { color: var(--ant-text-secondary); }
+        .admin-admin a.admin-submenu-item:hover { color: var(--ant-text); }
+        .admin-admin a.admin-submenu-item.active { color: var(--ant-primary); }
+        .admin-admin a.admin-btn { color: var(--ant-text); }
+        .admin-admin a.admin-btn:hover { color: var(--ant-primary-hover); }
+        .admin-admin a.admin-btn-primary, .admin-admin a.admin-btn-primary:hover { color: #fff; }
+        .admin-admin a.admin-btn-ghost { color: var(--ant-text); }
+        .admin-admin a.admin-btn-icon { color: var(--ant-text-secondary); }
+        .admin-admin a.admin-btn-icon:hover { color: var(--ant-primary); }
+
         /* Forms */
         .admin-form { display: flex; flex-direction: column; gap: 16px; }
         .admin-field { display: flex; flex-direction: column; gap: 6px; }
