@@ -1,0 +1,54 @@
+{
+    "name": "category",
+    "version": "1.0.0",
+    "description": "Danh mục (categories) — taxonomy + nav tree, quản lý qua generic CRUD.",
+    "type": "data",
+    "priority": 44,
+    "enabled": true,
+    "depends": [],
+    "providers": [],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Category\\": "src/"
+        }
+    },
+    "provides": [
+        "category.data"
+    ],
+    "admin": {
+        "data_type": "Danh mục",
+        "group": "Nội dung",
+        "group_icon": "📄",
+        "nav": {
+            "label": "Danh mục",
+            "url": "/dashboard/category",
+            "icon": "📂"
+        },
+        "crud": {
+            "table": "categories",
+            "pk": "id",
+            "title": "Danh mục",
+            "title_field": "name",
+            "list_fields": [
+                "name",
+                "url",
+                "data_type",
+                "is_active"
+            ],
+            "form_fields": [
+                "name",
+                "parent_id",
+                "is_active",
+                "sort_order",
+                "url",
+                "data_type",
+                "position",
+                "seo_title",
+                "seo_keywords",
+                "seo_description",
+                "image",
+                "lang"
+            ]
+        }
+    }
+}

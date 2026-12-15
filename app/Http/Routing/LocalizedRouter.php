@@ -73,12 +73,11 @@ class LocalizedRouter extends Router implements RouterInterface
 
         $request = $request->withAttribute('locale', $locale);
 
-        // Route matching against stripped path via registry
-        $method = $request->method();
-
-        $matched = $this->registry->match($request, RouteRegistryInterface::PRIORITY_HOOK, $path);
-        if ($matched !== null) {
-            return $this->registry->runAction($matched['action'], $request, $matched['params']);
+        // Tiered dispatch (module/native code routes -> rewrite object ->
+        // rewrite datatype -> hook -> fallback/404) against the stripped path.
+        $result = $this->registry->dispatch($request, $path);
+        if ($result !== null) {
+            return $result;
         }
 
         // Hook-registered routes

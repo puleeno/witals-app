@@ -1,0 +1,140 @@
+/*
+ * Workspace chrome for the dashboard banner-slider editor.
+ *
+ * Ported from slider-builder/src/index.css but every design token is scoped
+ * to `.bs-workspace` instead of `:root`, because `:root` on this page belongs
+ * to the admin design system emitted by AdminController::adminCss().
+ */
+
+.bs-workspace {
+  --bs-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bs-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --bg-canvas: #fafaf9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+
+  --status-pass: #15803d;
+  --status-warn: #b45309;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-mono: var(--bs-font-mono);
+
+  display: grid;
+  grid-template-columns: minmax(420px, 480px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  color: var(--text-primary);
+  color-scheme: light;
+}
+
+@media (max-width: 1360px) {
+  .bs-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.bs-module {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bs-module-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bs-module-label {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.bs-module-path {
+  font-family: var(--bs-font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bs-preview-stage {
+  padding: 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
+.bs-cwv {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 720px) {
+  .bs-cwv {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bs-cwv-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bs-cwv-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bs-cwv-value {
+  font-family: var(--bs-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Toolbar that sits above the workspace (name / active / save). */
+.bs-formbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.bs-formbar .admin-field-group {
+  flex: 1 1 260px;
+  margin-bottom: 0;
+}
+
+.bs-formbar .admin-checkbox-label {
+  padding-bottom: 8px;
+}

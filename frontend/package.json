@@ -1,0 +1,21 @@
+{
+  "name": "xanhvina-admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SolidJS admin SPA for the Witals dashboard module (headless CMS).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "build:banner-slider": "vite build --config vite.banner-slider.config.js",
+    "watch:banner-slider": "vite build --config vite.banner-slider.config.js --watch"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.3"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11",
+    "vite-plugin-solid": "^2.11.0"
+  }
+}

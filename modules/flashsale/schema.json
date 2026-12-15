@@ -1,0 +1,14 @@
+{
+    "name": "flashsale",
+    "description": "Cấu hình module flashsale (dùng chung convention data-module).",
+    "config": {
+        "paths": {
+            "products": "/san-pham",
+            "addcart": "/addcart"
+        },
+        "category": {
+            "url": "flashsale",
+            "id": 124
+        }
+    }
+}

@@ -4,7 +4,9 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "App\\": "app/",
+            "Modules\\CrawlFlow\\": "modules/crawlflow/src",
+            "Modules\\DataMigrate\\": "modules/data-migrate/src"
         }
     },
     "authors": [
@@ -16,6 +18,7 @@
     "minimum-stability": "dev",
     "require": {
         "php": "^8.1",
+        "ramphor/rake": "^3.0",
         "witals/framework": "dev-master",
         "spiral/roadrunner-http": "^3.0",
         "spiral/roadrunner-worker": "^3.0",
@@ -24,12 +27,19 @@
         "psr/log": "^3.0"
     },
     "require-dev": {
-        "spiral/roadrunner-cli": "^2.6"
+        "spiral/roadrunner-cli": "^2.6",
+        "phpunit/phpunit": "12.5.x-dev"
     },
     "scripts": {
         "rr:download": "vendor/bin/rr get-binary",
         "rr:serve": "./rr.exe serve",
         "rr:serve:dev": "./rr.exe serve -d",
         "serve": "php -S localhost:8000 -t public"
-    }
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "tools/rake-php"
+        }
+    ]
 }

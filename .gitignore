@@ -8,3 +8,8 @@ rr.exe
 composer.lock
 *.log
 composer.lock
+node_modules
+storage/framework/views/*
+.DS_Store
+/storage/backups/*.sql
+.phpunit.result.cache

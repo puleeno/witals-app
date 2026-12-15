@@ -1,0 +1,60 @@
+{
+    "name": "content",
+    "version": "1.0.0",
+    "description": "Nội dung generic (news/page/service/…) — một bảng `content` cho mọi type editorial, thay cho news/info/service/video/… legacy.",
+    "type": "data",
+    "priority": 43,
+    "enabled": true,
+    "depends": [],
+    "providers": [],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Content\\": "src/"
+        }
+    },
+    "provides": [
+        "content.data"
+    ],
+    "admin": {
+        "data_type": "Nội dung",
+        "group": "Nội dung",
+        "group_icon": "📄",
+        "nav": {
+            "label": "Nội dung",
+            "url": "/dashboard/content",
+            "icon": "📝"
+        },
+        "crud": {
+            "table": "content",
+            "pk": "id",
+            "title": "Nội dung",
+            "title_field": "title",
+            "list_fields": [
+                "title",
+                "type",
+                "category_id",
+                "is_active",
+                "published_at"
+            ],
+            "form_fields": [
+                "type",
+                "title",
+                "category_id",
+                "url",
+                "excerpt",
+                "body",
+                "image",
+                "seo_title",
+                "seo_description",
+                "seo_keywords",
+                "tags",
+                "is_active",
+                "is_featured",
+                "on_home",
+                "sort_order",
+                "published_at",
+                "lang"
+            ]
+        }
+    }
+}

@@ -1,0 +1,449 @@
+OK   /binh-hoa-gom-su/
+OK   /binh-hoa-thuy-tinh/
+OK   /binh-hoa-vintage/
+OK   /buc-cay-gia/
+FAIL /canh-hoa-dao-gia/: cards
+   cards: mirror len=16766 ours len=16821 first diff @1236
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tSản phẩm được b&aacute;n theo từng b&ocirc;ng ri&ecirc;ng lẻ, gi&uacute;p bạn '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tSản phẩm được b&aacute;n theo từng b&ocirc;ng ri&ecirc;ng lẻ, gi&uacute;p bạn'
+FAIL /canh-qua-gia/: cards
+   cards: mirror len=18125 ours len=18214 first diff @1260
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&agrave;nh quả t&aacute;o giả d&agrave;i 75cm với 7 quả xốp k&iacute;ch thước'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&agrave;nh quả t&aacute;o giả d&agrave;i 75cm với 7 quả xốp k&iacute;ch thướ'
+FAIL /cay-co-thu-gia/: cards
+   cards: mirror len=39652 ours len=39846 first diff @1371
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\nBạn đang muốn mua c&acirc;y khế giả? bạn cần t&igrave;m hiểu th&ocirc;ng tin ch'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\nBạn đang muốn mua c&acirc;y khế giả? bạn cần t&igrave;m hiểu th&ocirc;ng tin c'
+FAIL /cay-gia-co-hoa/: cards
+   cards: mirror len=30711 ours len=30876 first diff @1264
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&acirc;y hoa hướng dương giả cao 1m60, mang đến vẻ đẹp rực rỡ v&agrave; đầy s'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&acirc;y hoa hướng dương giả cao 1m60, mang đến vẻ đẹp rực rỡ v&agrave; đầy '
+FAIL /cay-gia-co-qua-canh-qua-trang-tri/: cards
+   cards: mirror len=22918 ours len=23038 first diff @1339
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y Chanh Mỹ Giả Trang Tr&iacute; h&agrave;ng loại 1.\n\t\n\t\n\tChất liệu: '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y Chanh Mỹ Giả Trang Tr&iacute; h&agrave;ng loại 1.\r\n\t\r\n\t\r\n\tChất l'
+FAIL /cay-gia-de-ban/page-2/: cards
+   cards: mirror len=39255 ours len=39504 first diff @1242
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y Cau Nhỏ Trang Tr&iacute; giả&nbsp;kh&ocirc;ng những gi&uacute;p tă'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y Cau Nhỏ Trang Tr&iacute; giả&nbsp;kh&ocirc;ng những gi&uacute;p '
+FAIL /cay-gia-de-ban/page-3/: cards
+   cards: mirror len=32921 ours len=33138 first diff @1246
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y đu&ocirc;i c&ocirc;ng biểu tượng cho sự trọn vẹn, thịnh vượng. Đ&a'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y đu&ocirc;i c&ocirc;ng biểu tượng cho sự trọn vẹn, thịnh vượng. Đ'
+FAIL /cay-gia-de-ban/page-4/: cards
+   cards: mirror len=21483 ours len=21509 first diff @4873
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&acirc;y mạ giả decor d&agrave;i 35cm từ gốc tới ngọn, d&aacute;ng thanh mảnh'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&acirc;y mạ giả decor d&agrave;i 35cm từ gốc tới ngọn, d&aacute;ng thanh mản'
+FAIL /cay-gia-de-ban/: cards
+   cards: mirror len=33257 ours len=33365 first diff @3614
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tK&iacute;ch thước: C&acirc;y cao 90cm (l&ecirc;n chậu 1m) với 5 nh&aacute;nh l'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tK&iacute;ch thước: C&acirc;y cao 90cm (l&ecirc;n chậu 1m) với 5 nh&aacute;nh '
+FAIL /cay-gia/page-10/: cards
+   cards: mirror len=38615 ours len=38870 first diff @1282
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y Cau cảnh mang &yacute; nghĩa trường thịnh, đo&agrave;n kết.\n\t\n\t\n\tC'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y Cau cảnh mang &yacute; nghĩa trường thịnh, đo&agrave;n kết.\r\n\t\r\n'
+FAIL /cay-gia/page-11/: cards
+   cards: mirror len=34683 ours len=34635 first diff @1279
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Chất liệu PVC v&agrave; l&otilde;i th&eacute;p.\n\t\n\t\n\tK&iacute;ch '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Chất liệu PVC v&agrave; l&otilde;i th&eacute;p.\r\n\t\r\n\t\r\n\tK&iacut'
+FAIL /cay-gia/page-12/: cards
+   cards: mirror len=36928 ours len=36511 first diff @1236
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Th&eacute;p,&nbsp;PVC&nbsp;cao cấp\n\t\n\t\n\tThiết kế: Lấy cảm hứng từ'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Th&eacute;p,&nbsp;PVC&nbsp;cao cấp\r\n\t\r\n\t\r\n\tThiết kế: Lấy cảm hứ'
+FAIL /cay-gia/page-13/: cards
+   cards: mirror len=33457 ours len=32934 first diff @3082
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&acirc;y mạ giả decor d&agrave;i 35cm từ gốc tới ngọn, d&aacute;ng thanh mảnh'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&acirc;y mạ giả decor d&agrave;i 35cm từ gốc tới ngọn, d&aacute;ng thanh mản'
+FAIL /cay-gia/page-14/: cards
+   cards: mirror len=11954 ours len=11982 first diff @5112
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: PVC cao cấp\n\t\n\t\n\tThiết kế: M&ocirc; phỏng như c&acirc;y sen đ&aac'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: PVC cao cấp\r\n\t\r\n\t\r\n\tThiết kế: M&ocirc; phỏng như c&acirc;y sen '
+FAIL /cay-gia/page-2/: cards
+   cards: mirror len=36076 ours len=34117 first diff @1264
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&acirc;y hoa hướng dương giả cao 1m60, mang đến vẻ đẹp rực rỡ v&agrave; đầy s'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&acirc;y hoa hướng dương giả cao 1m60, mang đến vẻ đẹp rực rỡ v&agrave; đầy '
+FAIL /cay-gia/page-3/: cards
+   cards: mirror len=37376 ours len=36048 first diff @1330
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\n\n\n\n\n&nbsp; </div>  -->\n\n                                <div class="c5"></div>'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\r\n\r\n\r\n\r\n\r\n&nbsp; </div>  -->\n\n                                <div class="c5">'
+FAIL /cay-gia/page-4/: cards
+   cards: mirror len=38066 ours len=38333 first diff @1239
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y Khoai Nước&nbsp;giả chất lượng cao loại 1\n\t\n\t\n\tChất liệu: C&acirc;'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y Khoai Nước&nbsp;giả chất lượng cao loại 1\r\n\t\r\n\t\r\n\tChất liệu: C&a'
+FAIL /cay-gia/page-5/: cards
+   cards: mirror len=37255 ours len=36264 first diff @1279
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Gỗ&nbsp;tự nhi&ecirc;n, th&eacute;p v&agrave;&nbsp;PE&nbsp;cao cấ'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Gỗ&nbsp;tự nhi&ecirc;n, th&eacute;p v&agrave;&nbsp;PE&nbsp;cao '
+FAIL /cay-gia/page-6/: cards
+   cards: mirror len=32232 ours len=32312 first diff @1293
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tCụm c&acirc;y thiết mộc lan giả cao 55cm, gồm 1 c&agrave;nh 18 l&aacute; xan'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tCụm c&acirc;y thiết mộc lan giả cao 55cm, gồm 1 c&agrave;nh 18 l&aacute; x'
+FAIL /cay-gia/page-7/: cards
+   cards: mirror len=35980 ours len=36179 first diff @1348
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&acirc;y th&ocirc;ng noel giả KT 200cm l&agrave; sản phẩm xanhvina thiết kế\n\t'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&acirc;y th&ocirc;ng noel giả KT 200cm l&agrave; sản phẩm xanhvina thiết kế\r'
+FAIL /cay-gia/page-8/: cards
+   cards: mirror len=39991 ours len=40191 first diff @1293
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Th&eacute;p,&nbsp;PVC&nbsp;cao cấp\n\t\n\t\n\tThiết kế: Lấy cảm hứng từ'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Th&eacute;p,&nbsp;PVC&nbsp;cao cấp\r\n\t\r\n\t\r\n\tThiết kế: Lấy cảm hứ'
+FAIL /cay-gia/page-9/: cards
+   cards: mirror len=37330 ours len=37586 first diff @1210
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tSản phẩm: C&acirc;y Đ&agrave;o Giả Trang Tr&iacute;\n\t\n\tPh&acirc;n loại: C&ac'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tSản phẩm: C&acirc;y Đ&agrave;o Giả Trang Tr&iacute;\r\n\t\r\n\tPh&acirc;n loại: '
+FAIL /cay-gia-quan-cafe/page-2/: cards
+   cards: mirror len=38156 ours len=37841 first diff @1339
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y Chanh Mỹ Giả Trang Tr&iacute; h&agrave;ng loại 1.\n\t\n\t\n\tChất liệu: '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y Chanh Mỹ Giả Trang Tr&iacute; h&agrave;ng loại 1.\r\n\t\r\n\t\r\n\tChất l'
+FAIL /cay-gia-quan-cafe/page-3/: cards
+   cards: mirror len=37976 ours len=38216 first diff @1268
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Th&eacute;p,&nbsp;PVC v&agrave; vải lụa&nbsp;cao cấp\n\t\n\t\n\tThiết k'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Th&eacute;p,&nbsp;PVC v&agrave; vải lụa&nbsp;cao cấp\r\n\t\r\n\t\r\n\tTh'
+FAIL /cay-gia-quan-cafe/page-4/: cards
+   cards: mirror len=38572 ours len=38767 first diff @1282
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tKiểu d&aacute;ng: M&ocirc; phỏng lại h&igrave;nh d&aacute;ng c&acirc;y hoa đ'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tKiểu d&aacute;ng: M&ocirc; phỏng lại h&igrave;nh d&aacute;ng c&acirc;y hoa'
+FAIL /cay-gia-quan-cafe/page-5/: cards
+   cards: mirror len=37758 ours len=38004 first diff @1253
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y l&aacute; r&ugrave;a l&agrave; c&acirc;y mang lại vượng vận, bảo h'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y l&aacute; r&ugrave;a l&agrave; c&acirc;y mang lại vượng vận, bảo'
+OK   /cay-gia-quan-cafe/page-6/
+FAIL /cay-gia-quan-cafe/: cards
+   cards: mirror len=38339 ours len=38554 first diff @1294
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu: Th&acirc;n c&acirc;y l&agrave;m từ nhựa đ&uacute;c th&acirc;n gỗ, l'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu: Th&acirc;n c&acirc;y l&agrave;m từ nhựa đ&uacute;c th&acirc;n gỗ, '
+FAIL /cay-gia-trang-tri-trong-nha/page-2/: cards
+   cards: mirror len=38501 ours len=38714 first diff @1314
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y Hoa Mai giả trang tr&iacute; nội, ngoại thất.\n\t\n\t\n\tThiết kế - kiểu'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y Hoa Mai giả trang tr&iacute; nội, ngoại thất.\r\n\t\r\n\t\r\n\tThiết kế -'
+FAIL /cay-gia-trang-tri-trong-nha/page-3/: cards
+   cards: mirror len=39073 ours len=39322 first diff @1268
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Th&eacute;p, vải lụa,&nbsp;PVC&nbsp;cao cấp\n\t\n\t\n\tThiết kế: Lấy cả'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Th&eacute;p, vải lụa,&nbsp;PVC&nbsp;cao cấp\r\n\t\r\n\t\r\n\tThiết kế: L'
+FAIL /cay-gia-trang-tri-trong-nha/page-4/: cards
+   cards: mirror len=15597 ours len=15684 first diff @1246
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y đu&ocirc;i c&ocirc;ng biểu tượng cho sự trọn vẹn, thịnh vượng. Đ&a'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y đu&ocirc;i c&ocirc;ng biểu tượng cho sự trọn vẹn, thịnh vượng. Đ'
+FAIL /cay-gia-trang-tri-trong-nha/: cards
+   cards: mirror len=37695 ours len=37910 first diff @1286
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Th&eacute;p,&nbsp;PVC v&agrave; vải&nbsp;cao cấp\n\t\n\t\n\tThiết kế: M'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Th&eacute;p,&nbsp;PVC v&agrave; vải&nbsp;cao cấp\r\n\t\r\n\t\r\n\tThiết '
+FAIL /cay-gia-van-phong/page-2/: cards
+   cards: mirror len=38156 ours len=37841 first diff @1339
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y Chanh Mỹ Giả Trang Tr&iacute; h&agrave;ng loại 1.\n\t\n\t\n\tChất liệu: '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y Chanh Mỹ Giả Trang Tr&iacute; h&agrave;ng loại 1.\r\n\t\r\n\t\r\n\tChất l'
+FAIL /cay-gia-van-phong/page-3/: cards
+   cards: mirror len=37976 ours len=38216 first diff @1268
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Th&eacute;p,&nbsp;PVC v&agrave; vải lụa&nbsp;cao cấp\n\t\n\t\n\tThiết k'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Th&eacute;p,&nbsp;PVC v&agrave; vải lụa&nbsp;cao cấp\r\n\t\r\n\t\r\n\tTh'
+FAIL /cay-gia-van-phong/page-4/: cards
+   cards: mirror len=38572 ours len=38767 first diff @1282
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tKiểu d&aacute;ng: M&ocirc; phỏng lại h&igrave;nh d&aacute;ng c&acirc;y hoa đ'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tKiểu d&aacute;ng: M&ocirc; phỏng lại h&igrave;nh d&aacute;ng c&acirc;y hoa'
+FAIL /cay-gia-van-phong/page-5/: cards
+   cards: mirror len=37758 ours len=38004 first diff @1253
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y l&aacute; r&ugrave;a l&agrave; c&acirc;y mang lại vượng vận, bảo h'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y l&aacute; r&ugrave;a l&agrave; c&acirc;y mang lại vượng vận, bảo'
+OK   /cay-gia-van-phong/page-6/
+FAIL /cay-gia-van-phong/: cards
+   cards: mirror len=38339 ours len=38554 first diff @1294
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu: Th&acirc;n c&acirc;y l&agrave;m từ nhựa đ&uacute;c th&acirc;n gỗ, l'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu: Th&acirc;n c&acirc;y l&agrave;m từ nhựa đ&uacute;c th&acirc;n gỗ, '
+FAIL /cay-gia/: cards
+   cards: mirror len=42529 ours len=42659 first diff @1278
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu cao su non cao cấp, tạo h&igrave;nh l&aacute; v&agrave; th&acirc;n'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu cao su non cao cấp, tạo h&igrave;nh l&aacute; v&agrave; th&acirc'
+FAIL /cay-thong-noel/: cards
+   cards: mirror len=11984 ours len=12011 first diff @1238
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&acirc;y th&ocirc;ng Noel cao 1m8 thiết kế d&aacute;ng thẳng đẹp, t&aacute;n '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&acirc;y th&ocirc;ng Noel cao 1m8 thiết kế d&aacute;ng thẳng đẹp, t&aacute;n'
+FAIL /cay-xuong-rong-gia/: cards
+   cards: mirror len=10160 ours len=10174 first diff @6864
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y xương rồng&nbsp;giả được l&agrave;m từ chất liệu nhựa PE cao cấp\n\t'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y xương rồng&nbsp;giả được l&agrave;m từ chất liệu nhựa PE cao cấp'
+FAIL /chau-cay-canh/page-2/: cards
+   cards: mirror len=16460 ours len=16521 first diff @1580
+     mirror: 'hellip;N&eacute;t đẹp của n&oacute; mang đến sự sang trọng .\n </div>  -->\n\n                                <div class="c5"></div>\n\n         '
+     ours  : 'hellip;N&eacute;t đẹp của n&oacute; mang đến sự sang trọng .\r\n </div>  -->\n\n                                <div class="c5"></div>\n\n        '
+FAIL /chau-cay-canh/: cards
+   cards: mirror len=34394 ours len=34528 first diff @6759
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tK&iacute;ch thước (ĐK Miệng x ĐK Đ&aacute;y x Cao):\n\t&nbsp; &nbsp; &nbsp; Size'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tK&iacute;ch thước (ĐK Miệng x ĐK Đ&aacute;y x Cao):\r\n\t&nbsp; &nbsp; &nbsp; Si'
+OK   /chau-composite/
+FAIL /chau-gom-su/: cards
+   cards: mirror len=18025 ours len=18046 first diff @1526
+     mirror: 'm sứ đen c&oacute; nhiều k&iacute;ch thước cho bạn lựa chọn.\n </div>  -->\n\n                                <div class="c5"></div>\n\n         '
+     ours  : 'm sứ đen c&oacute; nhiều k&iacute;ch thước cho bạn lựa chọn.\r\n </div>  -->\n\n                                <div class="c5"></div>\n\n        '
+OK   /chau-nhua/
+FAIL /chau-xi-mang/: cards
+   cards: mirror len=27358 ours len=27532 first diff @1288
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tK&iacute;ch thước (ĐK Miệng x ĐK Đ&aacute;y x Cao):\n\t&nbsp; &nbsp; &nbsp; Size'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tK&iacute;ch thước (ĐK Miệng x ĐK Đ&aacute;y x Cao):\r\n\t&nbsp; &nbsp; &nbsp; Si'
+OK   /chinh-sach-bao-hanh/
+OK   /chinh-sach-bao-mat-thong-tin-khach-hang/
+OK   /chinh-sach-dai-ly-amp-ctv-xanhvina/
+OK   /chinh-sach-doi-tra/
+OK   /chinh-sach-giao-hang/
+OK   /chinh-sach-kiem-hang/
+OK   /chinh-sach-thanh-toan/
+OK   /co-gia-trai-san-trong-nha/
+FAIL /co-gia-trai-san-vuon/: cards
+   cards: mirror len=4600 ours len=4623 first diff @1287
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tKh&aacute;ch sỉ li&ecirc;n hệ hotline 0898.596.933 để c&oacute; gi&aacute; tốt'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tKh&aacute;ch sỉ li&ecirc;n hệ hotline 0898.596.933 để c&oacute; gi&aacute; tố'
+FAIL /co-gia-trai-san/: cards
+   cards: mirror len=6503 ours len=6528 first diff @1323
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu sợi: Nhựa PP/PE\n\tChiều cao sợi cỏ: 30mm (3cm)\n\tKhoảng c&aacute;ch h&'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu sợi: Nhựa PP/PE\r\n\tChiều cao sợi cỏ: 30mm (3cm)\r\n\tKhoảng c&aacute;ch'
+FAIL /co-gia/: cards
+   cards: mirror len=15856 ours len=15937 first diff @1323
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu sợi: Nhựa PP/PE\n\tChiều cao sợi cỏ: 30mm (3cm)\n\tKhoảng c&aacute;ch h&'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu sợi: Nhựa PP/PE\r\n\tChiều cao sợi cỏ: 30mm (3cm)\r\n\tKhoảng c&aacute;ch'
+FAIL /co-la-reu-gia/page-2/: cards
+   cards: mirror len=31241 ours len=31342 first diff @8639
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t&nbsp;K&iacute;ch thước: Chậu c&acirc;y d&acirc;y rủ 70cm\n\tỨng dụng: Trang tr&'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t&nbsp;K&iacute;ch thước: Chậu c&acirc;y d&acirc;y rủ 70cm\r\n\tỨng dụng: Trang t'
+FAIL /co-la-reu-gia/page-3/: cards
+   cards: mirror len=27905 ours len=27929 first diff @3028
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&agrave;nh chanh giả được thiết kế với 3 nh&aacute;nh\n\tC&agrave;nh c&oacute; '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&agrave;nh chanh giả được thiết kế với 3 nh&aacute;nh\r\n\tC&agrave;nh c&oacute'
+FAIL /co-la-reu-gia/page-4/: cards
+   cards: mirror len=36217 ours len=36161 first diff @1401
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tSản phẩm: Tấm Thảm&nbsp;Cỏ Cải Xoong Nh&acirc;n Tạo.\n\t\n\t\n\tK&iacute;ch thước:'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tSản phẩm: Tấm Thảm&nbsp;Cỏ Cải Xoong Nh&acirc;n Tạo.\r\n\t\r\n\t\r\n\tK&iacute;ch t'
+FAIL /co-la-reu-gia/page-5/: cards
+   cards: mirror len=17764 ours len=17584 first diff @1280
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu:&nbsp;Sợi&nbsp;nhựa&nbsp;tổng hợp.\n\t\n\t\n\tThiết kế: M&ocirc; phỏng l'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu:&nbsp;Sợi&nbsp;nhựa&nbsp;tổng hợp.\r\n\t\r\n\t\r\n\tThiết kế: M&ocirc; ph'
+FAIL /co-la-reu-gia/: cards
+   cards: mirror len=35351 ours len=35443 first diff @3217
+     mirror: 'h&aacute;nh nhiều l&aacute; c&oacute; quả si&ecirc;u bền đẹp\n\n&middot; K&iacute;ch thước c&agrave;nh d&agrave;i 70cm t&aacute;n l&aacute; c&'
+     ours  : 'h&aacute;nh nhiều l&aacute; c&oacute; quả si&ecirc;u bền đẹp\r\n\r\n&middot; K&iacute;ch thước c&agrave;nh d&agrave;i 70cm t&aacute;n l&aacute; '
+FAIL /co-nhan-tao-san-bong/: cards
+   cards: mirror len=8695 ours len=8734 first diff @1323
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu sợi: Nhựa PP/PE\n\tChiều cao sợi cỏ: 30mm (3cm)\n\tKhoảng c&aacute;ch h&'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu sợi: Nhựa PP/PE\r\n\tChiều cao sợi cỏ: 30mm (3cm)\r\n\tKhoảng c&aacute;ch'
+OK   /co-rom-nhan-tao/
+FAIL /day-leo-gia/page-2/: cards
+   cards: mirror len=28075 ours len=27967 first diff @1258
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tK&iacute;ch thước: Chiều d&agrave;i t&ugrave;y chọn (li&ecirc;n hệ để được t'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tK&iacute;ch thước: Chiều d&agrave;i t&ugrave;y chọn (li&ecirc;n hệ để được'
+FAIL /day-leo-gia/: cards
+   cards: mirror len=31759 ours len=31836 first diff @1229
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tCuộn h&agrave;ng r&agrave;o l&aacute; nh&acirc;n tạo 1x3m (3m&sup2;) được l&ag'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tCuộn h&agrave;ng r&agrave;o l&aacute; nh&acirc;n tạo 1x3m (3m&sup2;) được l&a'
+OK   /dieu-khoan-chinh-sach/
+OK   /dieu-khoan-su-dung/
+FAIL /flashsale/page-2/: cards
+   cards: mirror len=13511 ours len=13593 first diff @1285
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tKh&ocirc;ng gian của bạn sẽ bừng s&aacute;ng với chậu c&acirc;y cảnh để b&ag'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tKh&ocirc;ng gian của bạn sẽ bừng s&aacute;ng với chậu c&acirc;y cảnh để b&'
+FAIL /flashsale/: cards
+   cards: mirror len=39534 ours len=39741 first diff @3571
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&agrave;nh quả t&aacute;o giả d&agrave;i 75cm với 7 quả xốp k&iacute;ch thước'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&agrave;nh quả t&aacute;o giả d&agrave;i 75cm với 7 quả xốp k&iacute;ch thướ'
+FAIL /gian-hoa-gia-trang-tri/: cards
+   cards: mirror len=18495 ours len=18635 first diff @1316
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tK&iacute;ch thước: Chiều cao t&ugrave;y chọn (li&ecirc;n hệ để được tư vấn).'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tK&iacute;ch thước: Chiều cao t&ugrave;y chọn (li&ecirc;n hệ để được tư vấn'
+OK   /goc-trang-tri/page-2/
+OK   /goc-trang-tri/
+OK   /goc-tu-van/page-2/
+OK   /goc-tu-van/page-3/
+OK   /goc-tu-van/
+OK   /hang-rao-hoa-gia/
+FAIL /hoa-de-buc-phat-bieu/page-2/: cards
+   cards: mirror len=7944 ours len=7961 first diff @6872
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tHoa sen chất liệu vải lụa cao cấp kh&ocirc;ng m&ugrave;i,kh&ocirc;ng ẩm mốc\n'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tHoa sen chất liệu vải lụa cao cấp kh&ocirc;ng m&ugrave;i,kh&ocirc;ng ẩm mố'
+FAIL /hoa-de-buc-phat-bieu/: cards
+   cards: mirror len=30779 ours len=30788 first diff @3593
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tK&iacute;ch thước bục: 80 x 50cm, ph&ugrave; hợp với hầu hết c&aacute;c mẫu bụ'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tK&iacute;ch thước bục: 80 x 50cm, ph&ugrave; hợp với hầu hết c&aacute;c mẫu b'
+FAIL /hoa-gia-de-ban/: cards
+   cards: mirror len=36106 ours len=36456 first diff @1396
+     mirror: '-line-2">M&ocirc; tả b&igrave;nh hoa mai v&agrave;ng - XVN10\n\n\n\t\n\tChiều cao tổng thể: 80cm\n\t\n\t\n\tChiều cao b&igrave;nh: 30cm\n\t\n\t\n\tĐộ x&ograve'
+     ours  : '-line-2">M&ocirc; tả b&igrave;nh hoa mai v&agrave;ng - XVN10\r\n\r\n\r\n\t\r\n\tChiều cao tổng thể: 80cm\r\n\t\r\n\t\r\n\tChiều cao b&igrave;nh: 30cm\r\n\t\r\n\t\r\n\tĐ'
+FAIL /hoa-gia/page-2/: cards
+   cards: mirror len=35789 ours len=35860 first diff @13237
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&agrave;nh hoa chuối giả nổi bật với sắc đỏ &ndash; v&agrave;ng rực rỡ, tạo đ'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&agrave;nh hoa chuối giả nổi bật với sắc đỏ &ndash; v&agrave;ng rực rỡ, tạo '
+FAIL /hoa-gia/page-3/: cards
+   cards: mirror len=33247 ours len=33319 first diff @3389
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu b&ocirc;ng sen giả khổng lồ: Vải Voan, vải lụa, bột giấy kết hợp sợi'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu b&ocirc;ng sen giả khổng lồ: Vải Voan, vải lụa, bột giấy kết hợp sợ'
+FAIL /hoa-gia/page-4/: cards
+   cards: mirror len=35116 ours len=35305 first diff @10511
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tK&iacute;ch thước: Chiều cao t&ugrave;y chọn (li&ecirc;n hệ để được tư vấn).'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tK&iacute;ch thước: Chiều cao t&ugrave;y chọn (li&ecirc;n hệ để được tư vấn'
+FAIL /hoa-gia/page-5/: cards
+   cards: mirror len=37449 ours len=36888 first diff @1283
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tK&iacute;ch thước chiều cao: ~70cm\n\t\n\t\n\tK&iacute;ch thước b&ocirc;ng sen: Đư'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tK&iacute;ch thước chiều cao: ~70cm\r\n\t\r\n\t\r\n\tK&iacute;ch thước b&ocirc;ng se'
+FAIL /hoa-gia/page-6/: cards
+   cards: mirror len=33309 ours len=33201 first diff @1362
+     mirror: 'e-2">M&ocirc; tả b&igrave;nh hoa đ&agrave;o giả&nbsp;- XVN21\n\n\n\t\n\tChiều cao tổng thể: 80cm\n\t\n\t\n\tChiều cao b&igrave;nh: 26cm\n\t\n\t\n\tĐộ x&ograve'
+     ours  : 'e-2">M&ocirc; tả b&igrave;nh hoa đ&agrave;o giả&nbsp;- XVN21\r\n\r\n\r\n\t\r\n\tChiều cao tổng thể: 80cm\r\n\t\r\n\t\r\n\tChiều cao b&igrave;nh: 26cm\r\n\t\r\n\t\r\n\tĐ'
+FAIL /hoa-gia/: cards
+   cards: mirror len=31296 ours len=31320 first diff @1246
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tHoa sen lụa giả cao cấp m&agrave;u hồng tự nhi&ecirc;n, thiết kế tinh tế v&agr'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tHoa sen lụa giả cao cấp m&agrave;u hồng tự nhi&ecirc;n, thiết kế tinh tế v&ag'
+FAIL /hoa-hong-gia/: cards
+   cards: mirror len=13271 ours len=13356 first diff @1279
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&acirc;y hoa hồng giả&nbsp; trang tr&iacute; h&agrave;ng loại 1\n\tHoa hồng man'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&acirc;y hoa hồng giả&nbsp; trang tr&iacute; h&agrave;ng loại 1\r\n\tHoa hồng m'
+OK   /hoa-lan-gia/
+FAIL /hoa-sen-trang-tri-buc-tuong-bac/: cards
+   cards: mirror len=21650 ours len=21676 first diff @1419
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tK&iacute;ch thước bục: 80 x 50cm, ph&ugrave; hợp với hầu hết c&aacute;c mẫu bụ'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tK&iacute;ch thước bục: 80 x 50cm, ph&ugrave; hợp với hầu hết c&aacute;c mẫu b'
+FAIL /hoa-tu-dang-gia/: cards
+   cards: mirror len=15056 ours len=15120 first diff @3474
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&oacute; nhiều m&agrave;u sắc để lựa chọn: Xanh, t&iacute;m, hồng, cam,trắng,'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&oacute; nhiều m&agrave;u sắc để lựa chọn: Xanh, t&iacute;m, hồng, cam,trắng'
+FAIL /la-gia/page-2/: cards
+   cards: mirror len=2613 ours len=2339 first diff @1181
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tK&iacute;ch thước chiều cao: ~80cm\n\t\n\t\n\tK&iacute;ch thước l&aacute; sen: C&o'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tK&iacute;ch thước chiều cao: ~80cm\r\n\t\r\n\t\r\n\tK&iacute;ch thước l&aacute; sen'
+FAIL /la-gia/: cards
+   cards: mirror len=30741 ours len=30781 first diff @1383
+     mirror: 'h&aacute;nh nhiều l&aacute; c&oacute; quả si&ecirc;u bền đẹp\n\n&middot; K&iacute;ch thước c&agrave;nh d&agrave;i 70cm t&aacute;n l&aacute; c&'
+     ours  : 'h&aacute;nh nhiều l&aacute; c&oacute; quả si&ecirc;u bền đẹp\r\n\r\n&middot; K&iacute;ch thước c&agrave;nh d&agrave;i 70cm t&aacute;n l&aacute; '
+OK   /lien-he/
+OK   /meo-hay/page-2/
+OK   /meo-hay/
+FAIL /nguyen-thu/: ld,cards
+   ld: mirror len=0 ours len=734 first diff @0
+     mirror=None ours=ok
+   cards: mirror len=0 ours len=233 first diff @0
+     mirror: ''
+     ours  : '<div class="c30"></div>\n                <div class="flex-container">\n\n          '
+FAIL /reu-gia/: cards
+   cards: mirror len=24190 ours len=24280 first diff @3019
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tMẫu thảm trang tr&iacute; độc đ&aacute;o, m&ocirc; phỏng ch&acirc;n thật thảm '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tMẫu thảm trang tr&iacute; độc đ&aacute;o, m&ocirc; phỏng ch&acirc;n thật thảm'
+FAIL /san-pham/page-10/: cards
+   cards: mirror len=36827 ours len=35831 first diff @1273
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tPh&acirc;n loại: C&acirc;y nhập khẩu.\n\t\n\t\n\tK&iacute;ch thước: 180cm\n\t\n\t\n\tKiể'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tPh&acirc;n loại: C&acirc;y nhập khẩu.\r\n\t\r\n\t\r\n\tK&iacute;ch thước: 180cm\r\n\t\r'
+FAIL /san-pham/page-11/: cards
+   cards: mirror len=31483 ours len=31531 first diff @1371
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\nBạn đang muốn mua c&acirc;y khế giả? bạn cần t&igrave;m hiểu th&ocirc;ng tin ch'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\nBạn đang muốn mua c&acirc;y khế giả? bạn cần t&igrave;m hiểu th&ocirc;ng tin c'
+FAIL /san-pham/page-12/: cards
+   cards: mirror len=28850 ours len=28874 first diff @10479
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&agrave;nh chanh giả được thiết kế với 3 nh&aacute;nh\n\tC&agrave;nh c&oacute; '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&agrave;nh chanh giả được thiết kế với 3 nh&aacute;nh\r\n\tC&agrave;nh c&oacute'
+FAIL /san-pham/page-13/: cards
+   cards: mirror len=31386 ours len=31481 first diff @6553
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&agrave;nh l&aacute; xanh giả c&oacute; chiều d&agrave;i 60cm\n\tC&agrave;nh đư'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&agrave;nh l&aacute; xanh giả c&oacute; chiều d&agrave;i 60cm\r\n\tC&agrave;nh '
+FAIL /san-pham/page-14/: cards
+   cards: mirror len=38019 ours len=38259 first diff @1265
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tC&acirc;y Phong L&aacute; Đỏ&nbsp;giả trang tr&iacute;\n\t\n\t\n\tChất liệu: Th&ac'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tC&acirc;y Phong L&aacute; Đỏ&nbsp;giả trang tr&iacute;\r\n\t\r\n\t\r\n\tChất liệu: '
+FAIL /san-pham/page-15/: cards
+   cards: mirror len=40192 ours len=40423 first diff @1382
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tKiểu d&aacute;ng: M&ocirc; phỏng lại h&igrave;nh d&aacute;ng c&acirc;y hoa t'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tKiểu d&aacute;ng: M&ocirc; phỏng lại h&igrave;nh d&aacute;ng c&acirc;y hoa'
+FAIL /san-pham/page-16/: cards
+   cards: mirror len=37267 ours len=36680 first diff @1243
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tK&iacute;ch thước chiều cao: ~80cm\n\t\n\t\n\tK&iacute;ch thước b&ocirc;ng sen: Đư'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tK&iacute;ch thước chiều cao: ~80cm\r\n\t\r\n\t\r\n\tK&iacute;ch thước b&ocirc;ng se'
+FAIL /san-pham/page-17/: cards
+   cards: mirror len=35810 ours len=36035 first diff @1345
+     mirror: 'M&ocirc; tả b&igrave;nh hoa đ&agrave;o cao 70cm&nbsp;- XVN27\n\n\n\t\n\tChiều cao tổng thể: 70cm\n\t\n\t\n\tChiều cao b&igrave;nh: 21cm\n\t\n\t\n\tĐộ x&ograve'
+     ours  : 'M&ocirc; tả b&igrave;nh hoa đ&agrave;o cao 70cm&nbsp;- XVN27\r\n\r\n\r\n\t\r\n\tChiều cao tổng thể: 70cm\r\n\t\r\n\t\r\n\tChiều cao b&igrave;nh: 21cm\r\n\t\r\n\t\r\n\tĐ'
+FAIL /san-pham/page-18/: cards
+   cards: mirror len=37653 ours len=37896 first diff @1339
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: L&aacute; vải phủ lớp dầu b&oacute;ng, cuống l&otilde;i th&eacute'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: L&aacute; vải phủ lớp dầu b&oacute;ng, cuống l&otilde;i th&eacu'
+FAIL /san-pham/page-19/: cards
+   cards: mirror len=35692 ours len=35932 first diff @1285
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tKh&ocirc;ng gian của bạn sẽ bừng s&aacute;ng với chậu c&acirc;y cảnh để b&ag'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tKh&ocirc;ng gian của bạn sẽ bừng s&aacute;ng với chậu c&acirc;y cảnh để b&'
+FAIL /san-pham/page-2/: cards
+   cards: mirror len=30955 ours len=30980 first diff @1383
+     mirror: 'h&aacute;nh nhiều l&aacute; c&oacute; quả si&ecirc;u bền đẹp\n\n&middot; K&iacute;ch thước c&agrave;nh d&agrave;i 70cm t&aacute;n l&aacute; c&'
+     ours  : 'h&aacute;nh nhiều l&aacute; c&oacute; quả si&ecirc;u bền đẹp\r\n\r\n&middot; K&iacute;ch thước c&agrave;nh d&agrave;i 70cm t&aacute;n l&aacute; '
+FAIL /san-pham/page-20/: cards
+   cards: mirror len=35455 ours len=35689 first diff @1268
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: PVC cao cấp.\n\t\n\t\n\tThiết kế: M&ocirc; phỏng như c&acirc;y sen đ&aa'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: PVC cao cấp.\r\n\t\r\n\t\r\n\tThiết kế: M&ocirc; phỏng như c&acirc;y sen'
+FAIL /san-pham/page-21/: cards
+   cards: mirror len=36314 ours len=35920 first diff @1283
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Th&eacute;p v&agrave;&nbsp;PVC&nbsp;cao cấp\n\t\n\t\n\tThiết kế: Lấy cả'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Th&eacute;p v&agrave;&nbsp;PVC&nbsp;cao cấp\r\n\t\r\n\t\r\n\tThiết kế: L'
+FAIL /san-pham/page-22/: cards
+   cards: mirror len=37065 ours len=36949 first diff @1222
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tK&iacute;ch thước:&nbsp; D&acirc;y d&agrave;i 240cm\n\t\n\t\n\tM&agrave;u sắc: M&a'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tK&iacute;ch thước:&nbsp; D&acirc;y d&agrave;i 240cm\r\n\t\r\n\t\r\n\tM&agrave;u sắc'
+FAIL /san-pham/page-23/: cards
+   cards: mirror len=33888 ours len=33369 first diff @3075
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&acirc;y t&ugrave;ng mini để b&agrave;n được thiết kế bonsai\n\tChiều cao 45cm\n'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&acirc;y t&ugrave;ng mini để b&agrave;n được thiết kế bonsai\r\n\tChiều cao 45c'
+FAIL /san-pham/page-24/: cards
+   cards: mirror len=32443 ours len=32538 first diff @1282
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu gốm sứ cao cấp\n\tThiết kế nhỏ k&iacute;ch thước 15cmx25cm\n\tTh&iacute;'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu gốm sứ cao cấp\r\n\tThiết kế nhỏ k&iacute;ch thước 15cmx25cm\r\n\tTh&iacu'
+FAIL /san-pham/page-3/: cards
+   cards: mirror len=37881 ours len=37965 first diff @11232
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&agrave;nh l&aacute; Kim Tứ sở hữu chiều d&agrave;i l&ecirc;n tới 80cm, tạo d'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&agrave;nh l&aacute; Kim Tứ sở hữu chiều d&agrave;i l&ecirc;n tới 80cm, tạo '
+FAIL /san-pham/page-4/: cards
+   cards: mirror len=40101 ours len=38465 first diff @1230
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t&nbsp;Kh&aacute;ch dự &aacute;n li&ecirc;n hệ Hotline: 0898.596.933 để c&oacut'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t&nbsp;Kh&aacute;ch dự &aacute;n li&ecirc;n hệ Hotline: 0898.596.933 để c&oacu'
+FAIL /san-pham/page-5/: cards
+   cards: mirror len=30300 ours len=30062 first diff @3399
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tC&agrave;nh hoa sen xốp giả cao 105cm &ndash; mềm mại, nhẹ nh&agrave;ng như th'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tC&agrave;nh hoa sen xốp giả cao 105cm &ndash; mềm mại, nhẹ nh&agrave;ng như t'
+FAIL /san-pham/page-6/: cards
+   cards: mirror len=31635 ours len=30817 first diff @1330
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\n\n\n\n\n&nbsp; </div>  -->\n\n                                <div class="c5"></div>'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\r\n\r\n\r\n\r\n\r\n&nbsp; </div>  -->\n\n                                <div class="c5">'
+FAIL /san-pham/page-7/: cards
+   cards: mirror len=35189 ours len=34721 first diff @1398
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu: Th&acirc;n c&acirc;y l&agrave;m từ nhựa đ&uacute;c th&acirc;n l&oti'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu: Th&acirc;n c&acirc;y l&agrave;m từ nhựa đ&uacute;c th&acirc;n l&ot'
+FAIL /san-pham/page-8/: cards
+   cards: mirror len=35700 ours len=35877 first diff @1273
+     mirror: 'rc;u c&oacute; c&aacute;c k&iacute;ch thước 10cm, 15cm, 20cm\n\n&middot; Chất liệu: b&ecirc;n trong l&agrave; xốp b&ecirc;n ngo&agrave;i phủ r'
+     ours  : 'rc;u c&oacute; c&aacute;c k&iacute;ch thước 10cm, 15cm, 20cm\r\n\r\n&middot; Chất liệu: b&ecirc;n trong l&agrave; xốp b&ecirc;n ngo&agrave;i phủ'
+FAIL /san-pham/page-9/: cards
+   cards: mirror len=38223 ours len=38481 first diff @1338
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tChất liệu: Th&acirc;n c&acirc;y l&agrave;m từ nhựa dẻo PE chắc chắn. L&aacute;'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tChất liệu: Th&acirc;n c&acirc;y l&agrave;m từ nhựa dẻo PE chắc chắn. L&aacute'
+FAIL /san-pham/: cards
+   cards: mirror len=41099 ours len=41202 first diff @1278
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu cao su non cao cấp, tạo h&igrave;nh l&aacute; v&agrave; th&acirc;n'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu cao su non cao cấp, tạo h&igrave;nh l&aacute; v&agrave; th&acirc'
+FAIL /sen-da-gia/: cards
+   cards: mirror len=18582 ours len=18666 first diff @1273
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: PVC cao cấp\n\t\n\t\n\tThiết kế: Chậu c&acirc;y sen đ&aacute; mix nhiều'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: PVC cao cấp\r\n\t\r\n\t\r\n\tThiết kế: Chậu c&acirc;y sen đ&aacute; mix '
+FAIL /sen-gia/page-2/: cards
+   cards: mirror len=7653 ours len=6831 first diff @1221
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tK&iacute;ch thước chiều cao: ~80cm\n\t\n\t\n\tK&iacute;ch thước nụ sen: Đường k&ia'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tK&iacute;ch thước chiều cao: ~80cm\r\n\t\r\n\t\r\n\tK&iacute;ch thước nụ sen: Đường'
+FAIL /sen-gia/: cards
+   cards: mirror len=37197 ours len=37347 first diff @1246
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\tHoa sen lụa giả cao cấp m&agrave;u hồng tự nhi&ecirc;n, thiết kế tinh tế v&agr'
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\tHoa sen lụa giả cao cấp m&agrave;u hồng tự nhi&ecirc;n, thiết kế tinh tế v&ag'
+OK   /thi-cong-tieu-canh/
+OK   /tieu-canh-cay-gia/
+OK   /tin-san-pham/page-2/
+OK   /tin-san-pham/page-3/
+OK   /tin-san-pham/
+FAIL /top-san-pham-ban-chay/: cards
+   cards: mirror len=21199 ours len=21328 first diff @1295
+     mirror: '    <!--    <div class="producthot-item__intro text-line-2">\n\t\n\tChất liệu: Th&eacute;p,&nbsp;PVC&nbsp;cao cấp\n\t\n\t\n\tThiết kế: M&ocirc; phỏng '
+     ours  : '    <!--    <div class="producthot-item__intro text-line-2">\r\n\t\r\n\tChất liệu: Th&eacute;p,&nbsp;PVC&nbsp;cao cấp\r\n\t\r\n\t\r\n\tThiết kế: M&ocirc; p'
+FAIL /trai-cay-gia/: cards
+   cards: mirror len=27478 ours len=27565 first diff @1386
+     mirror: 'hiệu ứng trang tr&iacute; nổi bật v&agrave; ch&acirc;n thực.\n\n&middot; &nbsp;Mỗi ch&ugrave;m gồm 4 quả được bố tr&iacute; h&agrave;i h&ograv'
+     ours  : 'hiệu ứng trang tr&iacute; nổi bật v&agrave; ch&acirc;n thực.\r\n\r\n&middot; &nbsp;Mỗi ch&ugrave;m gồm 4 quả được bố tr&iacute; h&agrave;i h&ogr'
+OK   /tuong-cay-gia/
+OK   /tuong-hoa-gia/
+OK   /ve-chung-toi/
+
+checked=139 fails=102

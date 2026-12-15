@@ -1,0 +1,27 @@
+{
+    "name": "banner-slider",
+    "version": "1.0.0",
+    "description": "Slider builder — CRUD nhiều slider (bảng sliders + slider_slides), nhúng vào trang con qua token [slider:slug].",
+    "type": "data",
+    "priority": 5,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\BannerSlider\\Providers\\BannerSliderServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\BannerSlider\\": "src/"
+        }
+    },
+    "provides": [
+        "banner-slider.admin"
+    ],
+    "admin": {
+        "nav": {
+            "label": "Slider builder",
+            "url": "/dashboard/banner-slider",
+            "icon": "🎞️"
+        }
+    }
+}

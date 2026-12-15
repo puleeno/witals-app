@@ -1,0 +1,59 @@
+{
+    "name": "news",
+    "version": "1.0.0",
+    "description": "Tin tức (content type=news) — list + detail render bằng Stempler; data sống trong bảng `content`.",
+    "type": "data",
+    "priority": 45,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\News\\Providers\\NewsServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\News\\": "src/"
+        }
+    },
+    "provides": [
+        "news.data"
+    ],
+    "admin": {
+        "data_type": "Tin tức",
+        "group_icon": "📄",
+        "group": "Nội dung",
+        "nav": {
+            "label": "Tin tức",
+            "url": "/dashboard/news",
+            "icon": "📰"
+        },
+        "crud": {
+            "table": "content",
+            "pk": "id",
+            "title": "Tin tức",
+            "title_field": "title",
+            "filters": {
+                "type": "news"
+            },
+            "list_fields": [
+                "title",
+                "url",
+                "is_active",
+                "published_at"
+            ],
+            "form_fields": [
+                "title",
+                "seo_title",
+                "url",
+                "category_id",
+                "is_active",
+                "excerpt",
+                "body",
+                "seo_keywords",
+                "seo_description",
+                "image",
+                "sort_order",
+                "on_home"
+            ]
+        }
+    }
+}

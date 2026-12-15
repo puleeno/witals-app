@@ -1,0 +1,42 @@
+{
+    "name": "settings",
+    "version": "1.0.0",
+    "description": "Cấu hình site dạng key/value — hợp nhất legacy settings / settingshow / static / static_text / banner_slider config.",
+    "type": "data",
+    "priority": 42,
+    "enabled": true,
+    "depends": [],
+    "providers": [],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Settings\\": "src/"
+        }
+    },
+    "provides": [
+        "settings.data"
+    ],
+    "admin": {
+        "data_type": "Cấu hình",
+        "group": "Hệ thống",
+        "group_icon": "⚙️",
+        "nav": {
+            "label": "Cấu hình site",
+            "url": "/dashboard/settings",
+            "icon": "⚙️"
+        },
+        "crud": {
+            "table": "settings",
+            "pk": "id",
+            "title": "Cấu hình site",
+            "title_field": "name",
+            "list_fields": [
+                "name",
+                "updated_at"
+            ],
+            "form_fields": [
+                "name",
+                "value"
+            ]
+        }
+    }
+}

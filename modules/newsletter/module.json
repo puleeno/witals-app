@@ -1,0 +1,49 @@
+{
+    "name": "newsletter",
+    "version": "1.0.0",
+    "description": "Newsletter subscribers — bảng newsletter_subscribers (hợp nhất legacy).",
+    "type": "data",
+    "priority": 40,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\Newsletter\\Providers\\NewsletterServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Newsletter\\": "src/"
+        }
+    },
+    "provides": [
+        "newsletter.data"
+    ],
+    "admin": {
+        "data_type": "Marketing",
+        "group_icon": "📣",
+        "group": "Marketing",
+        "nav": {
+            "label": "Newsletter",
+            "url": "/dashboard/newsletter",
+            "icon": "✉️"
+        },
+        "crud": {
+            "table": "newsletter_subscribers",
+            "pk": "id",
+            "title": "Đăng ký nhận tin",
+            "title_field": "email",
+            "list_fields": [
+                "email",
+                "name",
+                "phone",
+                "created_at"
+            ],
+            "form_fields": [
+                "email",
+                "name",
+                "phone",
+                "address",
+                "message"
+            ]
+        }
+    }
+}

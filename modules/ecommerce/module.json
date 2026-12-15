@@ -1,0 +1,67 @@
+{
+    "name": "ecommerce",
+    "version": "1.0.0",
+    "description": "Ecommerce — sản phẩm (products), giỏ hàng (session) và đơn hàng (orders).",
+    "type": "data",
+    "priority": 47,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\Ecommerce\\Providers\\EcommerceServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Ecommerce\\": "src/"
+        }
+    },
+    "provides": [
+        "ecommerce.data",
+        "ecommerce.cart"
+    ],
+    "config": {
+        "paths": {
+            "products": "/san-pham",
+            "cart": "/gio-hang",
+            "addcart": "/addcart"
+        }
+    },
+    "admin": {
+        "data_type": "Sản phẩm",
+        "group_icon": "🛒",
+        "group": "Bán Hàng",
+        "nav": {
+            "label": "Sản phẩm",
+            "url": "/dashboard/ecommerce",
+            "icon": "🛒"
+        },
+        "crud": {
+            "table": "products",
+            "pk": "id",
+            "title": "Sản phẩm",
+            "title_field": "title",
+            "list_fields": [
+                "title",
+                "price",
+                "discount_price",
+                "is_active"
+            ],
+            "form_fields": [
+                "title",
+                "category_id",
+                "sku",
+                "price",
+                "price_label",
+                "discount_percent",
+                "discount_price",
+                "is_active",
+                "is_new",
+                "summary",
+                "body",
+                "image",
+                "url",
+                "sort_order",
+                "tags"
+            ]
+        }
+    }
+}

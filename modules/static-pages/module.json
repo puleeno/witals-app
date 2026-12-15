@@ -1,0 +1,57 @@
+{
+    "name": "static-pages",
+    "version": "1.0.0",
+    "description": "Trang tĩnh (content type=page) — chính sách/giới thiệu; data trong bảng `content`.",
+    "type": "data",
+    "priority": 46,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\StaticPages\\Providers\\StaticPagesServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\StaticPages\\": "src/"
+        }
+    },
+    "provides": [
+        "static-pages.data"
+    ],
+    "admin": {
+        "data_type": "Trang tĩnh",
+        "group_icon": "📄",
+        "group": "Nội dung",
+        "nav": {
+            "label": "Trang tĩnh",
+            "url": "/dashboard/static-pages",
+            "icon": "📄"
+        },
+        "crud": {
+            "table": "content",
+            "pk": "id",
+            "title": "Trang tĩnh",
+            "title_field": "title",
+            "filters": {
+                "type": "page"
+            },
+            "list_fields": [
+                "title",
+                "url",
+                "category_id",
+                "is_active"
+            ],
+            "form_fields": [
+                "title",
+                "seo_title",
+                "url",
+                "category_id",
+                "is_active",
+                "excerpt",
+                "body",
+                "seo_keywords",
+                "seo_description",
+                "sort_order"
+            ]
+        }
+    }
+}

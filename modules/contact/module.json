@@ -1,0 +1,56 @@
+{
+    "name": "contact",
+    "version": "1.0.0",
+    "description": "Liên hệ — form contact public + inbox form_submissions (form=contact).",
+    "type": "data",
+    "priority": 41,
+    "enabled": true,
+    "depends": [],
+    "providers": [
+        "Modules\\Contact\\Providers\\ContactServiceProvider"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Contact\\": "src/"
+        }
+    },
+    "provides": [
+        "contact.data"
+    ],
+    "admin": {
+        "data_type": "Liên hệ",
+        "group_icon": "✉️",
+        "nav": {
+            "label": "Liên hệ",
+            "url": "/dashboard/contact",
+            "icon": "✉️"
+        },
+        "crud": {
+            "table": "form_submissions",
+            "pk": "id",
+            "title": "Liên hệ",
+            "title_field": "name",
+            "filters": {
+                "form": "contact"
+            },
+            "list_fields": [
+                "name",
+                "email",
+                "phone",
+                "is_read",
+                "created_at"
+            ],
+            "form_fields": [
+                "name",
+                "email",
+                "phone",
+                "address",
+                "subject",
+                "body",
+                "is_read",
+                "status"
+            ]
+        },
+        "group": "Liên hệ"
+    }
+}
