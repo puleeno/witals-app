@@ -217,6 +217,64 @@ export interface BannerPresetTemplate {
 
 export const BANNER_TEMPLATES: BannerPresetTemplate[] = [
   {
+    // Slideshow trang chủ của web cũ (legacy Swiper #slide_home):
+    // full-bleed 1 slide/lượt, speed 500ms, autoplay delay 3000ms, loop,
+    // prev/next arrows, hover stop/start — không dots/thumbnails. Text
+    // overlay trong legacy bị comment out nên slide chỉ là ảnh trơn
+    // (2560×934 → 21:9), đúng 2 banner thật /uploaded/logo/banner-0X.jpg.
+    key: 'legacy-homepage',
+    label: 'Trang chủ (Web cũ)',
+    summary: 'Full-bleed Hero · Slide 500ms · Autoplay 3s',
+    build: () => ({
+      id: `banner-${Date.now()}`,
+      title: 'Trang chủ (Web cũ)',
+      layout: 'hero',
+      aspectRatio: '21/9',
+      transition: 'slide',
+      durationMs: 500,
+      autoplay: true,
+      intervalMs: 3000,
+      loop: true,
+      pauseOnHover: true,
+      showArrows: true,
+      showDots: false,
+      showThumbnails: false,
+      showProgress: false,
+      slides: [
+        {
+          id: `slide-${Date.now()}-1`,
+          kind: 'image-only',
+          imageUrl: '/uploaded/logo/banner-01.jpg',
+          alt: 'SlideHome01',
+          kicker: '',
+          headline: '',
+          description: '',
+          ctaLabel: '',
+          ctaHref: '',
+          align: 'left',
+          focalPoint: 'center',
+          layerAnimation: 'none',
+          scrimStrength: 0,
+        },
+        {
+          id: `slide-${Date.now()}-2`,
+          kind: 'image-only',
+          imageUrl: '/uploaded/logo/banner-02.jpg',
+          alt: 'SlideHome02',
+          kicker: '',
+          headline: '',
+          description: '',
+          ctaLabel: '',
+          ctaHref: '',
+          align: 'left',
+          focalPoint: 'center',
+          layerAnimation: 'none',
+          scrimStrength: 0,
+        },
+      ],
+    }),
+  },
+  {
     key: 'product-carousel',
     label: 'Product Showcase Carousel',
     summary: '3-Column Grid · Split Product cards',
