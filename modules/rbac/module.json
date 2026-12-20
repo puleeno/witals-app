@@ -1,0 +1,18 @@
+{
+    "name": "rbac",
+    "version": "1.0.0",
+    "description": "Role-based access control tables (roles, permissions, pivots).",
+    "type": "system",
+    "priority": 1,
+    "enabled": true,
+    "depends": [],
+    "providers": [],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Rbac\\": "src/"
+        }
+    },
+    "provides": [
+        "rbac.data"
+    ]
+}

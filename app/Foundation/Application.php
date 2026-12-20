@@ -156,6 +156,7 @@ class Application extends BaseApplication
             \App\Providers\ViewServiceProvider::class,
             \App\Providers\RouteServiceProvider::class,
             \App\Providers\AppServiceProvider::class,
+            \App\Providers\RbacServiceProvider::class,
             \App\Providers\ModuleCrudServiceProvider::class,
             \App\Providers\ConsoleServiceProvider::class,
         ]);
@@ -187,6 +188,9 @@ class Application extends BaseApplication
                     $witalsManager = $this->make(\Witals\Framework\Module\ModuleManager::class);
                     $witalsManager->registerModuleRoutes($registry);
                 }
+
+                // Framework auth: populate AuthContext from PASETO token cookie.
+                $registry->addMiddleware(\Witals\Framework\Auth\Middleware\AuthMiddleware::class);
 
                 // Admin auth only applies to admin routes — lazy-load
                 $registry->addMiddlewareFor(

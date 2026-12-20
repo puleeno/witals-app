@@ -72,6 +72,21 @@ class SiteContext
     {
         $dirPath = (string) ($this->settings['dir_path'] ?? '');
 
+        $user = null;
+        try {
+            $tokenId = $_COOKIE['token'] ?? null;
+            if (is_string($tokenId) && $tokenId !== '') {
+                $storage = $this->app->make(\Witals\Framework\Contracts\Auth\TokenStorageInterface::class);
+                $token = $storage->load($tokenId);
+                $user = $token ? $token->getPayload() : null;
+            }
+        } catch (\Throwable) {
+            $user = null;
+        }
+        $isAdmin = is_array($user) && in_array(strtolower((string) ($user['role'] ?? '')), ['admin', 'super_admin', 'administrator', 'editor'], true);
+        $adminName = is_array($user) ? (string) ($user['name'] ?? $user['email'] ?? 'Admin') : '';
+        $adminBar = $isAdmin ? $this->buildAdminBar($adminName) : '';
+
         return [
             'site_name'        => (string) ($this->settings['site_name'] ?? config('app.name', 'Xanhvina')),
             'site_url'         => (string) config('app.url', ''),
@@ -110,7 +125,62 @@ class SiteContext
             'page_keywords'    => (string) ($this->settings['site_keywords'] ?? ''),
             'page_url'         => '',
             'page_image'       => self::HOST . '/uploaded/logo/logo.png',
+            'is_admin'         => $isAdmin,
+            'admin_user_name'  => $adminName,
+            'admin_bar'        => $adminBar,
         ];
+    }
+
+    /**
+     * Admin bar HTML for the currently authenticated admin (cookie token).
+     * Reused by other renderers (e.g. Embroidery DocumentRenderer).
+     */
+    public function adminBar(): string
+    {
+        $user = null;
+        try {
+            $tokenId = $_COOKIE['token'] ?? null;
+            if (is_string($tokenId) && $tokenId !== '') {
+                $storage = $this->app->make(\Witals\Framework\Contracts\Auth\TokenStorageInterface::class);
+                $token = $storage->load($tokenId);
+                $user = $token ? $token->getPayload() : null;
+            }
+        } catch (\Throwable) {
+            $user = null;
+        }
+
+        if (!is_array($user)) {
+            return '';
+        }
+        $role = strtolower((string) ($user['role'] ?? ''));
+        if (!in_array($role, ['admin', 'super_admin', 'administrator', 'editor'], true)) {
+            return '';
+        }
+        $name = htmlspecialchars((string) ($user['name'] ?? $user['email'] ?? 'Admin'), ENT_QUOTES);
+
+        return $this->buildAdminBar($name);
+    }
+
+    private function buildAdminBar(string $name): string
+    {
+        return '<style>'
+            . 'html{margin-top:32px !important;}'
+            . '#xv-admin-bar{position:fixed;top:0;left:0;right:0;height:32px;background:#1d2327;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 16px;font-family:Arial,sans-serif;font-size:13px;}'
+            . '#xv-admin-bar a{color:#fff;text-decoration:none;margin-right:16px;}'
+            . '#xv-admin-bar a:hover{color:#72aee6;}'
+            . '#xv-admin-bar .xv-ab-title{font-weight:600;margin-right:24px;}'
+            . '#xv-admin-bar .xv-ab-right{margin-left:auto;display:flex;align-items:center;gap:12px;}'
+            . '#xv-admin-bar form{display:inline;margin:0;}'
+            . '#xv-admin-bar button{background:none;border:none;color:#fff;cursor:pointer;font-size:13px;padding:0;}'
+            . '#xv-admin-bar button:hover{color:#72aee6;}'
+            . '</style>'
+            . '<div id="xv-admin-bar">'
+            . '<a class="xv-ab-title" href="/dashboard">Xanhvina Admin</a>'
+            . '<a href="/dashboard">Bảng điều khiển</a>'
+            . '<a href="/">Xem trang</a>'
+            . '<div class="xv-ab-right"><span>Xin chào, ' . $name . '</span>'
+            . '<form method="post" action="/logout"><button type="submit">Đăng xuất</button></form></div>'
+            . '</div>';
     }
 
     private function buildLogo(string $dirPath): string

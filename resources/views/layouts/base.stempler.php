@@ -75,6 +75,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         {!! ($bodypage ?? '') . "\n" !!}
 		
+{!! ($admin_bar ?? '') . "\n" !!}
         <div id="page">
 
             <div class="header-search topheader hide-on-pad hide-on-tab">

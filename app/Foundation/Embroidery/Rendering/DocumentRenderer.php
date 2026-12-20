@@ -22,6 +22,14 @@ class DocumentRenderer
         $bg = (string) ($settings['page_background'] ?? '#ffffff');
         $sectionsHtml = $this->renderer->renderPage($page);
 
+        $adminBar = '';
+        try {
+            $site = \app(\App\Foundation\Site\SiteContext::class);
+            $adminBar = $site->adminBar();
+        } catch (\Throwable) {
+            $adminBar = '';
+        }
+
         // Collect JS payload from elements + page-level settings.
         $elements = is_array($page['elements'] ?? null) ? $page['elements'] : [];
         $elementObjects = [];
@@ -53,6 +61,9 @@ class DocumentRenderer
         $lines[] = '  </style>';
         $lines[] = '</head>';
         $lines[] = '<body>';
+        if ($adminBar !== '') {
+            $lines[] = $adminBar;
+        }
         $lines[] = '<main>';
         $lines[] = $sectionsHtml;
         $lines[] = '</main>';

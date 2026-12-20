@@ -289,3 +289,17 @@ if (!function_exists('redirect')) {
         return \Witals\Framework\Http\Response::redirect($url, $status);
     }
 }
+
+if (!function_exists('auth')) {
+    function auth(): \App\Foundation\Auth\AuthManager
+    {
+        return app(\App\Foundation\Auth\AuthManager::class);
+    }
+}
+
+if (!function_exists('gate')) {
+    function gate(): \App\Foundation\Auth\Gate
+    {
+        return app(\App\Foundation\Auth\Gate::class);
+    }
+}

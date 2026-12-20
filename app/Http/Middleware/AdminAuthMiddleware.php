@@ -8,6 +8,7 @@ use Witals\Framework\Contracts\Auth\AuthContextInterface;
 use Witals\Framework\Http\Request;
 use Witals\Framework\Http\Response;
 use App\Foundation\Application;
+use App\Foundation\Auth\Contracts\RoleRepositoryInterface;
 
 /**
  * Admin Authentication Middleware
@@ -27,10 +28,13 @@ class AdminAuthMiddleware
 
     protected Application $app;
 
-    public function __construct(Application $app, ?AuthContextInterface $auth = null)
+    protected ?RoleRepositoryInterface $roles = null;
+
+    public function __construct(Application $app, ?AuthContextInterface $auth = null, ?RoleRepositoryInterface $roles = null)
     {
         $this->app = $app;
         $this->auth = $auth;
+        $this->roles = $roles;
     }
 
     public function handle(Request $request, callable $next): Response
@@ -43,8 +47,24 @@ class AdminAuthMiddleware
         }
 
         // Skip auth check when disabled in config (dev mode)
-        if (!$this->app->config('admin.auth.enabled', false)) {
+        if (!$this->app->config('admin.auth.enabled', true)) {
             return $next($request);
+        }
+
+        if ($this->auth === null) {
+            try {
+                $this->auth = $this->app->make(\Witals\Framework\Contracts\Auth\AuthContextInterface::class);
+            } catch (\Throwable) {
+                $this->auth = null;
+            }
+        }
+
+        if ($this->roles === null) {
+            try {
+                $this->roles = $this->app->make(RoleRepositoryInterface::class);
+            } catch (\Throwable) {
+                $this->roles = null;
+            }
         }
 
         if ($this->auth === null) {
@@ -92,6 +112,14 @@ class AdminAuthMiddleware
         // 2. Check token payload (Fallback or Direct)
         if ($token !== null) {
             $payload = $token->getPayload();
+
+            // RBAC: consult role repository when user_id is available.
+            if ($this->roles !== null && isset($payload['user_id'])) {
+                if ($this->roles->userHasRole($payload['user_id'], ['admin', 'super_admin', 'administrator', 'editor'])) {
+                    return true;
+                }
+            }
+
             $role = $payload['role'] ?? $payload['roles'] ?? null;
             
             if (is_string($role)) {

@@ -351,21 +351,30 @@ class AuthController
             ]);
         }
 
-        // Create auth token
-        $tokenStorage = $this->app->make(TokenStorageInterface::class);
+        // Create auth token via RBAC AuthManager (PASETO v4.local)
         $httpTransport = $this->app->make(HttpTransportInterface::class);
         $authContext = $this->app->make(AuthContextInterface::class);
+        $authManager = $this->app->make(\App\Foundation\Auth\AuthManager::class);
+        $rolesRepo = $this->app->make(\App\Foundation\Auth\Contracts\RoleRepositoryInterface::class);
 
         $expiresAt = $remember
             ? Chronos::now()->addDays(30)
             : Chronos::now()->addHours(8);
 
-        $token = $tokenStorage->create([
-            'user_id' => $user['id'],
-            'email'   => $user['email'],
-            'role'    => $user['role'] ?? 'admin',
-            'name'    => $user['name'] ?? $user['email'],
-        ], $expiresAt);
+        $userId = $user['id'];
+        $roles = $rolesRepo->rolesForUser($userId);
+        $permissions = $rolesRepo->permissionsForUser($userId);
+
+        $authenticatable = new \App\Foundation\Auth\Models\GenericUser([
+            'user_id' => $userId,
+            'email' => $user['email'] ?? '',
+            'name' => $user['name'] ?? ($user['email'] ?? ''),
+            'role' => $roles[0] ?? ($user['role'] ?? 'user'),
+            'roles' => $roles,
+            'permissions' => $permissions,
+        ]);
+
+        $token = $authManager->guard()->login($authenticatable, $expiresAt);
 
         $authContext->start($token);
 
