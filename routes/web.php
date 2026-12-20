@@ -39,3 +39,6 @@ $router->post('/api/markdown/preview', static function (\Witals\Framework\Http\R
 
     return Response::json(['html' => \App\Foundation\Support\Markdown::render($body)]);
 });
+
+// Embroidery (page builder) rendered by PHP Elementor-style engine
+$router->get('/embroidery/{id}', [\App\Http\Controllers\EmbroideryPageController::class, 'show']);
