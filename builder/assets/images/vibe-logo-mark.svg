@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vibe">
+  <title>Vibe</title>
+  <defs>
+    <linearGradient id="vibeLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A80446"/>
+      <stop offset="100%" stop-color="#C8135A"/>
+    </linearGradient>
+    <linearGradient id="vibeRight" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DF3366"/>
+      <stop offset="100%" stop-color="#F25B7E"/>
+    </linearGradient>
+  </defs>
+  <!-- Left ribbon plane -->
+  <path d="M9 13.5C7.6 13.5 6.8 15 7.5 16.2L25.5 49.5C26.2 50.8 27.5 51.5 29 51.5H35.2L19.3 15.8C18.7 14.4 17.3 13.5 15.8 13.5H9Z" fill="url(#vibeLeft)"/>
+  <!-- Subtle fold shadow -->
+  <path d="M27.8 36.2L35.2 51.5H29L27.8 36.2Z" fill="#7D0333" opacity="0.45"/>
+  <!-- Right overlapping ribbon plane -->
+  <path d="M55 13.5C56.4 13.5 57.2 15 56.5 16.2L38.2 49.5C37.5 50.8 36.2 51.5 34.7 51.5H28.3C27.2 51.5 26.5 50.4 27 49.4L44.8 15.6C45.5 14.3 46.8 13.5 48.2 13.5H55Z" fill="url(#vibeRight)"/>
+</svg>

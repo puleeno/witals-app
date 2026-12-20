@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embroidery | Preview</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/vibe-logo-mark.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,600,700|Roboto+Slab:400,700|Open+Sans:400,600,700|Lato:400,700|Montserrat:500,700|Merriweather:400,700|Playfair+Display:400,700&display=swap" />
+  <link rel="stylesheet" href="/assets/lib/eicons/css/embroidery-icons.min.css" />
+  <link rel="stylesheet" href="/assets/lib/font-awesome/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="/assets/lib/animate.css/animate.min.css" />
+  <link rel="stylesheet" href="/assets/css/frontend.min.css" />
+  <link rel="stylesheet" href="/studio.css" />
+  <link rel="stylesheet" href="/site-chrome.css" />
+  <link rel="stylesheet" href="/banner-slider.css" />
+  <style>
+    html, body { overflow: auto; height: auto; background: #fff; }
+    .emb-preview-bar { position: sticky; top: 0; z-index: 100; background: #495157; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; font-size: 12px; }
+    .emb-preview-bar a { color: #fff; text-decoration: none; background: #B7084E; padding: 5px 12px; border-radius: 3px; font-weight: 500; }
+    .emb-preview-bar a.secondary { background: #39b54a; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div class="emb-preview-bar">
+    <div><strong id="preview-title">Embroidery Preview</strong></div>
+    <div>
+      <a href="/" target="_top">Back to Editor</a>
+      <a id="preview-export-link" href="/api/export/home" class="secondary">Export HTML</a>
+    </div>
+  </div>
+  <main id="preview-root"></main>
+  <script src="/site-chrome.js"></script>
+  <script src="/banner-slider.js"></script>
+  <script src="/preview.js"></script>
+</body>
+</html>

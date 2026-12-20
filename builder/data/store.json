@@ -1,0 +1,2391 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-20T14:47:58.822Z",
+  "pages": [
+    [
+      "home",
+      {
+        "id": "home",
+        "title": "Embroidery Landing Page",
+        "status": "publish",
+        "settings": {
+          "page_background": "#ffffff",
+          "canvas_mode": true,
+          "hide_title": true
+        },
+        "elements": [
+          {
+            "id": "sec_08881bb9",
+            "elType": "section",
+            "structure": 10,
+            "settings": {
+              "background_color": "#495157",
+              "background_gradient": "#B7084E",
+              "padding_top": 84,
+              "padding_bottom": 96,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed",
+              "shape_divider_bottom": "waves",
+              "shape_divider_bottom_color": "#ffffff",
+              "shape_divider_bottom_height": 60,
+              "shape_divider_bottom_flip": false
+            },
+            "elements": [
+              {
+                "id": "col_2e32a402",
+                "elType": "column",
+                "width": 100,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_2298015c",
+                    "elType": "widget",
+                    "widgetType": "heading",
+                    "settings": {
+                      "title": "Performance-First Page Builder",
+                      "header_size": "h1",
+                      "align": "center",
+                      "title_color": "#ffffff",
+                      "font_family": "Roboto",
+                      "font_size": 46,
+                      "font_weight": "700",
+                      "link": ""
+                    }
+                  },
+                  {
+                    "id": "w_b5476b24",
+                    "elType": "widget",
+                    "widgetType": "text-editor",
+                    "settings": {
+                      "text": "Build blazing-fast, responsive pages with clean semantic HTML, 18 SVG shape dividers, and zero bloat — designed for Core Web Vitals optimization.",
+                      "align": "center",
+                      "text_color": "#f1f3f5",
+                      "font_size": 17,
+                      "line_height": 1.65
+                    }
+                  },
+                  {
+                    "id": "w_5377b7ce",
+                    "elType": "widget",
+                    "widgetType": "spacer",
+                    "settings": {
+                      "space": 18
+                    }
+                  },
+                  {
+                    "id": "w_bbcfc3a1",
+                    "elType": "widget",
+                    "widgetType": "button",
+                    "settings": {
+                      "text": "Explore Components",
+                      "link": "#features",
+                      "align": "center",
+                      "size": "lg",
+                      "background_color": "#39b54a",
+                      "text_color": "#ffffff",
+                      "border_radius": 4
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_5ae37ba1",
+            "elType": "section",
+            "structure": 10,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 28,
+              "padding_bottom": 20,
+              "padding_left": 20,
+              "padding_right": 20,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_004fac9f",
+                "elType": "column",
+                "width": 100,
+                "settings": {
+                  "padding": 0
+                },
+                "elements": [
+                  {
+                    "id": "w_522067f9",
+                    "elType": "widget",
+                    "widgetType": "banner-slider",
+                    "settings": {
+                      "preset": "ms-classic",
+                      "display_mode": "fullwidth",
+                      "slide_style": "overlay",
+                      "transition": "ken-burns",
+                      "transition_speed": 800,
+                      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+                      "height": 480,
+                      "border_radius": 0,
+                      "gap": 14,
+                      "slides_per_view": 2,
+                      "skin": "dark",
+                      "autoplay": true,
+                      "autoplay_speed": 5500,
+                      "pause_on_hover": true,
+                      "loop": true,
+                      "swipe": true,
+                      "keyboard": true,
+                      "show_arrows": true,
+                      "arrow_style": "minimal",
+                      "show_dots": true,
+                      "pagination_style": "thumbnails",
+                      "thumb_position": "below",
+                      "timer_style": "circle",
+                      "show_counter": true,
+                      "show_progress_bar": false,
+                      "slides": [
+                        {
+                          "id": "sl_1",
+                          "badge": "Architecture",
+                          "title": "Spaces Shaped by Natural Light",
+                          "subtitle": "Full-bleed photography with balanced dark scrims, hairline navigation, and layered editorial typography inspired by Master Slider.",
+                          "cta_text": "Explore Projects",
+                          "cta_link": "#features",
+                          "secondary_text": "Studio Info",
+                          "secondary_link": "#",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-architecture.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.34)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "left",
+                          "vertical_align": "center",
+                          "content_animation": "fadeUp"
+                        },
+                        {
+                          "id": "sl_2",
+                          "badge": "Creative Process",
+                          "title": "Crafted Tools for Modern Studios",
+                          "subtitle": "Switch seamlessly between classic hairline arrows, ring autoplay timer, bottom caption bars, and pointer thumbnail strips.",
+                          "cta_text": "View Process",
+                          "cta_link": "#",
+                          "secondary_text": "",
+                          "secondary_link": "",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-workspace.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.36)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "left",
+                          "vertical_align": "center",
+                          "content_animation": "fadeLeft"
+                        },
+                        {
+                          "id": "sl_3",
+                          "badge": "Collection 2026",
+                          "title": "Timeless Material & Form",
+                          "subtitle": "Solid matte backgrounds and sharp photography keep focus on your products without distracting neon gradients.",
+                          "cta_text": "Shop Lookbook",
+                          "cta_link": "#",
+                          "secondary_text": "Details",
+                          "secondary_link": "#",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-product-studio.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.24)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#c29b61",
+                          "align": "right",
+                          "vertical_align": "center",
+                          "content_animation": "zoomIn"
+                        },
+                        {
+                          "id": "sl_4",
+                          "badge": "Journal",
+                          "title": "Across High Alpine Horizons",
+                          "subtitle": "Pair Ken Burns cinema motion, crossfade, or parallax transitions with a decoupled frontend runtime built for speed.",
+                          "cta_text": "Read Story",
+                          "cta_link": "#",
+                          "secondary_text": "",
+                          "secondary_link": "",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-mountain-horizon.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.30)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "center",
+                          "vertical_align": "center",
+                          "content_animation": "fadeUp"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_773776c1",
+            "elType": "section",
+            "structure": 30,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 56,
+              "padding_bottom": 48,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_346d6ae9",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_fc71aabf",
+                    "elType": "widget",
+                    "widgetType": "icon-box",
+                    "settings": {
+                      "icon": "fa fa-bolt",
+                      "title_text": "Lightweight Footprint",
+                      "description_text": "Minimal CSS and modular assets keep page delivery fast on desktop and mobile.",
+                      "position": "top",
+                      "align": "center",
+                      "primary_color": "#B7084E",
+                      "title_color": "#495157",
+                      "text_color": "#6d7882"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_c9570dd3",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_7335fe92",
+                    "elType": "widget",
+                    "widgetType": "icon-box",
+                    "settings": {
+                      "icon": "fa fa-desktop",
+                      "title_text": "Responsive Preview",
+                      "description_text": "Switch seamlessly between Desktop, Tablet (768px), and Mobile (360px) viewports.",
+                      "position": "top",
+                      "align": "center",
+                      "primary_color": "#B7084E",
+                      "title_color": "#495157",
+                      "text_color": "#6d7882"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_75e3bbc2",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_db2526e2",
+                    "elType": "widget",
+                    "widgetType": "icon-box",
+                    "settings": {
+                      "icon": "fa fa-code",
+                      "title_text": "Clean Code Output",
+                      "description_text": "Export semantic HTML pages powered directly by the original Embroidery stylesheet.",
+                      "position": "top",
+                      "align": "center",
+                      "primary_color": "#B7084E",
+                      "title_color": "#495157",
+                      "text_color": "#6d7882"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_f2ea622d",
+            "elType": "section",
+            "structure": 20,
+            "settings": {
+              "background_color": "#f1f3f5",
+              "background_gradient": "",
+              "padding_top": 56,
+              "padding_bottom": 56,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed",
+              "shape_divider_top": "tilt",
+              "shape_divider_top_color": "#ffffff",
+              "shape_divider_top_height": 36,
+              "shape_divider_top_flip": false
+            },
+            "elements": [
+              {
+                "id": "col_b922a33d",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_5f6929ca",
+                    "elType": "widget",
+                    "widgetType": "menu-anchor",
+                    "settings": {
+                      "anchor": "features"
+                    }
+                  },
+                  {
+                    "id": "w_e2504e99",
+                    "elType": "widget",
+                    "widgetType": "heading",
+                    "settings": {
+                      "title": "Core Web Vitals Targets",
+                      "header_size": "h2",
+                      "align": "left",
+                      "title_color": "#495157",
+                      "font_family": "Roboto",
+                      "font_size": 28,
+                      "font_weight": "600",
+                      "link": ""
+                    }
+                  },
+                  {
+                    "id": "w_04541164",
+                    "elType": "widget",
+                    "widgetType": "progress",
+                    "settings": {
+                      "title": "LCP Optimization (< 2.5s)",
+                      "inner_text": "Target Achieved",
+                      "percent": 96,
+                      "bar_color": "#39b54a",
+                      "bar_bg_color": "#d5dadf"
+                    }
+                  },
+                  {
+                    "id": "w_dbe5946e",
+                    "elType": "widget",
+                    "widgetType": "progress",
+                    "settings": {
+                      "title": "Layout Stability (CLS < 0.1)",
+                      "inner_text": "Minimal Shift",
+                      "percent": 94,
+                      "bar_color": "#B7084E",
+                      "bar_bg_color": "#d5dadf"
+                    }
+                  },
+                  {
+                    "id": "w_13badf72",
+                    "elType": "widget",
+                    "widgetType": "icon-list",
+                    "settings": {
+                      "items": [
+                        {
+                          "text": "26 authentic Embroidery widgets ready to drag & drop",
+                          "icon": "fa fa-check-circle"
+                        },
+                        {
+                          "text": "12 responsive column structure presets",
+                          "icon": "fa fa-check-circle"
+                        },
+                        {
+                          "text": "Live undo/redo history and template library",
+                          "icon": "fa fa-check-circle"
+                        }
+                      ],
+                      "icon_color": "#39b54a",
+                      "text_color": "#495157",
+                      "space_between": 10
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_8d113ce6",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_0ceefb53",
+                    "elType": "widget",
+                    "widgetType": "tabs",
+                    "settings": {
+                      "tabs": [
+                        {
+                          "tab_title": "Architecture",
+                          "tab_content": "Built with semantic sections, flexbox columns, and modular CSS rules from Embroidery frontend.min.css."
+                        },
+                        {
+                          "tab_title": "Templates",
+                          "tab_content": "Open the Template Library to insert predesigned layouts, save custom pages, or import/export JSON templates."
+                        },
+                        {
+                          "tab_title": "History",
+                          "tab_content": "Use Ctrl+Z / Ctrl+Y or open the History footer icon to inspect actions and restore saved revisions."
+                        }
+                      ],
+                      "accent_color": "#B7084E"
+                    }
+                  },
+                  {
+                    "id": "w_01ad2081",
+                    "elType": "widget",
+                    "widgetType": "spacer",
+                    "settings": {
+                      "space": 12
+                    }
+                  },
+                  {
+                    "id": "w_f78074e0",
+                    "elType": "widget",
+                    "widgetType": "counter",
+                    "settings": {
+                      "starting_number": 0,
+                      "ending_number": 98,
+                      "prefix": "",
+                      "suffix": "/100",
+                      "title": "Target Performance Score",
+                      "number_color": "#B7084E",
+                      "title_color": "#55595c"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_c62d4a03",
+            "elType": "section",
+            "structure": 20,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 48,
+              "padding_bottom": 56,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_99258024",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_9dc0519b",
+                    "elType": "widget",
+                    "widgetType": "accordion",
+                    "settings": {
+                      "items": [
+                        {
+                          "title": "How do I edit any element?",
+                          "content": "Click directly on a section, column, or widget in the canvas to open its Content, Style, and Advanced controls in the left panel."
+                        },
+                        {
+                          "title": "How do I add shape dividers?",
+                          "content": "Select a section and open the Style tab to choose any of the 18 bundled SVG dividers."
+                        }
+                      ],
+                      "accent_color": "#495157"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_509bf8bc",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_b4481e31",
+                    "elType": "widget",
+                    "widgetType": "testimonial",
+                    "settings": {
+                      "content": "Clean markup, snappy live preview, and zero unnecessary framework bloat. Embroidery keeps page building fast and straightforward.",
+                      "name": "Alex Rivera",
+                      "job": "Frontend Architect",
+                      "image": "/assets/images/placeholder.png",
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "updatedAt": "2026-12-20T14:47:49.215Z",
+        "createdAt": "2026-12-20T14:47:49.215Z"
+      }
+    ]
+  ],
+  "revisions": [
+    [
+      "home",
+      [
+        {
+          "id": "rev_6ded3fb2",
+          "label": "Initial Published Version",
+          "author": "Editor",
+          "createdAt": "2026-12-20T14:47:49.215Z",
+          "status": "publish",
+          "elements": [
+            {
+              "id": "sec_08881bb9",
+              "elType": "section",
+              "structure": 10,
+              "settings": {
+                "background_color": "#495157",
+                "background_gradient": "#B7084E",
+                "padding_top": 84,
+                "padding_bottom": 96,
+                "padding_left": 24,
+                "padding_right": 24,
+                "content_width": "boxed",
+                "shape_divider_bottom": "waves",
+                "shape_divider_bottom_color": "#ffffff",
+                "shape_divider_bottom_height": 60,
+                "shape_divider_bottom_flip": false
+              },
+              "elements": [
+                {
+                  "id": "col_2e32a402",
+                  "elType": "column",
+                  "width": 100,
+                  "settings": {
+                    "padding": 12
+                  },
+                  "elements": [
+                    {
+                      "id": "w_2298015c",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Performance-First Page Builder",
+                        "header_size": "h1",
+                        "align": "center",
+                        "title_color": "#ffffff",
+                        "font_family": "Roboto",
+                        "font_size": 46,
+                        "font_weight": "700",
+                        "link": ""
+                      }
+                    },
+                    {
+                      "id": "w_b5476b24",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "text": "Build blazing-fast, responsive pages with clean semantic HTML, 18 SVG shape dividers, and zero bloat — designed for Core Web Vitals optimization.",
+                        "align": "center",
+                        "text_color": "#f1f3f5",
+                        "font_size": 17,
+                        "line_height": 1.65
+                      }
+                    },
+                    {
+                      "id": "w_5377b7ce",
+                      "elType": "widget",
+                      "widgetType": "spacer",
+                      "settings": {
+                        "space": 18
+                      }
+                    },
+                    {
+                      "id": "w_bbcfc3a1",
+                      "elType": "widget",
+                      "widgetType": "button",
+                      "settings": {
+                        "text": "Explore Components",
+                        "link": "#features",
+                        "align": "center",
+                        "size": "lg",
+                        "background_color": "#39b54a",
+                        "text_color": "#ffffff",
+                        "border_radius": 4
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sec_5ae37ba1",
+              "elType": "section",
+              "structure": 10,
+              "settings": {
+                "background_color": "#ffffff",
+                "background_gradient": "",
+                "padding_top": 28,
+                "padding_bottom": 20,
+                "padding_left": 20,
+                "padding_right": 20,
+                "content_width": "boxed"
+              },
+              "elements": [
+                {
+                  "id": "col_004fac9f",
+                  "elType": "column",
+                  "width": 100,
+                  "settings": {
+                    "padding": 0
+                  },
+                  "elements": [
+                    {
+                      "id": "w_522067f9",
+                      "elType": "widget",
+                      "widgetType": "banner-slider",
+                      "settings": {
+                        "preset": "ms-classic",
+                        "display_mode": "fullwidth",
+                        "slide_style": "overlay",
+                        "transition": "ken-burns",
+                        "transition_speed": 800,
+                        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+                        "height": 480,
+                        "border_radius": 0,
+                        "gap": 14,
+                        "slides_per_view": 2,
+                        "skin": "dark",
+                        "autoplay": true,
+                        "autoplay_speed": 5500,
+                        "pause_on_hover": true,
+                        "loop": true,
+                        "swipe": true,
+                        "keyboard": true,
+                        "show_arrows": true,
+                        "arrow_style": "minimal",
+                        "show_dots": true,
+                        "pagination_style": "thumbnails",
+                        "thumb_position": "below",
+                        "timer_style": "circle",
+                        "show_counter": true,
+                        "show_progress_bar": false,
+                        "slides": [
+                          {
+                            "id": "sl_1",
+                            "badge": "Architecture",
+                            "title": "Spaces Shaped by Natural Light",
+                            "subtitle": "Full-bleed photography with balanced dark scrims, hairline navigation, and layered editorial typography inspired by Master Slider.",
+                            "cta_text": "Explore Projects",
+                            "cta_link": "#features",
+                            "secondary_text": "Studio Info",
+                            "secondary_link": "#",
+                            "bg_type": "image",
+                            "bg_color": "#1c1d21",
+                            "bg_gradient": "",
+                            "bg_image": "/assets/images/ms-architecture.jpg",
+                            "overlay_color": "rgba(14, 16, 20, 0.34)",
+                            "text_color": "#ffffff",
+                            "accent_color": "#B7084E",
+                            "align": "left",
+                            "vertical_align": "center",
+                            "content_animation": "fadeUp"
+                          },
+                          {
+                            "id": "sl_2",
+                            "badge": "Creative Process",
+                            "title": "Crafted Tools for Modern Studios",
+                            "subtitle": "Switch seamlessly between classic hairline arrows, ring autoplay timer, bottom caption bars, and pointer thumbnail strips.",
+                            "cta_text": "View Process",
+                            "cta_link": "#",
+                            "secondary_text": "",
+                            "secondary_link": "",
+                            "bg_type": "image",
+                            "bg_color": "#1c1d21",
+                            "bg_gradient": "",
+                            "bg_image": "/assets/images/ms-workspace.jpg",
+                            "overlay_color": "rgba(14, 16, 20, 0.36)",
+                            "text_color": "#ffffff",
+                            "accent_color": "#B7084E",
+                            "align": "left",
+                            "vertical_align": "center",
+                            "content_animation": "fadeLeft"
+                          },
+                          {
+                            "id": "sl_3",
+                            "badge": "Collection 2026",
+                            "title": "Timeless Material & Form",
+                            "subtitle": "Solid matte backgrounds and sharp photography keep focus on your products without distracting neon gradients.",
+                            "cta_text": "Shop Lookbook",
+                            "cta_link": "#",
+                            "secondary_text": "Details",
+                            "secondary_link": "#",
+                            "bg_type": "image",
+                            "bg_color": "#1c1d21",
+                            "bg_gradient": "",
+                            "bg_image": "/assets/images/ms-product-studio.jpg",
+                            "overlay_color": "rgba(14, 16, 20, 0.24)",
+                            "text_color": "#ffffff",
+                            "accent_color": "#c29b61",
+                            "align": "right",
+                            "vertical_align": "center",
+                            "content_animation": "zoomIn"
+                          },
+                          {
+                            "id": "sl_4",
+                            "badge": "Journal",
+                            "title": "Across High Alpine Horizons",
+                            "subtitle": "Pair Ken Burns cinema motion, crossfade, or parallax transitions with a decoupled frontend runtime built for speed.",
+                            "cta_text": "Read Story",
+                            "cta_link": "#",
+                            "secondary_text": "",
+                            "secondary_link": "",
+                            "bg_type": "image",
+                            "bg_color": "#1c1d21",
+                            "bg_gradient": "",
+                            "bg_image": "/assets/images/ms-mountain-horizon.jpg",
+                            "overlay_color": "rgba(14, 16, 20, 0.30)",
+                            "text_color": "#ffffff",
+                            "accent_color": "#B7084E",
+                            "align": "center",
+                            "vertical_align": "center",
+                            "content_animation": "fadeUp"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sec_773776c1",
+              "elType": "section",
+              "structure": 30,
+              "settings": {
+                "background_color": "#ffffff",
+                "background_gradient": "",
+                "padding_top": 56,
+                "padding_bottom": 48,
+                "padding_left": 24,
+                "padding_right": 24,
+                "content_width": "boxed"
+              },
+              "elements": [
+                {
+                  "id": "col_346d6ae9",
+                  "elType": "column",
+                  "width": 33.33,
+                  "settings": {
+                    "padding": 14
+                  },
+                  "elements": [
+                    {
+                      "id": "w_fc71aabf",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": "fa fa-bolt",
+                        "title_text": "Lightweight Footprint",
+                        "description_text": "Minimal CSS and modular assets keep page delivery fast on desktop and mobile.",
+                        "position": "top",
+                        "align": "center",
+                        "primary_color": "#B7084E",
+                        "title_color": "#495157",
+                        "text_color": "#6d7882"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "col_c9570dd3",
+                  "elType": "column",
+                  "width": 33.33,
+                  "settings": {
+                    "padding": 14
+                  },
+                  "elements": [
+                    {
+                      "id": "w_7335fe92",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": "fa fa-desktop",
+                        "title_text": "Responsive Preview",
+                        "description_text": "Switch seamlessly between Desktop, Tablet (768px), and Mobile (360px) viewports.",
+                        "position": "top",
+                        "align": "center",
+                        "primary_color": "#B7084E",
+                        "title_color": "#495157",
+                        "text_color": "#6d7882"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "col_75e3bbc2",
+                  "elType": "column",
+                  "width": 33.33,
+                  "settings": {
+                    "padding": 14
+                  },
+                  "elements": [
+                    {
+                      "id": "w_db2526e2",
+                      "elType": "widget",
+                      "widgetType": "icon-box",
+                      "settings": {
+                        "icon": "fa fa-code",
+                        "title_text": "Clean Code Output",
+                        "description_text": "Export semantic HTML pages powered directly by the original Embroidery stylesheet.",
+                        "position": "top",
+                        "align": "center",
+                        "primary_color": "#B7084E",
+                        "title_color": "#495157",
+                        "text_color": "#6d7882"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sec_f2ea622d",
+              "elType": "section",
+              "structure": 20,
+              "settings": {
+                "background_color": "#f1f3f5",
+                "background_gradient": "",
+                "padding_top": 56,
+                "padding_bottom": 56,
+                "padding_left": 24,
+                "padding_right": 24,
+                "content_width": "boxed",
+                "shape_divider_top": "tilt",
+                "shape_divider_top_color": "#ffffff",
+                "shape_divider_top_height": 36,
+                "shape_divider_top_flip": false
+              },
+              "elements": [
+                {
+                  "id": "col_b922a33d",
+                  "elType": "column",
+                  "width": 50,
+                  "settings": {
+                    "padding": 14
+                  },
+                  "elements": [
+                    {
+                      "id": "w_5f6929ca",
+                      "elType": "widget",
+                      "widgetType": "menu-anchor",
+                      "settings": {
+                        "anchor": "features"
+                      }
+                    },
+                    {
+                      "id": "w_e2504e99",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Core Web Vitals Targets",
+                        "header_size": "h2",
+                        "align": "left",
+                        "title_color": "#495157",
+                        "font_family": "Roboto",
+                        "font_size": 28,
+                        "font_weight": "600",
+                        "link": ""
+                      }
+                    },
+                    {
+                      "id": "w_04541164",
+                      "elType": "widget",
+                      "widgetType": "progress",
+                      "settings": {
+                        "title": "LCP Optimization (< 2.5s)",
+                        "inner_text": "Target Achieved",
+                        "percent": 96,
+                        "bar_color": "#39b54a",
+                        "bar_bg_color": "#d5dadf"
+                      }
+                    },
+                    {
+                      "id": "w_dbe5946e",
+                      "elType": "widget",
+                      "widgetType": "progress",
+                      "settings": {
+                        "title": "Layout Stability (CLS < 0.1)",
+                        "inner_text": "Minimal Shift",
+                        "percent": 94,
+                        "bar_color": "#B7084E",
+                        "bar_bg_color": "#d5dadf"
+                      }
+                    },
+                    {
+                      "id": "w_13badf72",
+                      "elType": "widget",
+                      "widgetType": "icon-list",
+                      "settings": {
+                        "items": [
+                          {
+                            "text": "26 authentic Embroidery widgets ready to drag & drop",
+                            "icon": "fa fa-check-circle"
+                          },
+                          {
+                            "text": "12 responsive column structure presets",
+                            "icon": "fa fa-check-circle"
+                          },
+                          {
+                            "text": "Live undo/redo history and template library",
+                            "icon": "fa fa-check-circle"
+                          }
+                        ],
+                        "icon_color": "#39b54a",
+                        "text_color": "#495157",
+                        "space_between": 10
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "col_8d113ce6",
+                  "elType": "column",
+                  "width": 50,
+                  "settings": {
+                    "padding": 14
+                  },
+                  "elements": [
+                    {
+                      "id": "w_0ceefb53",
+                      "elType": "widget",
+                      "widgetType": "tabs",
+                      "settings": {
+                        "tabs": [
+                          {
+                            "tab_title": "Architecture",
+                            "tab_content": "Built with semantic sections, flexbox columns, and modular CSS rules from Embroidery frontend.min.css."
+                          },
+                          {
+                            "tab_title": "Templates",
+                            "tab_content": "Open the Template Library to insert predesigned layouts, save custom pages, or import/export JSON templates."
+                          },
+                          {
+                            "tab_title": "History",
+                            "tab_content": "Use Ctrl+Z / Ctrl+Y or open the History footer icon to inspect actions and restore saved revisions."
+                          }
+                        ],
+                        "accent_color": "#B7084E"
+                      }
+                    },
+                    {
+                      "id": "w_01ad2081",
+                      "elType": "widget",
+                      "widgetType": "spacer",
+                      "settings": {
+                        "space": 12
+                      }
+                    },
+                    {
+                      "id": "w_f78074e0",
+                      "elType": "widget",
+                      "widgetType": "counter",
+                      "settings": {
+                        "starting_number": 0,
+                        "ending_number": 98,
+                        "prefix": "",
+                        "suffix": "/100",
+                        "title": "Target Performance Score",
+                        "number_color": "#B7084E",
+                        "title_color": "#55595c"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sec_c62d4a03",
+              "elType": "section",
+              "structure": 20,
+              "settings": {
+                "background_color": "#ffffff",
+                "background_gradient": "",
+                "padding_top": 48,
+                "padding_bottom": 56,
+                "padding_left": 24,
+                "padding_right": 24,
+                "content_width": "boxed"
+              },
+              "elements": [
+                {
+                  "id": "col_99258024",
+                  "elType": "column",
+                  "width": 50,
+                  "settings": {
+                    "padding": 14
+                  },
+                  "elements": [
+                    {
+                      "id": "w_9dc0519b",
+                      "elType": "widget",
+                      "widgetType": "accordion",
+                      "settings": {
+                        "items": [
+                          {
+                            "title": "How do I edit any element?",
+                            "content": "Click directly on a section, column, or widget in the canvas to open its Content, Style, and Advanced controls in the left panel."
+                          },
+                          {
+                            "title": "How do I add shape dividers?",
+                            "content": "Select a section and open the Style tab to choose any of the 18 bundled SVG dividers."
+                          }
+                        ],
+                        "accent_color": "#495157"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "col_509bf8bc",
+                  "elType": "column",
+                  "width": 50,
+                  "settings": {
+                    "padding": 14
+                  },
+                  "elements": [
+                    {
+                      "id": "w_b4481e31",
+                      "elType": "widget",
+                      "widgetType": "testimonial",
+                      "settings": {
+                        "content": "Clean markup, snappy live preview, and zero unnecessary framework bloat. Embroidery keeps page building fast and straightforward.",
+                        "name": "Alex Rivera",
+                        "job": "Frontend Architect",
+                        "image": "/assets/images/placeholder.png",
+                        "align": "center"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    ]
+  ],
+  "templates": [
+    [
+      "tpl_hero_landing",
+      {
+        "id": "tpl_hero_landing",
+        "title": "Performance Landing Hero",
+        "source": "remote",
+        "type": "page",
+        "author": "Embroidery",
+        "favorite": true,
+        "date": "2026-01-10",
+        "trendIndex": 95,
+        "popularityIndex": 98,
+        "description": "Gradient hero with SVG wave divider, feature columns, and metrics.",
+        "elements": [
+          {
+            "id": "sec_0b37eff6",
+            "elType": "section",
+            "structure": 10,
+            "settings": {
+              "background_color": "#495157",
+              "background_gradient": "#B7084E",
+              "padding_top": 84,
+              "padding_bottom": 96,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed",
+              "shape_divider_bottom": "waves",
+              "shape_divider_bottom_color": "#ffffff",
+              "shape_divider_bottom_height": 60,
+              "shape_divider_bottom_flip": false
+            },
+            "elements": [
+              {
+                "id": "col_367a3bd1",
+                "elType": "column",
+                "width": 100,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_446a5bd1",
+                    "elType": "widget",
+                    "widgetType": "heading",
+                    "settings": {
+                      "title": "Performance-First Page Builder",
+                      "header_size": "h1",
+                      "align": "center",
+                      "title_color": "#ffffff",
+                      "font_family": "Roboto",
+                      "font_size": 46,
+                      "font_weight": "700",
+                      "link": ""
+                    }
+                  },
+                  {
+                    "id": "w_ea2bfe6a",
+                    "elType": "widget",
+                    "widgetType": "text-editor",
+                    "settings": {
+                      "text": "Build blazing-fast, responsive pages with clean semantic HTML, 18 SVG shape dividers, and zero bloat — designed for Core Web Vitals optimization.",
+                      "align": "center",
+                      "text_color": "#f1f3f5",
+                      "font_size": 17,
+                      "line_height": 1.65
+                    }
+                  },
+                  {
+                    "id": "w_13282c9c",
+                    "elType": "widget",
+                    "widgetType": "spacer",
+                    "settings": {
+                      "space": 18
+                    }
+                  },
+                  {
+                    "id": "w_f2cdd0c5",
+                    "elType": "widget",
+                    "widgetType": "button",
+                    "settings": {
+                      "text": "Explore Components",
+                      "link": "#features",
+                      "align": "center",
+                      "size": "lg",
+                      "background_color": "#39b54a",
+                      "text_color": "#ffffff",
+                      "border_radius": 4
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_98842320",
+            "elType": "section",
+            "structure": 10,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 28,
+              "padding_bottom": 20,
+              "padding_left": 20,
+              "padding_right": 20,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_944c1083",
+                "elType": "column",
+                "width": 100,
+                "settings": {
+                  "padding": 0
+                },
+                "elements": [
+                  {
+                    "id": "w_23f313da",
+                    "elType": "widget",
+                    "widgetType": "banner-slider",
+                    "settings": {
+                      "preset": "ms-classic",
+                      "display_mode": "fullwidth",
+                      "slide_style": "overlay",
+                      "transition": "ken-burns",
+                      "transition_speed": 800,
+                      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+                      "height": 480,
+                      "border_radius": 0,
+                      "gap": 14,
+                      "slides_per_view": 2,
+                      "skin": "dark",
+                      "autoplay": true,
+                      "autoplay_speed": 5500,
+                      "pause_on_hover": true,
+                      "loop": true,
+                      "swipe": true,
+                      "keyboard": true,
+                      "show_arrows": true,
+                      "arrow_style": "minimal",
+                      "show_dots": true,
+                      "pagination_style": "thumbnails",
+                      "thumb_position": "below",
+                      "timer_style": "circle",
+                      "show_counter": true,
+                      "show_progress_bar": false,
+                      "slides": [
+                        {
+                          "id": "sl_1",
+                          "badge": "Architecture",
+                          "title": "Spaces Shaped by Natural Light",
+                          "subtitle": "Full-bleed photography with balanced dark scrims, hairline navigation, and layered editorial typography inspired by Master Slider.",
+                          "cta_text": "Explore Projects",
+                          "cta_link": "#features",
+                          "secondary_text": "Studio Info",
+                          "secondary_link": "#",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-architecture.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.34)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "left",
+                          "vertical_align": "center",
+                          "content_animation": "fadeUp"
+                        },
+                        {
+                          "id": "sl_2",
+                          "badge": "Creative Process",
+                          "title": "Crafted Tools for Modern Studios",
+                          "subtitle": "Switch seamlessly between classic hairline arrows, ring autoplay timer, bottom caption bars, and pointer thumbnail strips.",
+                          "cta_text": "View Process",
+                          "cta_link": "#",
+                          "secondary_text": "",
+                          "secondary_link": "",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-workspace.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.36)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "left",
+                          "vertical_align": "center",
+                          "content_animation": "fadeLeft"
+                        },
+                        {
+                          "id": "sl_3",
+                          "badge": "Collection 2026",
+                          "title": "Timeless Material & Form",
+                          "subtitle": "Solid matte backgrounds and sharp photography keep focus on your products without distracting neon gradients.",
+                          "cta_text": "Shop Lookbook",
+                          "cta_link": "#",
+                          "secondary_text": "Details",
+                          "secondary_link": "#",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-product-studio.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.24)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#c29b61",
+                          "align": "right",
+                          "vertical_align": "center",
+                          "content_animation": "zoomIn"
+                        },
+                        {
+                          "id": "sl_4",
+                          "badge": "Journal",
+                          "title": "Across High Alpine Horizons",
+                          "subtitle": "Pair Ken Burns cinema motion, crossfade, or parallax transitions with a decoupled frontend runtime built for speed.",
+                          "cta_text": "Read Story",
+                          "cta_link": "#",
+                          "secondary_text": "",
+                          "secondary_link": "",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-mountain-horizon.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.30)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "center",
+                          "vertical_align": "center",
+                          "content_animation": "fadeUp"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_288a4003",
+            "elType": "section",
+            "structure": 30,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 56,
+              "padding_bottom": 48,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_1e244f1d",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_f7a908fe",
+                    "elType": "widget",
+                    "widgetType": "icon-box",
+                    "settings": {
+                      "icon": "fa fa-bolt",
+                      "title_text": "Lightweight Footprint",
+                      "description_text": "Minimal CSS and modular assets keep page delivery fast on desktop and mobile.",
+                      "position": "top",
+                      "align": "center",
+                      "primary_color": "#B7084E",
+                      "title_color": "#495157",
+                      "text_color": "#6d7882"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_d2740394",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_6cbaf0a5",
+                    "elType": "widget",
+                    "widgetType": "icon-box",
+                    "settings": {
+                      "icon": "fa fa-desktop",
+                      "title_text": "Responsive Preview",
+                      "description_text": "Switch seamlessly between Desktop, Tablet (768px), and Mobile (360px) viewports.",
+                      "position": "top",
+                      "align": "center",
+                      "primary_color": "#B7084E",
+                      "title_color": "#495157",
+                      "text_color": "#6d7882"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_c3be3c7e",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_bd3ee9a8",
+                    "elType": "widget",
+                    "widgetType": "icon-box",
+                    "settings": {
+                      "icon": "fa fa-code",
+                      "title_text": "Clean Code Output",
+                      "description_text": "Export semantic HTML pages powered directly by the original Embroidery stylesheet.",
+                      "position": "top",
+                      "align": "center",
+                      "primary_color": "#B7084E",
+                      "title_color": "#495157",
+                      "text_color": "#6d7882"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_568b7a01",
+            "elType": "section",
+            "structure": 20,
+            "settings": {
+              "background_color": "#f1f3f5",
+              "background_gradient": "",
+              "padding_top": 56,
+              "padding_bottom": 56,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed",
+              "shape_divider_top": "tilt",
+              "shape_divider_top_color": "#ffffff",
+              "shape_divider_top_height": 36,
+              "shape_divider_top_flip": false
+            },
+            "elements": [
+              {
+                "id": "col_1a312086",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_5607fdef",
+                    "elType": "widget",
+                    "widgetType": "menu-anchor",
+                    "settings": {
+                      "anchor": "features"
+                    }
+                  },
+                  {
+                    "id": "w_9597fa14",
+                    "elType": "widget",
+                    "widgetType": "heading",
+                    "settings": {
+                      "title": "Core Web Vitals Targets",
+                      "header_size": "h2",
+                      "align": "left",
+                      "title_color": "#495157",
+                      "font_family": "Roboto",
+                      "font_size": 28,
+                      "font_weight": "600",
+                      "link": ""
+                    }
+                  },
+                  {
+                    "id": "w_23996be2",
+                    "elType": "widget",
+                    "widgetType": "progress",
+                    "settings": {
+                      "title": "LCP Optimization (< 2.5s)",
+                      "inner_text": "Target Achieved",
+                      "percent": 96,
+                      "bar_color": "#39b54a",
+                      "bar_bg_color": "#d5dadf"
+                    }
+                  },
+                  {
+                    "id": "w_732e2347",
+                    "elType": "widget",
+                    "widgetType": "progress",
+                    "settings": {
+                      "title": "Layout Stability (CLS < 0.1)",
+                      "inner_text": "Minimal Shift",
+                      "percent": 94,
+                      "bar_color": "#B7084E",
+                      "bar_bg_color": "#d5dadf"
+                    }
+                  },
+                  {
+                    "id": "w_63161a3c",
+                    "elType": "widget",
+                    "widgetType": "icon-list",
+                    "settings": {
+                      "items": [
+                        {
+                          "text": "26 authentic Embroidery widgets ready to drag & drop",
+                          "icon": "fa fa-check-circle"
+                        },
+                        {
+                          "text": "12 responsive column structure presets",
+                          "icon": "fa fa-check-circle"
+                        },
+                        {
+                          "text": "Live undo/redo history and template library",
+                          "icon": "fa fa-check-circle"
+                        }
+                      ],
+                      "icon_color": "#39b54a",
+                      "text_color": "#495157",
+                      "space_between": 10
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_3691ad68",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_499bfeef",
+                    "elType": "widget",
+                    "widgetType": "tabs",
+                    "settings": {
+                      "tabs": [
+                        {
+                          "tab_title": "Architecture",
+                          "tab_content": "Built with semantic sections, flexbox columns, and modular CSS rules from Embroidery frontend.min.css."
+                        },
+                        {
+                          "tab_title": "Templates",
+                          "tab_content": "Open the Template Library to insert predesigned layouts, save custom pages, or import/export JSON templates."
+                        },
+                        {
+                          "tab_title": "History",
+                          "tab_content": "Use Ctrl+Z / Ctrl+Y or open the History footer icon to inspect actions and restore saved revisions."
+                        }
+                      ],
+                      "accent_color": "#B7084E"
+                    }
+                  },
+                  {
+                    "id": "w_3f33309d",
+                    "elType": "widget",
+                    "widgetType": "spacer",
+                    "settings": {
+                      "space": 12
+                    }
+                  },
+                  {
+                    "id": "w_3d8a9a59",
+                    "elType": "widget",
+                    "widgetType": "counter",
+                    "settings": {
+                      "starting_number": 0,
+                      "ending_number": 98,
+                      "prefix": "",
+                      "suffix": "/100",
+                      "title": "Target Performance Score",
+                      "number_color": "#B7084E",
+                      "title_color": "#55595c"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_ad2f7545",
+            "elType": "section",
+            "structure": 20,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 48,
+              "padding_bottom": 56,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_43045ffa",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_40fbf438",
+                    "elType": "widget",
+                    "widgetType": "accordion",
+                    "settings": {
+                      "items": [
+                        {
+                          "title": "How do I edit any element?",
+                          "content": "Click directly on a section, column, or widget in the canvas to open its Content, Style, and Advanced controls in the left panel."
+                        },
+                        {
+                          "title": "How do I add shape dividers?",
+                          "content": "Select a section and open the Style tab to choose any of the 18 bundled SVG dividers."
+                        }
+                      ],
+                      "accent_color": "#495157"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_a16bc009",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 14
+                },
+                "elements": [
+                  {
+                    "id": "w_7a7638e3",
+                    "elType": "widget",
+                    "widgetType": "testimonial",
+                    "settings": {
+                      "content": "Clean markup, snappy live preview, and zero unnecessary framework bloat. Embroidery keeps page building fast and straightforward.",
+                      "name": "Alex Rivera",
+                      "job": "Frontend Architect",
+                      "image": "/assets/images/placeholder.png",
+                      "align": "center"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "tpl_product_launch",
+      {
+        "id": "tpl_product_launch",
+        "title": "Minimal Product Launch",
+        "source": "remote",
+        "type": "page",
+        "author": "Embroidery",
+        "favorite": false,
+        "date": "2026-01-18",
+        "trendIndex": 88,
+        "popularityIndex": 84,
+        "description": "High-contrast announcement layout with video embed, alert, and CTA.",
+        "elements": [
+          {
+            "id": "sec_a6acfbf1",
+            "elType": "section",
+            "structure": 10,
+            "settings": {
+              "background_color": "#2C2C2C",
+              "background_gradient": "",
+              "padding_top": 72,
+              "padding_bottom": 72,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed",
+              "shape_divider_bottom": "pyramids",
+              "shape_divider_bottom_color": "#ffffff",
+              "shape_divider_bottom_height": 44,
+              "shape_divider_bottom_flip": false
+            },
+            "elements": [
+              {
+                "id": "col_4513555f",
+                "elType": "column",
+                "width": 100,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_54a0bf83",
+                    "elType": "widget",
+                    "widgetType": "heading",
+                    "settings": {
+                      "title": "Ship Faster Pages Today",
+                      "header_size": "h1",
+                      "align": "center",
+                      "title_color": "#ffffff",
+                      "font_family": "Roboto",
+                      "font_size": 42,
+                      "font_weight": "700",
+                      "link": ""
+                    }
+                  },
+                  {
+                    "id": "w_6a0983eb",
+                    "elType": "widget",
+                    "widgetType": "text-editor",
+                    "settings": {
+                      "text": "A minimal canvas engineered to keep Time to First Byte low and layout stability rock solid.",
+                      "align": "center",
+                      "text_color": "#d5dadf",
+                      "font_size": 16,
+                      "line_height": 1.6
+                    }
+                  },
+                  {
+                    "id": "w_a32f7119",
+                    "elType": "widget",
+                    "widgetType": "button",
+                    "settings": {
+                      "text": "Get Started Free",
+                      "link": "#",
+                      "align": "center",
+                      "size": "md",
+                      "background_color": "#B7084E",
+                      "text_color": "#ffffff",
+                      "border_radius": 3
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sec_cff86e7e",
+            "elType": "section",
+            "structure": 20,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 48,
+              "padding_bottom": 48,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_834a8539",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_2859566b",
+                    "elType": "widget",
+                    "widgetType": "image-box",
+                    "settings": {
+                      "image": "/assets/images/placeholder.png",
+                      "title_text": "Visual Editing",
+                      "description_text": "Customize colors, typography, spacing, and shape dividers with instant preview.",
+                      "align": "left",
+                      "title_color": "#495157",
+                      "text_color": "#6d7882"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_532ab4e1",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_00a3f73c",
+                    "elType": "widget",
+                    "widgetType": "alert",
+                    "settings": {
+                      "alert_type": "success",
+                      "alert_title": "Optimized Output",
+                      "alert_description": "Every exported page uses semantic HTML5 and minified Embroidery styles.",
+                      "show_dismiss": true
+                    }
+                  },
+                  {
+                    "id": "w_3481c2a0",
+                    "elType": "widget",
+                    "widgetType": "spacer",
+                    "settings": {
+                      "space": 14
+                    }
+                  },
+                  {
+                    "id": "w_4fe37cf9",
+                    "elType": "widget",
+                    "widgetType": "social-icons",
+                    "settings": {
+                      "align": "left",
+                      "shape": "rounded",
+                      "size": 16,
+                      "items": [
+                        {
+                          "network": "github",
+                          "icon": "fa fa-github",
+                          "color": "#333333",
+                          "url": "#"
+                        },
+                        {
+                          "network": "twitter",
+                          "icon": "fa fa-twitter",
+                          "color": "#1da1f2",
+                          "url": "#"
+                        },
+                        {
+                          "network": "linkedin",
+                          "icon": "fa fa-linkedin",
+                          "color": "#0077b5",
+                          "url": "#"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "tpl_metrics_section",
+      {
+        "id": "tpl_metrics_section",
+        "title": "Stats & Social Proof Row",
+        "source": "remote",
+        "type": "section",
+        "author": "Embroidery",
+        "favorite": true,
+        "date": "2026-01-24",
+        "trendIndex": 91,
+        "popularityIndex": 90,
+        "description": "Three-column counter row for highlighting key metrics.",
+        "elements": [
+          {
+            "id": "sec_962f2261",
+            "elType": "section",
+            "structure": 30,
+            "settings": {
+              "background_color": "#f7f7f7",
+              "background_gradient": "",
+              "padding_top": 48,
+              "padding_bottom": 48,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_7004844e",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_b1eb016e",
+                    "elType": "widget",
+                    "widgetType": "counter",
+                    "settings": {
+                      "starting_number": 0,
+                      "ending_number": 50,
+                      "prefix": "",
+                      "suffix": "%",
+                      "title": "Smaller Footprint",
+                      "number_color": "#B7084E",
+                      "title_color": "#55595c"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_9945d599",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_12a61c62",
+                    "elType": "widget",
+                    "widgetType": "counter",
+                    "settings": {
+                      "starting_number": 0,
+                      "ending_number": 95,
+                      "prefix": "",
+                      "suffix": "+",
+                      "title": "Lighthouse Score",
+                      "number_color": "#39b54a",
+                      "title_color": "#55595c"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_8d922d95",
+                "elType": "column",
+                "width": 33.33,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_3b57266d",
+                    "elType": "widget",
+                    "widgetType": "counter",
+                    "settings": {
+                      "starting_number": 0,
+                      "ending_number": 18,
+                      "prefix": "",
+                      "suffix": "",
+                      "title": "SVG Shape Dividers",
+                      "number_color": "#495157",
+                      "title_color": "#55595c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "tpl_contact_split",
+      {
+        "id": "tpl_contact_split",
+        "title": "Contact & Map Split",
+        "source": "remote",
+        "type": "section",
+        "author": "Embroidery",
+        "favorite": false,
+        "date": "2026-01-29",
+        "trendIndex": 76,
+        "popularityIndex": 79,
+        "description": "Two-column layout pairing contact details with an embedded map.",
+        "elements": [
+          {
+            "id": "sec_1a76939e",
+            "elType": "section",
+            "structure": 20,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 48,
+              "padding_bottom": 48,
+              "padding_left": 24,
+              "padding_right": 24,
+              "content_width": "boxed"
+            },
+            "elements": [
+              {
+                "id": "col_46262efc",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_2f654070",
+                    "elType": "widget",
+                    "widgetType": "heading",
+                    "settings": {
+                      "title": "Visit Our Studio",
+                      "header_size": "h2",
+                      "align": "left",
+                      "title_color": "#495157",
+                      "font_family": "Roboto",
+                      "font_size": 28,
+                      "font_weight": "600",
+                      "link": ""
+                    }
+                  },
+                  {
+                    "id": "w_a8f8f3ca",
+                    "elType": "widget",
+                    "widgetType": "icon-list",
+                    "settings": {
+                      "items": [
+                        {
+                          "text": "London Eye, Westminster Bridge Rd",
+                          "icon": "fa fa-map-marker"
+                        },
+                        {
+                          "text": "hello@embroidery.example",
+                          "icon": "fa fa-envelope"
+                        },
+                        {
+                          "text": "Mon - Fri, 09:00 - 18:00",
+                          "icon": "fa fa-clock-o"
+                        }
+                      ],
+                      "icon_color": "#B7084E",
+                      "text_color": "#55595c",
+                      "space_between": 12
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "col_af17a9c8",
+                "elType": "column",
+                "width": 50,
+                "settings": {
+                  "padding": 12
+                },
+                "elements": [
+                  {
+                    "id": "w_a6ada736",
+                    "elType": "widget",
+                    "widgetType": "google_maps",
+                    "settings": {
+                      "address": "London Eye, London, United Kingdom",
+                      "zoom": 13,
+                      "height": 240
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "tpl_banner_slider_showcase",
+      {
+        "id": "tpl_banner_slider_showcase",
+        "title": "Pro Banner Slider Showcase",
+        "source": "remote",
+        "type": "section",
+        "author": "Embroidery",
+        "favorite": true,
+        "date": "2026-02-04",
+        "trendIndex": 99,
+        "popularityIndex": 97,
+        "description": "Standalone responsive Banner Slider with 9 transitions, 6 display modes, and 7 slide styles.",
+        "elements": [
+          {
+            "id": "sec_1a259d0c",
+            "elType": "section",
+            "structure": 10,
+            "settings": {
+              "background_color": "#ffffff",
+              "background_gradient": "",
+              "padding_top": 20,
+              "padding_bottom": 20,
+              "padding_left": 16,
+              "padding_right": 16,
+              "content_width": "full"
+            },
+            "elements": [
+              {
+                "id": "col_8608d00b",
+                "elType": "column",
+                "width": 100,
+                "settings": {
+                  "padding": 0
+                },
+                "elements": [
+                  {
+                    "id": "w_b69f3084",
+                    "elType": "widget",
+                    "widgetType": "banner-slider",
+                    "settings": {
+                      "preset": "ms-classic",
+                      "display_mode": "fullwidth",
+                      "slide_style": "overlay",
+                      "transition": "ken-burns",
+                      "transition_speed": 800,
+                      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+                      "height": 480,
+                      "border_radius": 0,
+                      "gap": 14,
+                      "slides_per_view": 2,
+                      "skin": "dark",
+                      "autoplay": true,
+                      "autoplay_speed": 5500,
+                      "pause_on_hover": true,
+                      "loop": true,
+                      "swipe": true,
+                      "keyboard": true,
+                      "show_arrows": true,
+                      "arrow_style": "minimal",
+                      "show_dots": true,
+                      "pagination_style": "thumbnails",
+                      "thumb_position": "below",
+                      "timer_style": "circle",
+                      "show_counter": true,
+                      "show_progress_bar": false,
+                      "slides": [
+                        {
+                          "id": "sl_1",
+                          "badge": "Architecture",
+                          "title": "Spaces Shaped by Natural Light",
+                          "subtitle": "Full-bleed photography with balanced dark scrims, hairline navigation, and layered editorial typography inspired by Master Slider.",
+                          "cta_text": "Explore Projects",
+                          "cta_link": "#features",
+                          "secondary_text": "Studio Info",
+                          "secondary_link": "#",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-architecture.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.34)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "left",
+                          "vertical_align": "center",
+                          "content_animation": "fadeUp"
+                        },
+                        {
+                          "id": "sl_2",
+                          "badge": "Creative Process",
+                          "title": "Crafted Tools for Modern Studios",
+                          "subtitle": "Switch seamlessly between classic hairline arrows, ring autoplay timer, bottom caption bars, and pointer thumbnail strips.",
+                          "cta_text": "View Process",
+                          "cta_link": "#",
+                          "secondary_text": "",
+                          "secondary_link": "",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-workspace.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.36)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "left",
+                          "vertical_align": "center",
+                          "content_animation": "fadeLeft"
+                        },
+                        {
+                          "id": "sl_3",
+                          "badge": "Collection 2026",
+                          "title": "Timeless Material & Form",
+                          "subtitle": "Solid matte backgrounds and sharp photography keep focus on your products without distracting neon gradients.",
+                          "cta_text": "Shop Lookbook",
+                          "cta_link": "#",
+                          "secondary_text": "Details",
+                          "secondary_link": "#",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-product-studio.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.24)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#c29b61",
+                          "align": "right",
+                          "vertical_align": "center",
+                          "content_animation": "zoomIn"
+                        },
+                        {
+                          "id": "sl_4",
+                          "badge": "Journal",
+                          "title": "Across High Alpine Horizons",
+                          "subtitle": "Pair Ken Burns cinema motion, crossfade, or parallax transitions with a decoupled frontend runtime built for speed.",
+                          "cta_text": "Read Story",
+                          "cta_link": "#",
+                          "secondary_text": "",
+                          "secondary_link": "",
+                          "bg_type": "image",
+                          "bg_color": "#1c1d21",
+                          "bg_gradient": "",
+                          "bg_image": "/assets/images/ms-mountain-horizon.jpg",
+                          "overlay_color": "rgba(14, 16, 20, 0.30)",
+                          "text_color": "#ffffff",
+                          "accent_color": "#B7084E",
+                          "align": "center",
+                          "vertical_align": "center",
+                          "content_animation": "fadeUp"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "mediaItems": [],
+  "globalSchemes": {
+    "colors": {
+      "primary": "#495157",
+      "secondary": "#6d7882",
+      "text": "#55595c",
+      "accent": "#B7084E"
+    },
+    "typography": {
+      "primary_font": "Roboto",
+      "secondary_font": "Roboto Slab",
+      "body_font": "Roboto",
+      "accent_font": "Roboto"
+    }
+  },
+  "siteChrome": {
+    "header": {
+      "enabled": true,
+      "layout": "classic",
+      "brand_name": "Embroidery",
+      "logo_url": "/assets/images/vibe-logo-mark.svg",
+      "brand_link": "/",
+      "width_mode": "boxed",
+      "height": 70,
+      "sticky": true,
+      "has_border": true,
+      "bg_color": "#ffffff",
+      "text_color": "#2d343a",
+      "accent_color": "#B7084E",
+      "border_color": "#e6e9ec",
+      "transparent_overlay": false,
+      "scrolled_bg": "#ffffff",
+      "scrolled_text_color": "#2d343a",
+      "top_bar_enabled": false,
+      "top_bar_text": "Performance-first page builder — clean semantic HTML & zero bloat.",
+      "top_bar_bg": "#1c1d21",
+      "top_bar_color": "#f1f3f5",
+      "show_cta": true,
+      "cta_text": "Get Started",
+      "cta_link": "#features",
+      "menu_settings": {
+        "trigger_mode": "hover",
+        "panel_animation": "fade-up",
+        "mobile_mode": "slide-right",
+        "desktop_fullscreen_toggle": false,
+        "breakpoint": 960,
+        "menu_align": "center",
+        "gap": 26,
+        "font_size": 14,
+        "hover_underline": true,
+        "smooth_transition": true,
+        "panel_radius": 6,
+        "panel_bg": "#ffffff",
+        "panel_text": "#2d343a",
+        "panel_muted": "#6d7882",
+        "panel_border": "#e6e9ec"
+      },
+      "menu_items": [
+        {
+          "label": "Home",
+          "url": "#",
+          "menu_type": "link"
+        },
+        {
+          "label": "Features",
+          "url": "#features",
+          "menu_type": "link"
+        },
+        {
+          "label": "Showcase",
+          "url": "#showcase",
+          "menu_type": "link"
+        },
+        {
+          "label": "About",
+          "url": "#about",
+          "menu_type": "link"
+        },
+        {
+          "label": "Contact",
+          "url": "#contact",
+          "menu_type": "link"
+        }
+      ]
+    },
+    "footer": {
+      "enabled": true,
+      "layout": "columns-4",
+      "brand_name": "Embroidery",
+      "logo_url": "/assets/images/vibe-logo-mark.svg",
+      "description": "Lightweight, performance-first page builder designed for Core Web Vitals optimization and clean semantic HTML.",
+      "width_mode": "boxed",
+      "has_border": true,
+      "bg_color": "#1c1d21",
+      "bottom_bg": "#151619",
+      "text_color": "#c9cfd6",
+      "heading_color": "#ffffff",
+      "accent_color": "#B7084E",
+      "border_color": "#2c2f36",
+      "copyright": "© 2026 Embroidery. All rights reserved.",
+      "show_socials": true,
+      "socials": [
+        {
+          "icon": "fa fa-facebook",
+          "url": "#",
+          "label": "Facebook"
+        },
+        {
+          "icon": "fa fa-twitter",
+          "url": "#",
+          "label": "Twitter"
+        },
+        {
+          "icon": "fa fa-github",
+          "url": "#",
+          "label": "GitHub"
+        },
+        {
+          "icon": "fa fa-linkedin",
+          "url": "#",
+          "label": "LinkedIn"
+        }
+      ],
+      "columns": [
+        {
+          "title": "Product",
+          "links": [
+            {
+              "label": "Page Builder",
+              "url": "#"
+            },
+            {
+              "label": "Banner Slider",
+              "url": "#"
+            },
+            {
+              "label": "Icon Library",
+              "url": "#"
+            },
+            {
+              "label": "Templates",
+              "url": "#"
+            }
+          ]
+        },
+        {
+          "title": "Company",
+          "links": [
+            {
+              "label": "About Us",
+              "url": "#"
+            },
+            {
+              "label": "Careers",
+              "url": "#"
+            },
+            {
+              "label": "Blog",
+              "url": "#"
+            },
+            {
+              "label": "Contact",
+              "url": "#"
+            }
+          ]
+        },
+        {
+          "title": "Resources",
+          "links": [
+            {
+              "label": "Documentation",
+              "url": "#"
+            },
+            {
+              "label": "Performance Guide",
+              "url": "#"
+            },
+            {
+              "label": "Export HTML",
+              "url": "#"
+            },
+            {
+              "label": "Support",
+              "url": "#"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embroidery | Page Builder</title>
+  <meta name="description" content="Lightweight, performance-first page builder designed for Core Web Vitals optimization." />
+  <meta property="og:title" content="Embroidery | Page Builder" />
+  <meta property="og:description" content="Lightweight, performance-first page builder designed for Core Web Vitals optimization." />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/vibe-logo-mark.svg" />
+  <link rel="apple-touch-icon" href="/assets/images/vibe-logo-icon.jpg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,600,700|Roboto+Slab:400,700|Open+Sans:400,600,700|Lato:400,700|Montserrat:500,700|Merriweather:400,700|Playfair+Display:400,700&display=swap" />
+  <link rel="stylesheet" href="/assets/lib/eicons/css/embroidery-icons.min.css" />
+  <link rel="stylesheet" href="/assets/lib/font-awesome/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="/assets/lib/animate.css/animate.min.css" />
+  <link rel="stylesheet" href="/assets/css/editor.min.css" />
+  <link rel="stylesheet" href="/assets/css/frontend.min.css" />
+  <link rel="stylesheet" href="/assets/css/editor-preview.min.css" />
+  <link rel="stylesheet" href="/studio.css" />
+  <link rel="stylesheet" href="/site-chrome.css" />
+  <link rel="stylesheet" href="/menu-builder.css" />
+  <link rel="stylesheet" href="/media-library.css" />
+  <link rel="stylesheet" href="/banner-slider.css" />
+  <link rel="stylesheet" href="/banner-slider-builder.css" />
+</head>
+<body class="embroidery-editor-active">
+  <div id="embroidery-editor-wrapper">
+    <!-- Left Editor Panel (280px authentic Embroidery panel) -->
+    <aside id="embroidery-panel" class="embroidery-panel" aria-label="Embroidery Editor Panel">
+      <div id="embroidery-mode-switcher">
+        <button id="embroidery-mode-switcher-preview" type="button" title="Hide Panel" aria-label="Hide Panel">
+          <i class="fa fa-caret-left" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <header id="embroidery-panel-header-wrapper">
+        <div id="embroidery-panel-header">
+          <div id="embroidery-panel-header-menu-button" class="embroidery-header-button" title="Menu" role="button" tabindex="0">
+            <i class="embroidery-icon eicon-menu-bar" aria-hidden="true"></i>
+          </div>
+          <div id="embroidery-panel-header-title">
+            <img src="/assets/images/logo-panel.svg" alt="Vibe" style="height: 20px; vertical-align: middle;" />
+          </div>
+          <div id="embroidery-panel-header-add-button" class="embroidery-header-button" title="Widgets Panel" role="button" tabindex="0">
+            <i class="embroidery-icon eicon-apps" aria-hidden="true"></i>
+          </div>
+        </div>
+      </header>
+
+      <main id="embroidery-panel-content-wrapper"></main>
+
+      <footer id="embroidery-panel-footer">
+        <div class="embroidery-panel-container">
+          <div id="embroidery-panel-footer-settings" class="embroidery-panel-footer-tool" title="Page Settings" role="button" tabindex="0">
+            <i class="fa fa-cog" aria-hidden="true"></i>
+          </div>
+          <div id="embroidery-panel-footer-navigator" class="embroidery-panel-footer-tool" title="Navigator (Elements Tree)" role="button" tabindex="0">
+            <i class="fa fa-sitemap" aria-hidden="true"></i>
+          </div>
+          <div id="embroidery-panel-footer-responsive" class="embroidery-panel-footer-tool" title="Responsive Mode" role="button" tabindex="0">
+            <i id="responsive-active-icon" class="eicon-device-desktop" aria-hidden="true"></i>
+            <div class="embroidery-panel-footer-sub-menu-wrapper" id="responsive-submenu">
+              <div class="embroidery-panel-footer-sub-menu">
+                <div class="embroidery-panel-footer-sub-menu-item active" data-device-mode="desktop">
+                  <i class="embroidery-icon eicon-device-desktop" aria-hidden="true"></i>
+                  <span class="embroidery-title">Desktop</span>
+                  <span class="embroidery-description">Default Preview</span>
+                </div>
+                <div class="embroidery-panel-footer-sub-menu-item" data-device-mode="tablet">
+                  <i class="embroidery-icon eicon-device-tablet" aria-hidden="true"></i>
+                  <span class="embroidery-title">Tablet</span>
+                  <span class="embroidery-description">Preview for 768px</span>
+                </div>
+                <div class="embroidery-panel-footer-sub-menu-item" data-device-mode="mobile">
+                  <i class="embroidery-icon eicon-device-mobile" aria-hidden="true"></i>
+                  <span class="embroidery-title">Mobile</span>
+                  <span class="embroidery-description">Preview for 360px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="embroidery-panel-footer-history" class="embroidery-panel-footer-tool" title="History" role="button" tabindex="0">
+            <i class="fa fa-history" aria-hidden="true"></i>
+          </div>
+          <div id="embroidery-panel-saver-button-preview" class="embroidery-panel-footer-tool" title="Preview Changes" role="button" tabindex="0">
+            <i class="fa fa-eye" aria-hidden="true"></i>
+          </div>
+          <div id="embroidery-panel-saver-publish" class="embroidery-panel-footer-tool">
+            <button id="embroidery-panel-saver-button-publish" type="button" class="embroidery-button embroidery-button-success">
+              <span id="embroidery-panel-saver-button-publish-label">Publish</span>
+            </button>
+          </div>
+          <div id="embroidery-panel-saver-save-options" class="embroidery-panel-footer-tool">
+            <button id="embroidery-panel-saver-button-save-options" type="button" class="embroidery-button embroidery-button-success" title="Save Options">
+              <i class="fa fa-caret-up" aria-hidden="true"></i>
+            </button>
+            <div class="embroidery-panel-footer-sub-menu-wrapper" id="save-options-submenu">
+              <div class="embroidery-panel-footer-sub-menu">
+                <div id="menu-save-draft" class="embroidery-panel-footer-sub-menu-item">
+                  <i class="embroidery-icon fa fa-save" aria-hidden="true"></i>
+                  <span class="embroidery-title">Save Draft</span>
+                </div>
+                <div id="menu-save-template" class="embroidery-panel-footer-sub-menu-item">
+                  <i class="embroidery-icon fa fa-folder" aria-hidden="true"></i>
+                  <span class="embroidery-title">Save as Template</span>
+                </div>
+                <div id="menu-export-html" class="embroidery-panel-footer-sub-menu-item">
+                  <i class="embroidery-icon fa fa-download" aria-hidden="true"></i>
+                  <span class="embroidery-title">Export Clean HTML</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Live Canvas Area -->
+    <section id="embroidery-preview" aria-label="Live Page Canvas">
+      <div id="embroidery-preview-responsive-wrapper" class="embroidery-device-desktop">
+        <div id="embroidery-canvas-scroll">
+          <div id="embroidery-canvas-inner"></div>
+          <div id="embroidery-add-section-host"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Template Library / Save Template / Import Modal -->
+  <div id="embroidery-modal-backdrop" class="emb-hidden" role="dialog" aria-modal="true">
+    <div id="embroidery-modal-window">
+      <div id="embroidery-modal-header">
+        <div class="emb-modal-logo">
+          <span class="emb-modal-logo-badge"><img src="/assets/images/vibe-logo-mark.svg" alt="Vibe" style="width:18px;height:18px;display:block;" /></span>
+          <span id="emb-modal-title">Library</span>
+        </div>
+        <div id="emb-modal-tabs"></div>
+        <div class="emb-modal-actions">
+          <button type="button" id="emb-modal-import-btn" class="emb-icon-btn" title="Import JSON Template">
+            <i class="eicon-upload-circle-o"></i>
+          </button>
+          <button type="button" id="emb-modal-save-btn" class="emb-icon-btn" title="Save Current Page as Template">
+            <i class="eicon-save-o"></i>
+          </button>
+          <button type="button" id="emb-modal-close-btn" class="emb-icon-btn" title="Close">
+            <i class="eicon-close"></i>
+          </button>
+        </div>
+      </div>
+      <div id="embroidery-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="embroidery-toast" class="emb-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Hidden file input for template JSON import -->
+  <input type="file" id="emb-import-file-input" accept=".json,application/json" style="display:none;" />
+
+  <script src="/icon-registry.js"></script>
+  <script src="/media-library.js"></script>
+  <script src="/site-chrome.js"></script>
+  <script src="/menu-builder.js"></script>
+  <script src="/banner-slider.js"></script>
+  <script src="/banner-slider-builder.js"></script>
+  <script src="/editor.js"></script>
+</body>
+</html>

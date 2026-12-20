@@ -1,0 +1,21 @@
+{
+	"name": "embroidery",
+	"slug": "embroidery",
+	"version": "1.0.0",
+	"author": "Embroidery Team",
+	"homepage": "https://embroidery.com/",
+	"description": "Lightweight, performance-first page builder designed for Core Web Vitals optimization",
+	"main": "server.js",
+	"scripts": {
+		"dev": "node server.js",
+		"start": "node server.js",
+		"build": "node --check server.js && node --check public/icon-registry.js && node --check public/media-library.js && node --check public/site-chrome.js && node --check public/menu-builder.js && node --check public/banner-slider.js && node --check public/banner-slider-builder.js && node --check public/editor.js && node --check public/preview.js",
+		"lint": "node --check server.js && node --check public/icon-registry.js && node --check public/media-library.js && node --check public/site-chrome.js && node --check public/menu-builder.js && node --check public/banner-slider.js && node --check public/banner-slider-builder.js && node --check public/editor.js && node --check public/preview.js"
+	},
+	"dependencies": {
+		"express": "^4.21.2"
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}
