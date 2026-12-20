@@ -85,7 +85,8 @@ class SiteContext
         }
         $isAdmin = is_array($user) && in_array(strtolower((string) ($user['role'] ?? '')), ['admin', 'super_admin', 'administrator', 'editor'], true);
         $adminName = is_array($user) ? (string) ($user['name'] ?? $user['email'] ?? 'Admin') : '';
-        $adminBar = $isAdmin ? $this->buildAdminBar($adminName) : '';
+        $renderContext = $this->renderContext();
+        $adminBar = $isAdmin ? $this->buildAdminBar($adminName, $renderContext) : '';
 
         return [
             'site_name'        => (string) ($this->settings['site_name'] ?? config('app.name', 'Xanhvina')),
@@ -128,6 +129,7 @@ class SiteContext
             'is_admin'         => $isAdmin,
             'admin_user_name'  => $adminName,
             'admin_bar'        => $adminBar,
+            'render_context'   => $renderContext->toArray(),
         ];
     }
 
@@ -158,11 +160,41 @@ class SiteContext
         }
         $name = htmlspecialchars((string) ($user['name'] ?? $user['email'] ?? 'Admin'), ENT_QUOTES);
 
-        return $this->buildAdminBar($name);
+        return $this->buildAdminBar($name, $this->renderContext());
     }
 
-    private function buildAdminBar(string $name): string
+    private function renderContext(): \App\Foundation\Context\RenderContext
     {
+        try {
+            return $this->app->make(\App\Foundation\Context\RenderContextResolver::class)->resolve();
+        } catch (\Throwable) {
+            return new \App\Foundation\Context\RenderContext('/', []);
+        }
+    }
+
+    private function buildAdminBar(string $name, ?\App\Foundation\Context\RenderContext $context = null): string
+    {
+        $targets = $context?->editTargets() ?? [];
+        $objectLinks = '';
+        $typeLinks = '';
+        foreach ($targets as $target) {
+            $link = '<a href="' . htmlspecialchars($target['url'], ENT_QUOTES) . '">'
+                . htmlspecialchars($target['label'], ENT_QUOTES) . '</a>';
+            if ($target['group'] === 'object') {
+                $objectLinks .= $link;
+            } else {
+                $typeLinks .= $link;
+            }
+        }
+        $editMenu = '';
+        if ($objectLinks !== '' || $typeLinks !== '') {
+            $editMenu = '<details class="xv-ab-menu"><summary>Sửa</summary><div class="xv-ab-sub">'
+                . $objectLinks
+                . ($objectLinks !== '' && $typeLinks !== '' ? '<div class="xv-ab-sep"></div>' : '')
+                . $typeLinks
+                . '</div></details>';
+        }
+
         return '<style>'
             . 'html{margin-top:32px !important;}'
             . '#xv-admin-bar{position:fixed;top:0;left:0;right:0;height:32px;background:#1d2327;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 16px;font-family:Arial,sans-serif;font-size:13px;}'
@@ -173,10 +205,18 @@ class SiteContext
             . '#xv-admin-bar form{display:inline;margin:0;}'
             . '#xv-admin-bar button{background:none;border:none;color:#fff;cursor:pointer;font-size:13px;padding:0;}'
             . '#xv-admin-bar button:hover{color:#72aee6;}'
+            . '#xv-admin-bar .xv-ab-menu{position:relative;}'
+            . '#xv-admin-bar .xv-ab-menu>summary{list-style:none;cursor:pointer;color:#fff;margin-right:16px;}'
+            . '#xv-admin-bar .xv-ab-menu>summary::-webkit-details-marker{display:none;}'
+            . '#xv-admin-bar .xv-ab-menu[open]>summary{color:#72aee6;}'
+            . '#xv-admin-bar .xv-ab-sub{position:absolute;top:28px;left:0;background:#1d2327;border:1px solid #3c434a;border-radius:4px;min-width:220px;padding:6px 0;z-index:100000;display:flex;flex-direction:column;}'
+            . '#xv-admin-bar .xv-ab-sub a{padding:6px 12px;margin:0;white-space:nowrap;}'
+            . '#xv-admin-bar .xv-ab-sep{height:1px;background:#3c434a;margin:4px 0;}'
             . '</style>'
             . '<div id="xv-admin-bar">'
             . '<a class="xv-ab-title" href="/dashboard">Xanhvina Admin</a>'
             . '<a href="/dashboard">Bảng điều khiển</a>'
+            . $editMenu
             . '<a href="/">Xem trang</a>'
             . '<div class="xv-ab-right"><span>Xin chào, ' . $name . '</span>'
             . '<form method="post" action="/logout"><button type="submit">Đăng xuất</button></form></div>'
