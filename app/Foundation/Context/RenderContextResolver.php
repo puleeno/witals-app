@@ -88,7 +88,27 @@ final class RenderContextResolver
             return new RenderContext('/' . $path, $this->categoryChain((int) $cat['id']));
         }
 
-        return new RenderContext('/' . $path, []);
+        // 4. Named content-listing / utility routes that have no owned row.
+        if ($path === 'tin-tuc') {
+            return new RenderContext('/' . $path, [
+                $this->homeLayer(),
+                new RenderContextLayer('news_listing', null, 'Tin tức', '', 'Tin tức', '/dashboard/news'),
+            ]);
+        }
+        if ($path === 'tim-kiem') {
+            return new RenderContext('/' . $path, [
+                $this->homeLayer(),
+                new RenderContextLayer('search', null, 'Tìm kiếm', '', 'Tìm kiếm', ''),
+            ]);
+        }
+
+        // 5. Unknown URL still renders under the root site context.
+        return new RenderContext('/' . $path, [$this->homeLayer()]);
+    }
+
+    private function homeLayer(): RenderContextLayer
+    {
+        return new RenderContextLayer('home', null, 'Trang chủ', '/dashboard', 'Cài đặt site', '/dashboard/settings');
     }
 
     /**

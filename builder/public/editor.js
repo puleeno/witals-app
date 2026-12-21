@@ -3695,7 +3695,14 @@
       header: JSON.parse(JSON.stringify(window.EmbroiderySiteChrome?.DEFAULT_HEADER || {})),
       footer: JSON.parse(JSON.stringify(window.EmbroiderySiteChrome?.DEFAULT_FOOTER || {}))
     };
-    await openPage('home');
+    const initialPage = (window.__BUILDER_INITIAL_PAGE__
+      || new URLSearchParams(window.location.search).get('page')
+      || 'home');
+    try {
+      await openPage(initialPage);
+    } catch (e) {
+      await openPage('home');
+    }
   }
 
   // ---------- Icon Picker Control & Professional Modal ----------

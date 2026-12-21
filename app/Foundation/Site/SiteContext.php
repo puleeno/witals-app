@@ -83,7 +83,7 @@ class SiteContext
         } catch (\Throwable) {
             $user = null;
         }
-        $isAdmin = is_array($user) && in_array(strtolower((string) ($user['role'] ?? '')), ['admin', 'super_admin', 'administrator', 'editor'], true);
+        $isAdmin = $this->isAdminUser($user);
         $adminName = is_array($user) ? (string) ($user['name'] ?? $user['email'] ?? 'Admin') : '';
         $renderContext = $this->renderContext();
         $adminBar = $isAdmin ? $this->buildAdminBar($adminName, $renderContext) : '';
@@ -151,16 +151,48 @@ class SiteContext
             $user = null;
         }
 
-        if (!is_array($user)) {
-            return '';
-        }
-        $role = strtolower((string) ($user['role'] ?? ''));
-        if (!in_array($role, ['admin', 'super_admin', 'administrator', 'editor'], true)) {
+        if (!$this->isAdminUser($user)) {
             return '';
         }
         $name = htmlspecialchars((string) ($user['name'] ?? $user['email'] ?? 'Admin'), ENT_QUOTES);
 
         return $this->buildAdminBar($name, $this->renderContext());
+    }
+
+    /**
+     * Admin check for the current token: payload role first, then RBAC lookup
+     * by user_id so tokens without a role claim still get the admin bar.
+     *
+     * @param array<string, mixed>|null $user
+     */
+    private function isAdminUser(?array $user): bool
+    {
+        if (!is_array($user)) {
+            return false;
+        }
+        $allowed = ['admin', 'super_admin', 'administrator', 'editor'];
+        $role = $user['role'] ?? null;
+        if (is_string($role) && in_array(strtolower($role), $allowed, true)) {
+            return true;
+        }
+        $roles = $user['roles'] ?? null;
+        if (is_array($roles)) {
+            foreach ($roles as $r) {
+                if (is_string($r) && in_array(strtolower($r), $allowed, true)) {
+                    return true;
+                }
+            }
+        }
+        if (isset($user['user_id'])) {
+            try {
+                return (bool) $this->app
+                    ->make(\App\Foundation\Auth\Contracts\RoleRepositoryInterface::class)
+                    ->userHasRole($user['user_id'], $allowed);
+            } catch (\Throwable) {
+            }
+        }
+
+        return false;
     }
 
     private function renderContext(): \App\Foundation\Context\RenderContext
@@ -195,9 +227,11 @@ class SiteContext
                 . '</div></details>';
         }
 
+        $templateId = \App\Foundation\Embroidery\BuilderTemplateResolver::fromContext($context);
+
         return '<style>'
             . 'html{margin-top:32px !important;}'
-            . '#xv-admin-bar{position:fixed;top:0;left:0;right:0;height:32px;background:#1d2327;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 16px;font-family:Arial,sans-serif;font-size:13px;}'
+            . '#xv-admin-bar{position:fixed;top:0;left:0;right:0;height:32px;background:#1d2327;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 16px;font-family:Arial,sans-serif;font-size:13px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;}#xv-admin-bar>*{flex:0 0 auto;}'
             . '#xv-admin-bar a{color:#fff;text-decoration:none;margin-right:16px;}'
             . '#xv-admin-bar a:hover{color:#72aee6;}'
             . '#xv-admin-bar .xv-ab-title{font-weight:600;margin-right:24px;}'
@@ -217,6 +251,7 @@ class SiteContext
             . '<a class="xv-ab-title" href="/dashboard">Xanhvina Admin</a>'
             . '<a href="/dashboard">Bảng điều khiển</a>'
             . $editMenu
+            . '<a href="/builder/' . htmlspecialchars($templateId, ENT_QUOTES) . '">Sửa layout</a>'
             . '<a href="/">Xem trang</a>'
             . '<div class="xv-ab-right"><span>Xin chào, ' . $name . '</span>'
             . '<form method="post" action="/logout"><button type="submit">Đăng xuất</button></form></div>'

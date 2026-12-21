@@ -1598,8 +1598,6 @@ function listBuiltInMedia() {
     });
 }
 
-loadStore();
-
 // Escape helper for clean HTML export
 function escHtml(str) {
   return String(str ?? '')
@@ -2689,6 +2687,8 @@ app.get('*', (req, res) => {
   }
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
+loadStore();
 
 app.listen(PORT, HOST, () => {
   console.log(`Embroidery Page Builder running at http://${HOST}:${PORT}`);

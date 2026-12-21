@@ -42,3 +42,24 @@ $router->post('/api/markdown/preview', static function (\Witals\Framework\Http\R
 
 // Embroidery (page builder) rendered by PHP Elementor-style engine
 $router->get('/embroidery/{id}', [\App\Http\Controllers\EmbroideryPageController::class, 'show']);
+
+// UX builder (Context Builder) — serves the Embroidery editor for a template id
+$router->get('/builder', [\App\Http\Controllers\EmbroideryBuilderController::class, 'index']);
+$router->get('/builder/{id}', [\App\Http\Controllers\EmbroideryBuilderController::class, 'show']);
+$router->get('/ux-builder', [\App\Http\Controllers\EmbroideryBuilderController::class, 'index']);
+$router->get('/ux-builder/{id}', [\App\Http\Controllers\EmbroideryBuilderController::class, 'show']);
+$router->get('/preview.html', [\App\Http\Controllers\EmbroideryBuilderController::class, 'preview']);
+
+// Embroidery PHP API (Island JS <-> PHP API)
+$router->get('/api/config', [\App\Http\Controllers\EmbroideryApiController::class, 'config']);
+$router->get('/api/pages', [\App\Http\Controllers\EmbroideryApiController::class, 'listPages']);
+$router->get('/api/pages/{id}', [\App\Http\Controllers\EmbroideryApiController::class, 'getPage']);
+$router->get('/api/pages/{id}/revisions', [\App\Http\Controllers\EmbroideryApiController::class, 'revisions']);
+$router->post('/api/pages/{id}', [\App\Http\Controllers\EmbroideryApiController::class, 'savePage']);
+$router->put('/api/pages/{id}', [\App\Http\Controllers\EmbroideryApiController::class, 'savePage']);
+$router->get('/api/schemes', [\App\Http\Controllers\EmbroideryApiController::class, 'schemes']);
+$router->get('/api/site-chrome', [\App\Http\Controllers\EmbroideryApiController::class, 'siteChrome']);
+$router->get('/api/templates', [\App\Http\Controllers\EmbroideryApiController::class, 'templates']);
+$router->get('/api/media', [\App\Http\Controllers\EmbroideryApiController::class, 'media']);
+$router->get('/api/shapes/{name}', [\App\Http\Controllers\EmbroideryApiController::class, 'shape']);
+$router->get('/api/export/{id}', [\App\Http\Controllers\EmbroideryApiController::class, 'exportPage']);
